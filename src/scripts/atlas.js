@@ -1,6 +1,6 @@
 /* Homepage choreography (PRD §12.1, §13.3): atlas assembly/idle/depth/gravity/flatten (M-02..M-06),
-   signal scanner (M-08), route switch (M-09), method progress + stamp (M-12, M-27). */
-import { M } from './motion.js';
+   signal scanner (M-08), route switch (M-09). The method (M-12, M-27, M-28) lives in method.js. */
+import { M, gsap } from './motion.js';
 (() => {
   if (!document.querySelector('#atlas')) return;
   const { $, $$, clamp, lerp } = M;
@@ -69,16 +69,16 @@ import { M } from './motion.js';
 
   // ---------- Measure ----------
   const sq = $('#stageSq');
-  let S = 1, scale = 1, heroH = 1, vh = innerHeight, vw = innerWidth, stepsTop = [], methodTop = 0, methodH = 1;
+  let S = 1, scale = 1, heroH = 1, vw = innerWidth;
   M.onMeasure(() => {
-    vh = innerHeight; vw = innerWidth;
+    vw = innerWidth;
     S = sq.offsetWidth; scale = S / VB || 1; // 0 before layout (hidden tab) would divide by zero in the spokes
     heroH = $('#top').offsetHeight;
-    const m = $('#s03'), mTop = m.getBoundingClientRect().top + scrollY;
-    methodTop = mTop; methodH = m.offsetHeight;
-    stepsTop = $$('.step', m).map(li => li.getBoundingClientRect().top + scrollY + 24);
-    $('#scanner').style.setProperty('--scanH', ($('#scanner').offsetHeight - 70) + 'px');
   });
+  // flatten progress follows the scroll with the 300 ms trail (MOTION.md §3)
+  const flatP = { p: 0 };
+  gsap.to(flatP, { p: 1, ease: 'none', onUpdate: M.tick,
+    scrollTrigger: { trigger: '#top', start: 'top top', end: () => '+=' + $('#top').offsetHeight * .7, scrub: M.SCRUB, invalidateOnRefresh: true } });
 
   // ---------- Pointer depth (M-04) ----------
   const mqHover = matchMedia('(hover: hover) and (pointer: fine)');
@@ -96,7 +96,7 @@ import { M } from './motion.js';
   new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; M.tick(); }).observe($('#top'));
 
   function resetTransforms() {
-    ['#heroCopy', '#atlas', '#stageSq', '#core', '.atlas-svg', '#stamp', '#prog'].forEach(s => $(s).style.transform = '');
+    ['#heroCopy', '#atlas', '#stageSq', '#core', '.atlas-svg'].forEach(s => $(s).style.transform = '');
     $('#flat').removeAttribute('transform'); $('#core').style.opacity = '';
     $('#flatline').style.cssText = '';
     $$('.slabel,.tick').forEach(e => e.style.opacity = '');
@@ -104,10 +104,10 @@ import { M } from './motion.js';
   M.onPolicy(() => { if (M.reduced()) { resetTransforms(); applyGravity(false); } });
 
   // ---------- Frame ----------
-  let tFrozen = 0, stampFinal = false;
+  let tFrozen = 0;
   const dissolveAt = { ask: 0, col: .15, med: .3, eng: .45 };
   M.onFrame(now => {
-    const y = scrollY, rm = M.reduced(), idle = M.idleAllowed() && heroVisible;
+    const rm = M.reduced(), idle = M.idleAllowed() && heroVisible;
     const t = idle ? (tFrozen = now) : tFrozen;
     let again = idle;
 
@@ -118,10 +118,10 @@ import { M } from './motion.js';
     if (Math.abs(handA - handT) > .05) again = true;
 
     // flatten (M-06): rings collapse into the signal line as the hero scrolls away
-    const p = rm ? 0 : clamp(y / (heroH * .7));
+    const p = rm ? 0 : flatP.p;
     const flat = 1 - .96 * p;
     if (!rm) {
-      $('#heroCopy').style.transform = p > 0 ? `translate3d(0,${(Math.min(y, heroH * .7) * .24).toFixed(1)}px,0)` : '';
+      $('#heroCopy').style.transform = p > 0 ? `translate3d(0,${(p * heroH * .7 * .24).toFixed(1)}px,0)` : '';
       $('#atlas').style.transform = `translate3d(${vw < 961 ? 0 : (p * 8).toFixed(2)}vw,0,0) scale(${(1 - .24 * p).toFixed(3)})`;
       $('#flat').setAttribute('transform', `translate(300 300) scale(1 ${flat.toFixed(3)}) translate(-300 -300)`);
       const fl = $('#flatline'); fl.style.opacity = clamp((p - .55) / .3); fl.style.transform = `scaleX(${clamp((p - .45) / .4)})`;
@@ -163,18 +163,6 @@ import { M } from './motion.js';
       hl.style.opacity = String(Math.sin(ph / .4 * Math.PI));
     } else hl.style.opacity = '0';
 
-    // method (M-12) + stamp (M-27)
-    if (stepsTop.length) {
-      const focus = y + vh * .5, last = stepsTop[stepsTop.length - 1];
-      if (!rm) $('#prog').style.transform = `scaleY(${clamp((focus - stepsTop[0]) / (last - stepsTop[0]))})`;
-      $$('.step').forEach((li, i) => li.classList.toggle('done', focus >= stepsTop[i]));
-      const q = clamp((focus - methodTop) / methodH), st = $('#stamp');
-      if (!rm) st.style.transform = `scale(${(.86 + .14 * clamp(q * 2)).toFixed(3)}) rotate(${(q * 10).toFixed(2)}deg)`;
-      const fin = focus >= last;
-      st.classList.toggle('final', fin);
-      if (fin && !stampFinal && !rm) { st.classList.remove('press'); void st.offsetWidth; st.classList.add('press'); }
-      stampFinal = fin;
-    }
     return again;
   });
 
@@ -196,10 +184,17 @@ import { M } from './motion.js';
     ['mouseenter', 'focusin'].forEach(ev => el.addEventListener(ev, () => pair().forEach(x => x.classList.add('linked'))));
     ['mouseleave', 'focusout'].forEach(ev => el.addEventListener(ev, () => pair().forEach(x => x.classList.remove('linked'))));
   });
-  const ioScan = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('is-in'); ioScan.unobserve(e.target); }
-  }), { threshold: .4 });
-  ioScan.observe($('#scanner'));
+  // one timeline: the scan line travels the brochure and each claim lights up as the line crosses it
+  M.whenMotion(() => {
+    const sc = $('#scanner'), line = $('.scanline', sc), y0 = line.offsetTop, H = sc.offsetHeight - 70;
+    const tl = gsap.timeline({ scrollTrigger: { trigger: sc, start: '40% bottom', once: true } }); // 40% visible (PRD M-08)
+    tl.fromTo(line, { y: 0, opacity: 1 }, { y: H, duration: .9, ease: 'none' }, .1).to(line, { opacity: 0, duration: .07, ease: 'none' }, '>-.07');
+    $$('.claim', sc).forEach(c => {
+      const at = .1 + .9 * clamp((c.offsetTop + c.offsetHeight / 2 - y0) / H);
+      tl.fromTo($('.g', c), { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: M.T.short, ease: 'atlas-organic' }, at)
+        .fromTo($(`.note[data-k="${c.dataset.k}"]`, sc), { opacity: 0, '--lead': 0 }, { opacity: 1, '--lead': 1, duration: M.T.medium }, at + .06);
+    });
+  });
 
   // ---------- Route switch (M-09), ARIA tabs ----------
   const tabs = $$('[role="tab"]'), panels = $$('[role="tabpanel"]');
@@ -276,6 +271,5 @@ import { M } from './motion.js';
     if (shot === 'flatten') scrollTo({ top: heroH * .42, behavior: 'instant' });
     if (shot === 'scanner') { $('#s01').scrollIntoView({ behavior: 'instant' }); scrollBy({ top: 60, behavior: 'instant' }); }
     if (shot === 'routes') $('#s02').scrollIntoView({ behavior: 'instant' });
-    if (shot === 'method') scrollTo({ top: stepsTop[2] - vh * .5, behavior: 'instant' });
   }, 2200);
 })();

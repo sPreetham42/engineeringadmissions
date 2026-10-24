@@ -26,7 +26,8 @@ p{margin:0 0 1em;max-width:62ch}
 .wrap{max-width:1280px;margin:0 auto;position:relative}
 section{position:relative;padding:clamp(88px,12vw,168px) var(--gut)}
 .label{display:flex;align-items:center;gap:12px;color:var(--mint);margin:0 0 28px}
-.label::before{content:"";width:28px;height:1px;background:currentColor}
+.label::before{content:"";width:28px;height:1px;background:currentColor;transform-origin:left;transform:scaleX(var(--rule,1))}
+.motion .label:not([data-intro]){--rule:0}
 .paper{background:var(--paper);color:var(--ink)}
 .paper .label{color:var(--mint-ink)}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
@@ -77,18 +78,19 @@ html:not(.js) .menu-btn{display:none}
 @media (max-width:760px){.rail{display:none}}
 
 /* ---------- Signal line through sections (desktop) ---------- */
-.signal{position:absolute;left:calc(var(--gut) - 22px);top:0;bottom:0;width:1.5px;background:var(--mint-dark);opacity:.35;overflow:hidden}
+.signal{position:absolute;left:calc(var(--gut) - 22px);top:0;bottom:0;width:1.5px;background:var(--mint-dark);opacity:.35;overflow:hidden;transform-origin:top}
+.motion .signal{transform:scaleY(0)}
 .signal::after{content:"";position:absolute;left:0;right:0;height:120px;top:-120px;background:linear-gradient(transparent,var(--mint),transparent)}
 .motion:not(.paused) .signal::after{animation:travel 5s linear infinite}
 @keyframes travel{to{transform:translateY(calc(100vh + 240px))}}
 @media (max-width:760px){.signal{display:none}}
 
-/* ---------- Reveal machinery: hidden start states ONLY under .motion (MOTION.md §6 rule 3) ---------- */
+/* ---------- Reveal machinery: hidden start states ONLY under .motion (MOTION.md §6 rule 3). GSAP plays them (motion.js) ---------- */
 .line{display:block;overflow:clip;padding-bottom:.06em}
 .line>span{display:block}
-.motion [data-reveal]{opacity:0;transform:translateY(20px);transition:opacity var(--t-medium) var(--ease) var(--d,0ms),transform var(--t-medium) var(--ease) var(--d,0ms)}
-.motion [data-reveal].is-in{opacity:1;transform:none}
-.motion .reveal-lines .line>span{transform:translateY(105%);transition:transform var(--t-expressive) var(--ease) var(--d,0ms)}
+.motion [data-reveal]{opacity:0}
+.motion [data-reveal].is-in{opacity:1}
+.motion .reveal-lines .line>span{transform:translateY(105%)}
 .motion .reveal-lines.is-in .line>span{transform:none}
 
 /* page-load intro (M-01): body gets .intro two frames after load */
@@ -179,18 +181,13 @@ mark.marker{color:inherit;background:linear-gradient(var(--yellow),var(--yellow)
 .claim .g.verify{color:var(--yellow-ink)}.claim .g.fact{color:var(--blue-ink)}.claim .g.decide{color:var(--coral-ink)}
 .claim.linked{background:#fffdf6}
 .note{position:relative;align-self:center;margin:0;padding:8px 0 8px 34px;font:500 11.5px/1.45 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;transition:color var(--t-micro)}
-.note::before{content:"";position:absolute;left:0;top:50%;width:24px;height:1px;background:currentColor;opacity:.7;transform-origin:left}
+.note::before{content:"";position:absolute;left:0;top:50%;width:24px;height:1px;background:currentColor;opacity:.7;transform-origin:left;transform:scaleX(var(--lead,1))}
 .note.verify{color:var(--yellow)}.note.fact{color:var(--blue)}.note.decide{color:var(--coral)}
 .note.linked{color:var(--paper)}
 .scanline{position:absolute;left:0;width:56%;top:38px;height:2px;background:var(--mint);box-shadow:0 0 18px 2px rgba(143,255,224,.55);opacity:0;pointer-events:none}
-.motion .scanner .claim .g{transform:scale(.6);opacity:0;transition:transform 380ms var(--ease-org) var(--d),opacity 380ms var(--ease) var(--d)}
-.motion .scanner.is-in .claim .g{transform:none;opacity:1}
-.motion .scanner .note{opacity:0;transition:opacity 420ms var(--ease) var(--d)}
-.motion .scanner .note::before{transform:scaleX(0);transition:transform 360ms var(--ease) var(--d)}
-.motion .scanner.is-in .note{opacity:1}
-.motion .scanner.is-in .note::before{transform:none}
-.motion .scanner.is-in .scanline{animation:scan 900ms linear 100ms 1 both}
-@keyframes scan{0%{opacity:1;transform:translateY(0)}92%{opacity:1}100%{opacity:0;transform:translateY(var(--scanH,300px))}}
+/* start states; the scanner timeline in atlas.js plays them */
+.motion .scanner .claim .g{transform:scale(.6);opacity:0}
+.motion .scanner .note{opacity:0;--lead:0}
 @media (max-width:760px){.scanner{grid-template-columns:1fr}.scanline{width:100%}.note{padding:6px 0 14px 34px}}
 
 /* ---------- §02 Directions (M-09) ---------- */
@@ -250,6 +247,19 @@ html:not(.motion) .steps .prog{transform:scaleY(1)}
 .ledger th,.ledger td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line-ink);vertical-align:top}
 .ledger th{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
 @media (max-width:960px){.method{grid-template-columns:1fr}.stamp-wrap{position:static;order:-1}.stamp{width:200px}}
+/* M-28 pinned journey (desktop ≥ 1240 px, motion on): method.js adds .journey. Without it the method is the vertical M-12 list */
+#s03.journey{--sw:320px;height:100vh;display:flex;align-items:center;padding-top:0;padding-bottom:0;overflow:hidden}
+.journey .method,.journey .method-main{display:flex;align-items:center;gap:clamp(64px,7vw,112px)}
+.journey .method{width:max-content;max-width:none;margin:0}
+.journey .method-head{width:min(34vw,500px);flex:none}
+.journey .steps{margin:0;padding:64px 0 0}
+.journey .steps ol{display:flex;gap:56px}
+.journey .step{width:var(--sw);padding:0}
+.journey .step .dot{left:0;top:-64px}
+.journey .steps .track,.journey .steps .prog{top:11px;bottom:auto;left:12px;right:calc(var(--sw) - 12px);width:auto;height:2px}
+.journey .steps .prog{transform-origin:left}
+.journey .stamp-wrap{position:static}
+.journey .stamp{width:300px}
 
 /* ---------- §04 Grounding, §05 Conversation ---------- */
 .roles{display:grid;grid-template-columns:1fr 1fr;margin-top:44px;border-top:1px solid var(--line)}
@@ -467,5 +477,5 @@ nav.primary .mega-panel a{font:500 15px/1.3 var(--f-body);letter-spacing:0;text-
 @layer components{
 /* medical hub: "measured" temperament (MOTION.md §4) */
 body[data-page-type="hub_medical"]{--t-medium:780ms;--t-expressive:990ms;--ease:cubic-bezier(.4,0,.2,1)}
-.motion body[data-page-type="hub_medical"] [data-reveal]{transform:none}
+.motion body[data-page-type="hub_medical"] .reveal-lines .line>span{transform:none;opacity:0}
 }

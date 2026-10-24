@@ -54,6 +54,8 @@ Owner-typed values from the Decision Atlas spec. Stills can't show timing.
 - **Hold:** content holds until the visitor acts. Nothing auto-advances, and there are no carousels.
 - **Out:** on-page content doesn't leave. When a state changes, the old state compresses or dims (to 0.35 opacity) while the new one expands from the same place. Route switches take 650–850 ms in total.
 - **Idle:** the atlas floats 6–12 px over 8 s, rings morph slowly, and a highlight travels the season ring every 5 s. Idle motion is always pausable and stops off-screen.
+- **Scroll-linked:** scrubbed moves trail the scroll by 300 ms, so they feel weighted but never fall behind the reader.
+- **Reveal trigger:** entrances start when an element's top crosses 80% of the viewport, and play once.
 
 ## 4. How things move
 
@@ -64,12 +66,15 @@ Owner-typed values from the Decision Atlas spec. Stills can't show timing.
   - `cubic-bezier(.34,1.36,.64,1)` only for organic things (nodes, orbs, the stamp press), which settle with a slight overshoot.
   - `linear` only for progress lines and travelling highlights.
   - **Medical** content uses `cubic-bezier(.4,0,.2,1)` with every duration × 1.3, and no directional entrances.
+- **Engine:** GSAP: core, ScrollTrigger, SplitText, DrawSVG and Flip (OD-08). The curves above are registered as custom eases. GSAP's own named eases (power, back, elastic, bounce and the rest) are never used.
+- **Text splitting:** headlines split into lines only, rising through a mask, never words or characters. The full sentence stays as the accessible name.
 - **Signature moves:**
   - **Flatten:** scrolling turns the rings into a horizontal line (frame 02).
   - **Scan:** a mint line passes over a document, and annotations draw out with leader lines (frame 03).
   - **Route flood:** a new colour floods the route line and the orb re-forms (frame 04).
   - **Progress:** a coral line grows down the steps (frame 05).
   - **Stamp press:** the stamp scales from 1.08 to 1 and settles from −6°.
+  - **Pinned journey** (desktop, 1240 px and wider): §03 The method pins and travels sideways through its four steps. The coral progress line grows left to right, and the stamp presses at the end. Scroll distance equals travel distance, so the page scrolls at its normal speed. Below 1240 px, or with reduced motion, the steps stay a vertical list and the line grows down (frame 05).
 - **What makes it feel handmade:**
   - Rings and stamp rims are slightly irregular, never perfect circles (frames 01, 05).
   - Dashed lines mean a *possible* route, and solid lines a confirmed one.
@@ -90,7 +95,7 @@ Owner-typed values from the Decision Atlas spec. Stills can't show timing.
 
 1. **Never create urgency or imply a guaranteed seat.** No countdowns, "limited seats", flashing or pulsing alarms. No "seat booking", "donation" or "direct admission" wording (brand.md).
 2. **Never shake, flash or strobe**, not even for errors. Errors are a coral line plus words.
-3. **Never hijack scrolling** or hide essential content behind an animation. Every state is readable when motion is off.
+3. **Never hijack scrolling** or hide essential content behind an animation. The one exception is the pinned journey (§4): native scroll speed, desktop only, and every step readable without it. Every state is readable when motion is off.
 4. **Never animate number counters** through intermediate values, or show any number without a source.
 5. **Never let colour carry meaning alone**, and never put the bright signal colours as text on paper.
 

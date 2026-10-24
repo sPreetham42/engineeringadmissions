@@ -153,9 +153,11 @@ import ContactLinks from '../components/ContactLinks.astro';
 <!-- ============ §03 THE METHOD (PRD §12.1.7) ============ -->
 <section id="s03" class="paper" data-rail="Method" aria-labelledby="h-s03">
   <div class="wrap method">
-    <div>
-      <p class="label mono">§03 · The method</p>
-      <h2 id="h-s03" data-reveal>Orient. Sort. Move. Decide.</h2>
+    <div class="method-main">
+      <div class="method-head" data-reveal>
+        <p class="label mono">§03 · The method</p>
+        <h2 id="h-s03">Orient. Sort. Move. Decide.</h2>
+      </div>
       <div class="steps">
       <span class="track" aria-hidden="true"></span><span class="prog" id="prog" aria-hidden="true"></span>
       <ol>
@@ -228,5 +230,6 @@ import ContactLinks from '../components/ContactLinks.astro';
 
 <script>
   import '../scripts/atlas.js';
+  import '../scripts/method.js';
 </script>
 </Layout>

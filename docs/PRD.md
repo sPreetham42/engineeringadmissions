@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | DRAFT v0.3.4. Phase 1 complete; Phase 2 foundation built, awaiting repository hosting and deploy connection. Adds the owner's Decision Atlas motion-first direction to v0.2, and goes back to the owner for review. Only items marked **[OWNER DECISION]** are approved. No implementation has started. |
+| **Status** | DRAFT v0.3.6. Phase 1 complete; Phase 2 foundation built, awaiting repository hosting and deploy connection. Adds the owner's Decision Atlas motion-first direction to v0.2, and goes back to the owner for review. Only items marked **[OWNER DECISION]** are approved. No implementation has started. |
 | **Date** | 23 Oct 2026 |
 | **Working name** | `[CONSULTANCY NAME]` is a placeholder the owner has confirmed (OD-01). Naming does not block design exploration or the Phase 1 prototype. The final name, legal entity, domain and trademark clearance must be settled before launch (LG-01). |
 | **Founder** | Dr. Lohith J.J. (verified facts in §3.1) |
@@ -36,6 +36,7 @@ Priorities: **P0** means essential for launch. **P1** means important, in the fi
 | Version | Date | Summary |
 |---|---|---|
 | v0.1 | 23 Oct 2026 | Initial draft for owner review. |
+| v0.3.6 | 24 Oct 2026 | **GSAP adopted** [OWNER DECISION OD-08] after a reverse-engineered inventory of gsap.com's motion (techniques only; nothing copied). GSAP core, ScrollTrigger, SplitText, DrawSVG and Flip drive all motion, using only the MOTION.md curves and timings. One exception to "never hijack scrolling": §03 The method pins and travels sideways on desktop ≥ 1240 px (M-28). JS budgets re-baselined: Home ≤ 80 KB, other pages ≤ 60 KB gzipped. MOTION.md gains the scrub trail (300 ms), the reveal trigger (80% of the viewport), line-only text splitting and the pinned journey. Phase 3 verified (e2e and Lighthouse green) and committed. |
 | v0.3.5 | 24 Oct 2026 | **Phase 3 core pages and enquiry built** (branch `phase-3/core-pages`): engineering and medical hubs (medical limited to M1), About, Services, FAQ, Contact, draft legal shells (privacy, terms, disclaimer, cookies), header mega-panels, mobile action bar, focused enquiry flow. Enquiry pipeline per §15.5: shared validation (browser and server), Turnstile with the FR-ENQ-11 fallbacks, Pages Function with primary lead store and secondary email, retries, idempotency, synthetic-test bypass, Apps Script lead store with hourly digest and daily synthetic check. Copy bound to BM-01, Q-02, Q-03, Q-05, Q-10, Q-11 and Q-16 shows as visible placeholders. Not connected yet: Turnstile, Resend, the Google Sheet and Cloudflare, so the pipeline is tested with stubs and mocks only. |
 | v0.3.4 | 24 Oct 2026 | **Phase 2 foundation built** (branch `phase-2/foundation`, not merged): Astro 7 static site, layered CSS from MOTION.md tokens, self-hosted fonts with metric-matched fallbacks, primitives (`Fact` with build-time withholding, `Stamp`, `GuidanceNote`), analytics stub, content lint, unit, e2e + axe and Lighthouse gates, CI workflow. All gates pass locally. **D-07 gate outcome:** native motion measured about 7 KB JS and 0 ms TBT, so GSAP is not adopted. Pending for the Phase 2 exit: a GitHub remote so CI runs there, and the Cloudflare Pages connection for preview URLs. |
 | v0.3.3 | 23 Oct 2026 | **Phase 1 complete** [OWNER DECISION OD-07]. brand.md, MOTION.md and the CLAUDE.md read-first rule are saved. The coded prototype (`prototype/`: Decision Atlas homepage plus an illustrative college detail page) is approved. |
@@ -645,7 +646,7 @@ In v0.3 the owner supplied a motion-first design specification, the **"Decision 
 | # | Owner Decision Atlas spec says | v0.2 said | v0.3 resolution | Status |
 |---|---|---|---|---|
 | 1 | Midnight-ink "map room" palette, Space Grotesk / Manrope / DM Mono, orbit map, signal line, atlas stamp | Margin & Ledger: paper, ink, red pen; Newsreader / Plex | **Decision Atlas becomes the visual direction.** Margin & Ledger devices that carry meaning are kept and translated: the source stamp becomes the mono status stamp, red-pen marginalia become route annotations, ruled paper becomes paper bands | **[OWNER DECISION] OD-03** |
-| 2 | Native motion first (CSS → IntersectionObserver → rAF → FLIP → SVG). "Do not ship an animation library for a single small interaction" | GSAP as the single library | **Native-first for the prototype.** GSAP is adopted only if the prototype shows that sequencing native timelines is unmaintainable or misses frame targets (§13.5). The owner's spec is the specific reason for this change | [REC] D-07 revised |
+| 2 | Native motion first (CSS → IntersectionObserver → rAF → FLIP → SVG). "Do not ship an animation library for a single small interaction" | GSAP as the single library | ~~Native-first for the prototype~~ (Phase 2 measured native motion within budget). **Superseded by OD-08: GSAP drives all motion**, with MOTION.md values only | **[OWNER DECISION] OD-08** (was D-07) |
 | 3 | Continuous idle motion (float, radius morph every 7 s, node drift, a signal highlight every 5 s) | "No motion longer than 5 s without a pause control" | Kept, **with a visible Pause motion control** (WCAG 2.2.2), automatic pause off-screen, and a static default under reduced motion | [REQ] D-18 |
 | 4 | About metrics count up on entry | No count-ups on numbers | Numbers **appear through a mask at their final value**, never counting through intermediate values. Only verified, stable figures (20+ years, 60+ FDPs) appear. Citations and h-index are not shown | [REC] |
 | 5 | Atlas stamp text "NO GUESSWORK" | — | **Replace it.** The reference site's taglines use "without the guesswork" and "Skip the guesswork" (§6.1), and we don't reuse other sites' copy. Proposed: **"FEWER UNKNOWNS"**, alternates "OPEN MAP" and "SIGNAL CHECKED" | **[OWNER DECISION] OD-04**: "FEWER UNKNOWNS" |
@@ -971,15 +972,16 @@ E = essential (it communicates state), D = decorative. **Reduced motion** values
 | M-24 | Services sequence | IO | A signal dot travels the line through the 3 cards. Hover or focus reveals the "what happens next" line | 900 ms | D | Static, with the lines visible |
 | M-25 | Enquiry form | Load, focus, submit | Fields stagger (2 columns on desktop, one at a time on mobile, ≤ 8, the rest together). Focus gives one mint pulse on the border. Errors show a coral line plus text (never a shake). Success: the form dissolves (opacity and scale .98) while the confirmation rises, then the stamp presses | 120–600 ms | E | Instant states. Focus moves to the confirmation heading |
 | M-26 | FAQ | Toggle | The icon rotates 45°. Height animates where supported | 220 ms | E | Instant |
+| M-28 | **Pinned journey** (OD-08) | Scroll through §03 on desktop ≥ 1240 px | §03 pins. The four steps travel sideways; scroll distance equals travel distance, so the page scrolls at native speed. The coral progress line grows left to right, each step's marker fills as it crosses the focus band, and the stamp presses (M-27) at the end. Below 1240 px this falls back to M-12 | Scroll-linked, 300 ms scrub trail | E (current step); D (travel) | No pin. Vertical list, all steps filled (as M-12) |
 | M-27 | Atlas stamp press | Moments of clarity (end of the method section, confirmation) | Scale 1.08 → 1, rotation settles from −6° | 420 ms `--ease-organic` | D | Static |
 
-**Excluded on purpose:** WebGL or canvas (until a performance review proves a benefit), audio, cursor followers, marquee rails, count-through numbers, auto-carousels, smooth-scroll libraries and pinned scroll-jacking.
+**Excluded on purpose:** WebGL or canvas (until a performance review proves a benefit), audio, cursor followers, marquee rails, count-through numbers, auto-carousels, smooth-scroll libraries, and pinned scroll-jacking other than M-28 (OD-08).
 
-#### 13.3.1 Delivery tiers [REC, D-07]
+#### 13.3.1 Delivery tiers [REC]
 
 | Tier | Items | Rule |
 |---|---|---|
-| **T1: signature** (Phase 1 prototype) | M-01, M-02, **M-04** (hero map depth), **M-05**, **M-06**, **M-08**, **M-09** (pathway switching), **M-12** (scroll-progress method), M-23 | These cover the three signature interactions in the owner's acceptance criteria. Each must also pass §13.4 and the lab budget |
+| **T1: signature** (Phase 1 prototype) | M-01, M-02, **M-04** (hero map depth), **M-05**, **M-06**, **M-08**, **M-09** (pathway switching), **M-12** (scroll-progress method), **M-28** (pinned journey, OD-08), M-23 | These cover the three signature interactions in the owner's acceptance criteria. Each must also pass §13.4 and the lab budget |
 | **T2: essential feedback** (P0) | M-10, M-11, M-15, M-16, M-17, M-22, M-25, M-26 | They communicate state. Reduced-motion versions are mandatory |
 | **T3: conditional** | M-03 (idle, behind the pause control), M-07, M-13, M-14, M-19, M-20, M-21 (only its decorative parts; scope-first ordering is E), M-24, M-27 | Ship **only if** lab budgets and the mobile frame-rate check pass. If they fail, cut them |
 | **T4: later** (P1) | M-18 | After launch |
@@ -997,19 +999,15 @@ E = essential (it communicates state), D = decorative. **Reduced motion** values
 - **Low-end devices or Save-Data:** D-class motion is skipped when `saveData`, `hardwareConcurrency ≤ 4` or `deviceMemory ≤ 4`.
 - **Client-side routing (prototype only, if used):** after a route change, focus moves to the new route's `<h1>` and the document title updates.
 
-### 13.5 Animation architecture [REC, D-07 revised]
+### 13.5 Animation architecture [OWNER DECISION OD-08]
 
-- **Native-first, following the owner's implementation order:**
-  1. CSS transitions and keyframes.
-  2. IntersectionObserver for entry.
-  3. **One** passive scroll listener feeding a single `requestAnimationFrame` loop, which reads scroll once per frame and writes clamped transforms.
-  4. Hand-rolled FLIP (about 40 lines) using the Web Animations API.
-  5. SVG `stroke-dashoffset` drawing.
-  6. Canvas or WebGL only after a performance review.
-- **Structure:** a `motion/` module of small `register*` functions (`registerAtlas`, `registerFlatten`, `registerRouteSwitch`, `registerMethod`, `registerFlip`). Each reads tokens from CSS custom properties, so `MOTION.md` drives both CSS and JS. Each checks reduced motion, the pause state and device class before it starts.
-- **Budget:** ≤ 25 KB gzipped of motion JS on Home, with no third-party animation library.
-- **GSAP re-evaluation gate:** after the prototype, adopt GSAP (under its Standard License, Appendix A) **only if** at least one of these is shown: (a) M-06 or M-12 drop below 50 fps on the reference mid-range Android with native code; or (b) three or more choreographies need timeline sequencing that becomes unmaintainable natively. Record the outcome in D-07.
-- **Not adopted:** Framer Motion, Lenis or smooth scroll, Lottie, Three.js, and audio.
+- **Engine:** GSAP 3.15 (`gsap` from npm, bundled by Astro, no CDN): core, ScrollTrigger, SplitText, CustomEase and DrawSVG (Flip when M-22 is built). GSAP drives reveals, split headlines, every scroll-linked move (M-06, M-12, M-16, M-28, signal lines), the scanner timeline (M-08) and SVG drawing. Pieces that already met MOTION.md exactly stay native: the page-load intro (M-01, M-02) in CSS, the route switch (M-09) in Web Animations, and micro states (hover, focus, pills) as CSS transitions.
+- **Easing:** the four MOTION.md curves are registered once with CustomEase (`atlas-out`, `atlas-move`, `atlas-organic`, `atlas-measured`) and are the only eases used, plus `none` for scrubbed and linear moves.
+- **Structure:** one shared runtime (`src/scripts/motion.js`) owns the pause state, reduced motion, device class and the GSAP setup. Each choreography lives in `gsap.matchMedia()` contexts keyed on `(prefers-reduced-motion: no-preference)` and, for M-28, `(min-width: 1240px)`, so every effect reverts cleanly when a condition stops matching.
+- **Scroll:** ScrollTrigger replaces the hand-written scroll loop. Scrubbed moves use a 300 ms trail; reveals start at `top 80%` and play once. No smooth-scroll (ScrollSmoother, Lenis) and no scroll normalisation.
+- **Text:** SplitText splits headlines into masked lines only, keeps the full sentence as the accessible name, and re-splits on resize.
+- **Content never waits:** hidden start states apply only under `.motion`; without JS, or with reduced motion, everything is in its final state.
+- **Not adopted:** Framer Motion, Lenis or ScrollSmoother, Lottie, Three.js, MorphSVG (border-radius morphs suffice) and audio.
 
 ### 13.6 Which skill guides which part of the work
 
@@ -1268,7 +1266,7 @@ The user can get an optional confirmation email at P1, only if they gave an emai
 
 - Static HTML from the CDN. Hero images use AVIF/WebP via Astro `<Image>` with `srcset`, the LCP image gets `fetchpriority="high"`, and everything else is lazy-loaded.
 - Fonts: 3 families, subset, ≤ 120 KB total WOFF2 on first load (with preload only for the two critical files).
-- JS budget: Home ≤ 50 KB gzipped total (motion ≤ 25 KB, native), inner pages ≤ 15 KB, college detail ≤ 10 KB. If GSAP passes the §13.5 gate, the Home budget is re-baselined explicitly in D-07.
+- JS budget (re-baselined by OD-08): Home ≤ 80 KB gzipped total, every other page ≤ 60 KB, GSAP included. TBT ≤ 200 ms and the performance score gates are unchanged.
 - Third-party code: Turnstile loads only on pages with a form, on interaction. No chat widgets.
 
 ### 15.8 Security and privacy
@@ -1421,6 +1419,7 @@ Durations are **rough estimates for one developer with owner input**, and they'r
 | OD-05 | **Email is optional** on the enquiry form. Phone stays required | **[OWNER DECISION]** | §14.3, FR-ENQ-01, §11.0 #8 |
 | OD-06 | The core audience is families seeking **management-quota seats** at colleges in India. BM-01c is offered as the core service. Fees, who pays, any college payments (BM-01e) and money handling (BM-01h) are still unresolved. Recorded during brand-intake | **[OWNER DECISION]** | §2.4, §2.5, §4, brand.md |
 | OD-07 | **Phase 1 complete.** Brand system (brand.md, MOTION.md) and the scoped prototype approved, 23 Oct 2026 | **[OWNER DECISION]** | §18 Phase 1 exit, Phase 2 may start |
+| OD-08 | **GSAP is adopted** for all motion (core, ScrollTrigger, SplitText, DrawSVG, Flip; Standard License, Appendix A), replacing the native-first rule of D-07. MOTION.md values still govern every curve and timing; GSAP's named eases are not used. **One pinned scene** is allowed: §03 The method travels sideways on desktop ≥ 1240 px at native scroll speed (M-28). Budgets: Home ≤ 80 KB, other pages ≤ 60 KB gzipped JS. Decided 24 Oct 2026 | **[OWNER DECISION]** | §13.3, §13.5, §15.7, MOTION.md |
 
 **Unresolved decisions (owner input required; nothing assumed)**
 
@@ -1452,7 +1451,7 @@ Durations are **rough estimates for one developer with owner input**, and they'r
 | D-04 | A curated launch dataset of 25–40 colleges, no scraping, no licensed data | §10.1 |
 | D-05 | Astro static plus one serverless function on Cloudflare Pages. No CMS, database or queue at launch | §15 |
 | D-06 | Hand-authored CSS (no Tailwind), vanilla TS islands (no React) | §15.1 |
-| D-07 | **Native-first motion** (revised in v0.3). GSAP only if the §13.5 gate is met after the prototype. Motion delivered by tier | §13.3.1, §13.5 |
+| D-07 | ~~Native-first motion~~ **Superseded by OD-08 (GSAP adopted).** Motion still delivered by tier | §13.3.1, §13.5 |
 | D-08 | Testimonials hidden until verified and consented, minimum 3 | FR-TRUST-05 |
 | D-09 | No rank predictor and no seat-availability claims | §5.2 |
 | D-10 | Plausible (cookieless) for events | §14.7 |
@@ -1549,7 +1548,7 @@ Tick to approve, or comment against the ID.
 
 **Design and motion**
 - [x] The "Decision Atlas" direction and the conflict resolutions in §11.0 are approved (OD-03).
-- [ ] Native-first motion and the GSAP gate (D-07) are approved, and so is the pause control (D-18).
+- [x] GSAP adopted (OD-08, supersedes D-07). The pause control (D-18) still needs approval.
 - [x] The stamp text is chosen: "FEWER UNKNOWNS" (OD-04).
 - [ ] The hero H1 is chosen (§14.1, option E recommended).
 - [x] Email is optional (OD-05).
