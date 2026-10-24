@@ -1,0 +1,25 @@
+---
+interface Props { current?: string }
+const { current } = Astro.props;
+// Pathway links deep-link into the homepage route switch (?route=); the homepage also intercepts them in place.
+const links = [
+  { key: 'engineering', href: '/?route=eng#s02', label: 'Engineering', route: 0 },
+  { key: 'medical', href: '/?route=med#s02', label: 'Medical', route: 1 },
+  { key: 'colleges', href: '/colleges/sample-engineering-college/', label: 'Explore colleges' },
+  { key: 'about', href: '/#s04', label: 'About' },
+  { key: 'help', href: '/#s03', label: 'How we help' }
+];
+const cur = (k: string) => (k === current ? 'page' : undefined);
+---
+<header class="site">
+  <a class="brand" href="/" aria-label="[CONSULTANCY NAME], home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>[CONSULTANCY NAME]</span></a>
+  <nav class="primary" aria-label="Primary">
+    {links.map(l => <a href={l.href} data-route={l.route} aria-current={cur(l.key)}>{l.label}</a>)}
+  </nav>
+  <button class="btn btn-ghost menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel">Menu</button>
+  <a class="btn btn-primary" href="/#s05" data-track="cta_click" data-track-props='{"cta_id":"header_start"}'>Start <span class="arr" aria-hidden="true">→</span></a>
+</header>
+<div class="menu-panel" id="menuPanel" aria-label="Menu">
+  {links.map(l => <a href={l.href} data-route={l.route} aria-current={cur(l.key)}>{l.label}</a>)}
+  <a href="/#s05">Start a conversation</a>
+</div>

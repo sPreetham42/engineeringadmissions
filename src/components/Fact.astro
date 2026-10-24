@@ -1,0 +1,15 @@
+---
+/* A volatile, sourced value (fee, intake, round date). Withheld automatically inside the freshness
+   lookahead (PRD §10.4); the slot is not rendered at all, so the stale value never reaches the HTML. */
+import { BUILD_TIME, isWithheld } from '../lib/freshness';
+
+interface Props {
+  validUntil: string;          // required for volatile facts: YYYY-MM-DD, inclusive, IST
+  withheld?: string;           // what replaces the value once it's withheld
+}
+const { validUntil, withheld = 'Being re-verified · ask us' } = Astro.props;
+const hide = isWithheld(validUntil, BUILD_TIME);
+---
+{hide
+  ? <span class="withdrawn"><span aria-hidden="true">▲ </span>{withheld}</span>
+  : <span data-valid-until={validUntil}><slot /></span>}

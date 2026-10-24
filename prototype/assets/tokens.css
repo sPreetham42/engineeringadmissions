@@ -1,0 +1,31 @@
+/* Design tokens — every value comes from MOTION.md (§1 colours, §2 type, §3–4 timing and easing). */
+:root{
+  /* colours */
+  --ink:#0b1120; --ink-soft:#131d32; --paper:#f3f0e8; --paper-deep:#e8e4d8;
+  --mint:#8fffe0; --mint-dark:#45c6ad; --mint-ink:#0b6b58;
+  --coral:#ff745c; --coral-ink:#b3402b;
+  --yellow:#f4d35e; --yellow-ink:#7a5b00;
+  --blue:#86a9ff; --blue-ink:#2f53b8;
+  --line:rgba(243,240,232,.16); --line-ink:rgba(11,17,32,.16);
+
+  /* type */
+  --f-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --f-body:Manrope,ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --fs-hero:clamp(2.8rem,1.2rem + 4vw,6rem);
+  --fs-h2:clamp(2.1rem,1.4rem + 3vw,4.4rem);
+  --fs-h3:clamp(1.6rem,1.2rem + 1.4vw,2.8rem);
+
+  /* timing */
+  --t-micro:180ms; --t-short:320ms; --t-medium:600ms; --t-expressive:760ms;
+
+  /* easing */
+  --ease:cubic-bezier(.22,.8,.2,1);
+  --ease-io:cubic-bezier(.65,0,.35,1);
+  --ease-org:cubic-bezier(.34,1.36,.64,1);
+  --ease-measured:cubic-bezier(.4,0,.2,1);
+
+  /* layout */
+  --gut:clamp(16px,4vw,56px);
+  --radius-card:14px;
+}

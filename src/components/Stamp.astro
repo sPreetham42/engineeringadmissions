@@ -1,0 +1,7 @@
+---
+/* Status stamp (MOTION.md §1 grammar): glyph + word, never colour alone. Static: stamps never animate. */
+interface Props { kind: 'fact' | 'verify' }
+const { kind } = Astro.props;
+const glyph = { fact: '◆', verify: '▲' }[kind];
+---
+<span class={`stamp-s ${kind}`}><span aria-hidden="true">{glyph}</span> <slot /></span>

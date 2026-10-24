@@ -1,0 +1,15 @@
+---
+interface Props { note?: string }
+const { note = 'Pre-launch build · illustrative content · not for publication' } = Astro.props;
+---
+<footer>
+  <div class="wrap">
+    <p class="mono g-verify">▲ Information changes every admission cycle. Always confirm with the official authority or institution.</p>
+    <!-- base disclaimer only; the relationship sentence waits for BM-01 (PRD §14.6) -->
+    <p>[CONSULTANCY NAME] provides admission guidance. Admissions and seat allotments are made only by institutions and official authorities, through their published processes. We do not and cannot guarantee admission, a seat or an outcome. Fees are paid only to the institution.</p>
+    <div class="row">
+      <span class="mono">◌ {note}</span>
+      <button class="toggle" type="button" data-motion-toggle aria-pressed="false">❚❚ Pause motion</button>
+    </div>
+  </div>
+</footer>

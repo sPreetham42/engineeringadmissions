@@ -1,0 +1,40 @@
+# Every gate in PRD §15.9–15.10 on every push and pull request. Lab budgets block merges (NFR-PERF-02/03).
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      ASTRO_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Type check
+        run: npm run check
+      - name: Content lint (banned claims, FR-TRUST-08)
+        run: npm run lint:content
+      - name: Unit tests
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: End-to-end + axe (Chromium, Firefox, WebKit, mobile)
+        run: npm run test:e2e
+      - name: Lighthouse budgets
+        run: npm run lhci
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            playwright-report/
+            test-results/
+            .lighthouseci/
+          retention-days: 14
