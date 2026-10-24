@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Fact from '../../components/Fact.astro';
 import Stamp from '../../components/Stamp.astro';
 import GuidanceNote from '../../components/GuidanceNote.astro';
+import ContactLinks from '../../components/ContactLinks.astro';
 // Illustrative record (PRD §12.2). Real records come from schema-validated content files in Phase 4.
 ---
 <Layout
@@ -29,8 +30,8 @@ import GuidanceNote from '../../components/GuidanceNote.astro';
             <a href="#" data-toast="In production this links to the institution's official website, recorded as a sourced Fact (PRD §10).">Official website ↗</a>
           </p>
           <div class="ctas" data-intro style="--d:560ms">
-            <a class="btn btn-primary" href="#ask" data-track="cta_click" data-track-props='{"cta_id":"college_ask"}'>Ask about this college <span class="arr" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#" data-track="contact_click" data-track-props='{"channel":"whatsapp"}' data-toast="WhatsApp is a placeholder. An approved business number must be configured before launch (Q-11).">WhatsApp</a>
+            <a class="btn btn-primary" href="/enquire/?college=sample-engineering-college" data-track="cta_click" data-track-props='{"cta_id":"college_ask"}'>Ask about this college <span class="arr" aria-hidden="true">→</span></a>
+            <ContactLinks context="Hi, I have a question about Sample Institute of Engineering." compact />
             <span class="mono reviewed">Last reviewed · 14 Aug 2026 ◌</span>
           </div>
         </div>
@@ -133,7 +134,7 @@ import GuidanceNote from '../../components/GuidanceNote.astro';
       <div data-reveal style="--d:200ms">
         <p>Your enquiry carries this record with it, so the first conversation starts from the right page.</p>
         <div class="ctas" style="margin-top:22px">
-          <a class="btn btn-primary pulse-once" href="#" data-track="enquiry_start" data-track-props='{"form":"short","context_type":"college"}' data-toast="The enquiry flow is built in Phase 3 (PRD §12.4). It will open prefilled with this college.">Ask about this college <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-primary pulse-once" href="/enquire/?college=sample-engineering-college" data-track="cta_click" data-track-props='{"cta_id":"college_band_ask"}'>Ask about this college <span class="arr" aria-hidden="true">→</span></a>
         </div>
         <div class="routeback"><a class="cta-line" href="/#s02">← Back to the atlas</a><span class="ln" aria-hidden="true"></span></div>
       </div>

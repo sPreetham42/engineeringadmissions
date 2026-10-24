@@ -290,7 +290,9 @@ html:not(.motion) .steps .prog{transform:scaleY(1)}
 .reviewed{opacity:.7}
 @media (max-width:760px){.mast-grid{grid-template-columns:1fr}.locmark{width:150px}}
 .stamp-s{display:inline-flex;flex-wrap:wrap;gap:4px 8px;margin-top:10px;padding:5px 9px;border:1px solid currentColor;border-radius:4px;font:500 10.5px/1.3 var(--f-mono);letter-spacing:.07em;text-transform:uppercase}
-.stamp-s.fact{color:var(--blue-ink)}.stamp-s.verify{color:var(--yellow-ink)}
+/* bright signal colours on ink, -ink variants only on paper (MOTION.md §1 text-on-paper rule) */
+.stamp-s.fact{color:var(--blue)}.stamp-s.verify{color:var(--yellow)}
+.paper .stamp-s.fact{color:var(--blue-ink)}.paper .stamp-s.verify{color:var(--yellow-ink)}
 .panels{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .panel{background:var(--paper-deep);border-radius:var(--radius-card);padding:28px 28px 22px}
 .panel h2{font-size:clamp(1.5rem,1.2rem + 1vw,2.1rem);margin-bottom:6px}
@@ -322,4 +324,148 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
 /* ---------- Reduced motion: final states, no transitions (MOTION.md §6 rule 3) ---------- */
 /* transition:none, not a tiny duration: throttled/background pages may never tick a transition to its end */
 html:not(.motion) *,html:not(.motion) *::before,html:not(.motion) *::after{animation:none!important;transition:none!important}
+}
+
+/* ===================== Phase 3: navigation, inner pages, forms ===================== */
+@layer components{
+/* ---------- Header mega-panels (FR-NAV-02, M-06) ---------- */
+.mega{position:relative}
+.mega-toggle .chev{display:inline-block;margin-left:6px;font-size:10px;transition:transform var(--t-micro) var(--ease)}
+.mega-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.mega-panel{position:absolute;top:calc(100% + 14px);left:-24px;z-index:50;display:grid;grid-template-columns:1fr 220px;gap:28px;min-width:520px;padding:24px;border-radius:var(--radius-card);background:var(--ink-soft);border:1px solid var(--line);box-shadow:0 24px 48px rgba(0,0,0,.35);animation:drop var(--t-short) var(--ease)}
+.mega-panel[hidden]{display:none}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+.mega-panel ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+nav.primary .mega-panel a{font:500 15px/1.3 var(--f-body);letter-spacing:0;text-transform:none;padding:8px 0;display:inline-block}
+.mega-start{border-left:1px solid var(--line);padding-left:22px}
+.mega-start .mono{margin:0 0 10px;font-size:11px}
+.mega-start .cta-line{font-size:15px}
+
+/* ---------- Mobile action bar (FR-NAV-04) ---------- */
+.action-bar{display:none}
+@media (max-width:767px){
+  .action-bar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(19,29,50,.97);border-top:1px solid var(--line)}
+  body.typing .action-bar{display:none}
+  body:has(.action-bar){padding-bottom:76px}
+  html{scroll-padding-bottom:84px} /* focused fields never sit under the bar (WCAG 2.4.11) */
+  .toast{bottom:88px}
+}
+.ab-link{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;border:1px solid var(--line);font:600 14px var(--f-body);text-decoration:none}
+.ab-primary{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+
+/* ---------- Footer ---------- */
+.foot-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:24px}
+.foot-cols ul,.legal{list-style:none;margin:0;padding:0}
+.foot-cols li{padding:4px 0}
+.foot-cols a,.legal a{text-decoration:none}
+.foot-cols a:hover,.legal a:hover{text-decoration:underline}
+.foot-cols .mono{color:var(--mint);margin:0 0 8px}
+.legal{display:flex;flex-wrap:wrap;gap:6px 18px}
+@media (max-width:640px){.foot-cols{grid-template-columns:1fr 1fr}}
+
+/* ---------- Inner page scaffolding ---------- */
+.page-hero{padding-top:150px;padding-bottom:64px}
+.page-hero h1{font-size:clamp(2.6rem,1.4rem + 3.6vw,5.2rem);margin:0 0 20px}
+.page-hero .lead{max-width:56ch}
+.sec-head{margin-bottom:36px}
+.prose{max-width:70ch}
+.prose h2{font-size:clamp(1.5rem,1.2rem + 1vw,2.1rem);margin:48px 0 14px}
+.prose h3{font-size:1.2rem;margin:28px 0 10px}
+.prose li{margin-bottom:6px}
+.draft{display:block;margin:0 0 28px;padding:12px 16px;border:1px dashed var(--yellow);border-radius:10px;color:var(--yellow);font:500 12px/1.5 var(--f-mono);letter-spacing:.05em;text-transform:uppercase}
+.paper .draft{border-color:var(--yellow-ink);color:var(--yellow-ink)}
+.ph{font:500 .85em var(--f-mono)}
+
+/* scope band + sticky reminder (medical, FR-MED-01) */
+.scope-band{display:block;margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--yellow);background:rgba(244,211,94,.08);max-width:70ch}
+.scope-band strong{color:var(--yellow);font:500 12px/1.6 var(--f-mono);letter-spacing:.07em;text-transform:uppercase;display:block;margin-bottom:4px}
+.reminder{position:sticky;bottom:16px;z-index:35;display:flex;gap:12px;align-items:center;justify-content:space-between;width:min(92vw,720px);margin:0 auto;padding:10px 12px 10px 18px;border:1px solid var(--yellow);border-radius:999px;background:var(--ink-soft);font:500 12px/1.4 var(--f-mono);letter-spacing:.05em;color:var(--yellow)}
+.reminder[hidden]{display:none}
+.reminder button{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--paper);font:inherit;cursor:pointer}
+@media (max-width:767px){.reminder{bottom:84px;border-radius:14px}}
+
+/* hub process rows (§12.5) */
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,300px);gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.paper .rows,.paper .rows li{border-color:var(--line-ink)}
+.rows .k{color:var(--mint)}
+.paper .rows .k{color:var(--mint-ink)}
+.rows h3{font-size:1.25rem;margin:0 0 6px}
+.rows p{margin:0}
+@media (max-width:860px){.rows li{grid-template-columns:1fr;gap:6px}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{display:block;padding:22px;border-radius:var(--radius-card);border:1px solid var(--line);background:var(--ink-soft);text-decoration:none;transition:border-color var(--t-micro),transform var(--t-micro) var(--ease)}
+.card:hover,.card:focus-visible{border-color:var(--mint);transform:translateY(-2px)}
+.card h3{font-size:1.3rem;margin:8px 0 6px}
+.card p{margin:0;font-size:15px}
+.paper .card{background:var(--paper-deep);border-color:var(--line-ink)}
+
+/* FAQ (§12.8) */
+.faq{border-top:1px solid var(--line);max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;cursor:pointer;list-style:none;font:500 1.15rem/1.35 var(--f-display)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font:400 1.6rem/1 var(--f-mono);color:var(--mint);transition:transform 220ms var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details>div{padding:0 0 22px;max-width:68ch}
+.faq-group{margin-top:44px}
+.faq-group>h2{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);margin-bottom:10px}
+
+/* ---------- Enquiry form (§12.4, §14.3, FR-ENQ-*) ---------- */
+.enq{max-width:760px}
+.enq fieldset{border:0;margin:0;padding:0;min-width:0}
+.enq .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
+.enq .full{grid-column:1/-1}
+@media (max-width:640px){.enq .grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field[hidden]{display:none}
+.field>label,.field legend{font:600 14px/1.3 var(--f-body);padding:0}
+.field .hint{font-size:13px;margin:0;color:rgba(243,240,232,.78)}
+.enq input[type=text],.enq input[type=tel],.enq input[type=email],.enq select,.enq textarea{width:100%;min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid rgba(243,240,232,.45);background:var(--ink-soft);color:var(--paper);font:400 16px/1.4 var(--f-body)}
+.enq textarea{min-height:110px;resize:vertical}
+.enq input:focus-visible,.enq select:focus-visible,.enq textarea:focus-visible{outline:2px solid var(--mint);outline-offset:1px;border-color:var(--mint)}
+.motion .enq input:focus,.motion .enq select:focus,.motion .enq textarea:focus{animation:pulse-mint 600ms var(--ease) 1}
+@keyframes pulse-mint{0%{box-shadow:0 0 0 0 rgba(143,255,224,.45)}100%{box-shadow:0 0 0 8px rgba(143,255,224,0)}}
+.enq [aria-invalid="true"]{border-color:var(--coral)!important;border-width:2px}
+.err{margin:0;color:var(--coral);font-size:14px;font-weight:600}
+.err:empty{display:none}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(243,240,232,.45);cursor:pointer;font-size:15px}
+.choices input{accent-color:var(--mint);width:18px;height:18px;margin:0}
+.choices label:has(input:checked){border-color:var(--mint);background:rgba(143,255,224,.08)}
+.choices label:has(input:focus-visible){outline:2px solid var(--mint);outline-offset:2px}
+.consent{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:12px;border:1px solid var(--line);font-size:14px}
+.consent input{accent-color:var(--mint);width:20px;height:20px;margin:2px 0 0;flex:none}
+.notice-box{margin:6px 0 0;padding:12px 14px;border-radius:10px;font-size:14px;border:1px solid var(--line);background:rgba(243,240,232,.04)}
+.notice-box p{margin:0 0 6px}
+.alert{padding:14px 16px;border-radius:12px;border:2px solid var(--coral);background:rgba(255,116,92,.08);font-weight:600}
+.alert:empty{display:none}
+.fallback{padding:16px 18px;border-radius:12px;border:1px solid var(--yellow)}
+.fallback strong{color:var(--yellow)}
+.fallback[hidden]{display:none}
+.fallback .ctas{margin-top:10px}
+.ctx-chip{display:inline-flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border-radius:999px;border:1px solid var(--blue);font:500 12px var(--f-mono);letter-spacing:.05em;text-transform:uppercase}
+.ctx-chip[hidden]{display:none}
+.ctx-chip button{min-width:36px;min-height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--paper);cursor:pointer}
+.progress{display:flex;align-items:center;gap:14px;margin:0 0 22px}
+.progress .bar{flex:1;max-width:220px;height:2px;background:var(--line);position:relative;overflow:hidden}
+.progress .bar b{position:absolute;inset:0;background:var(--mint);transform-origin:left;transform:scaleX(.5);transition:transform var(--t-short) var(--ease)}
+.progress[data-step="2"] .bar b{transform:scaleX(1)}
+.form-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn.busy .arr{animation:spin 900ms linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.confirm{padding:30px;border-radius:var(--radius-card);border:1px solid var(--mint);background:var(--ink-soft)}
+.confirm[hidden]{display:none}
+.confirm h2{font-size:clamp(1.8rem,1.4rem + 1.4vw,2.6rem);margin-bottom:12px}
+.confirm .ref{display:inline-block;margin:6px 0 18px;padding:6px 12px;border:1px solid var(--mint);border-radius:4px;color:var(--mint);transform:rotate(-1.5deg)}
+.motion .confirm.landing{animation:land 500ms var(--ease-org) 1}
+@keyframes land{0%{opacity:0;transform:translateY(16px) scale(.98)}100%{opacity:1;transform:none}}
+.hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+}
+
+@layer components{
+/* medical hub: "measured" temperament (MOTION.md §4) */
+body[data-page-type="hub_medical"]{--t-medium:780ms;--t-expressive:990ms;--ease:cubic-bezier(.4,0,.2,1)}
+.motion body[data-page-type="hub_medical"] [data-reveal]{transform:none}
 }

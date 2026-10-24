@@ -38,11 +38,11 @@ test('medical scope note shows before anything else in the panel (FR-MED-01)', a
   await expect(panel.locator(':scope > *').first()).toHaveText(/not medical advice/i);
 });
 
-test('header pathway link switches in place without reloading', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'desktop navigation');
+test('atlas pathway node switches the route in place without reloading', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => ((window as any).__marker = 1));
-  await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Medical' }).click();
+  // keyboard activation: on mobile the node sits below the fold and flattens as it scrolls in, so a pointer click never sees it "stable"
+  await page.locator('#nodes').getByRole('link', { name: 'Medical' }).press('Enter');
   await expect(visiblePanel(page)).toHaveAttribute('id', 'p-med');
   expect(await page.evaluate(() => (window as any).__marker)).toBe(1);
 });

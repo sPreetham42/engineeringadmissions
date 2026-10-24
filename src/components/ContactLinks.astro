@@ -1,0 +1,13 @@
+---
+/* Call / WhatsApp actions. Until Q-11 supplies real details they show a "pending" notice instead
+   of a fake number. WhatsApp text carries page context only (FR-ENQ-06). */
+import { site, pending, whatsappHref } from '../lib/site';
+interface Props { context: string; class?: string; compact?: boolean }
+const { context, class: cls = 'btn btn-ghost', compact = false } = Astro.props;
+const wa = whatsappHref(context);
+const tel = site.contact.phone ? `tel:${site.contact.phone}` : null;
+---
+<a class={cls} href={wa ?? '#'} data-toast={wa ? undefined : pending.whatsapp}
+   data-track="contact_click" data-track-props='{"channel":"whatsapp"}' rel={wa ? 'noopener' : undefined}>WhatsApp</a>
+<a class={cls} href={tel ?? '#'} data-toast={tel ? undefined : pending.call}
+   data-track="contact_click" data-track-props='{"channel":"call"}'>{compact ? 'Call' : (site.contact.phone ?? 'Call')}</a>

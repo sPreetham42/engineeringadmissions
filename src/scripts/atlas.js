@@ -35,8 +35,8 @@ import { M } from './motion.js';
   const nodes = $$('.node', nodesEl).map(el => {
     const id = el.dataset.id, sp = document.createElementNS(NS, 'line');
     sp.setAttribute('class', 'spoke'); $('#spokes').appendChild(sp);
-    ['mouseenter', 'focus'].forEach(ev => el.addEventListener(ev, () => sp.classList.add('hot')));
-    ['mouseleave', 'blur'].forEach(ev => el.addEventListener(ev, () => sp.classList.remove('hot')));
+    ['mouseenter', 'focus'].forEach(ev => el.addEventListener(ev, () => { sp.classList.add('hot'); M.tick(); }));
+    ['mouseleave', 'blur'].forEach(ev => el.addEventListener(ev, () => { sp.classList.remove('hot'); M.tick(); }));
     return { id, el, spoke: sp, ring: 182, ...DEF[id], rel: REL.eng[id], relT: REL.eng[id], px: 0, py: 0 };
   });
 
@@ -72,7 +72,7 @@ import { M } from './motion.js';
   let S = 1, scale = 1, heroH = 1, vh = innerHeight, vw = innerWidth, stepsTop = [], methodTop = 0, methodH = 1;
   M.onMeasure(() => {
     vh = innerHeight; vw = innerWidth;
-    S = sq.offsetWidth; scale = S / VB;
+    S = sq.offsetWidth; scale = S / VB || 1; // 0 before layout (hidden tab) would divide by zero in the spokes
     heroH = $('#top').offsetHeight;
     const m = $('#s03'), mTop = m.getBoundingClientRect().top + scrollY;
     methodTop = mTop; methodH = m.offsetHeight;
@@ -143,7 +143,8 @@ import { M } from './motion.js';
       const off = rm ? 0 : n.depth;
       n.px = (sx - VBMIN) * scale - px * off; n.py = (sy - VBMIN) * scale - py * off;
       n.el.style.transform = `translate(${n.px.toFixed(1)}px,${n.py.toFixed(1)}px) translate(-50%,-50%)`;
-      const fade = rm ? 1 : 1 - clamp((p - dissolveAt[n.id]) / .2);
+      // a focused node never dissolves: hiding it would drop keyboard focus (mobile focus-scroll flattens the atlas)
+      const fade = rm || n.el === document.activeElement ? 1 : 1 - clamp((p - dissolveAt[n.id]) / .2);
       n.el.style.opacity = String(Math.min(fade, .35 + .65 * clamp((n.rel - .3) / .4)));
       n.el.style.visibility = fade < .02 ? 'hidden' : '';
       n.spoke.setAttribute('x1', C); n.spoke.setAttribute('y1', C);

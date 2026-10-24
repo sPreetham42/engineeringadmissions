@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import ContactLinks from '../components/ContactLinks.astro';
+import { site } from '../lib/site';
+const c = site.contact;
+---
+<Layout title="Contact — [CONSULTANCY NAME]" description="Call, WhatsApp, email or send us a short enquiry." pageType="contact">
+  <PageHero label="Contact" lines={['Talk to us before', 'you decide.']} rail="Contact">
+    <p class="lead">A conversation first. No pressure, and no promises we can’t keep.</p>
+  </PageHero>
+  <section style="padding-top:0" data-rail="Reach us" aria-label="Contact details and enquiry form">
+    <div class="wrap two">
+      <div>
+        <p class="label mono">Reach us directly</p>
+        <div class="ctas" style="margin-bottom:24px"><ContactLinks context="Hi, I'd like to ask about admissions." /></div>
+        <dl class="ledger" style="display:grid;grid-template-columns:auto 1fr;gap:10px 18px">
+          <dt class="mono">Email</dt><dd style="margin:0">{c.email ?? <span class="ph">[Q-11]</span>}</dd>
+          <dt class="mono">Address</dt><dd style="margin:0">{c.address ?? <span class="ph">[Q-11 · in-person meetings by appointment?]</span>}</dd>
+          <dt class="mono">Hours</dt><dd style="margin:0">{c.hours ?? <span class="ph">[Q-10]</span>}</dd>
+        </dl>
+      </div>
+      <div>
+        <p class="label mono">Or send a short enquiry</p>
+        <EnquiryForm variant="short" />
+      </div>
+    </div>
+  </section>
+</Layout>

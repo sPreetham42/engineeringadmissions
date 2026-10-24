@@ -1,0 +1,24 @@
+# Daily synthetic enquiry through the live pipeline (PRD §15.5.3). Skips until the site is deployed
+# and SITE_URL + SYNTHETIC_TOKEN secrets exist. The lead store's dailySyntheticCheck alerts if it never lands.
+name: Synthetic enquiry
+on:
+  schedule:
+    - cron: '30 3 * * *' # 09:00 IST
+  workflow_dispatch:
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post a test enquiry
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+          SYNTHETIC_TOKEN: ${{ secrets.SYNTHETIC_TOKEN }}
+        run: |
+          if [ -z "$SITE_URL" ] || [ -z "$SYNTHETIC_TOKEN" ]; then echo "Not configured yet; skipping."; exit 0; fi
+          key="synthetic-$(date -u +%Y%m%d)-$(head -c6 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+          body=$(printf '{"name":"Synthetic Test","phone":"9000000000","role":"other","pathway":"exploring","stage":"class12","consent":true,"consentVersion":"synthetic","idempotencyKey":"%s","sourcePage":"/synthetic"}' "$key")
+          code=$(curl -s -o out.json -w '%{http_code}' -X POST "$SITE_URL/api/enquire" \
+            -H 'content-type: application/json' -H 'accept: application/json' -H "x-synthetic-token: $SYNTHETIC_TOKEN" -d "$body")
+          cat out.json; echo
+          test "$code" = 200 || { echo "::error::synthetic enquiry returned $code"; exit 1; }

@@ -1,10 +1,11 @@
 ---
 /* Consultancy guidance (PRD §10.3): opinion with a named, accountable author.
    Medical-stream notes need an approved adviser (FR-MED-03); that guard arrives with the Phase 4 schemas. */
-interface Props { author: string; date: string; illustrative?: boolean; delay?: number }
-const { author, date, illustrative = false, delay = 0 } = Astro.props;
+interface Props { author: string; date: string; illustrative?: boolean; draft?: boolean; delay?: number }
+const { author, date, illustrative = false, draft = false, delay = 0 } = Astro.props;
+const status = draft ? ' · ◌ draft, author to approve' : illustrative ? ' · ◌ illustrative' : '';
 ---
 <div class="gnote" data-reveal style={`--d:${delay}ms`}>
   <p><slot /></p>
-  <span class="by">✎ Guidance · {author} · {date}{illustrative && ' · ◌ illustrative'}</span>
+  <span class="by">✎ Guidance · {author} · {date}{status}</span>
 </div>

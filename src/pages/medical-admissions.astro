@@ -1,0 +1,112 @@
+---
+/* Medical hub, M1 scope only (PRD §2.5, FR-MED-01). No personalised-advice wording and no medical
+   GuidanceNotes until LG-03 passes. The founder is never presented as a medical-admissions specialist. */
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Stamp from '../components/Stamp.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const options = [
+  { h: 'MBBS', p: 'The undergraduate medical degree. Admission is through NEET-UG.' },
+  { h: 'BDS', p: 'The undergraduate dental degree. Admission is through NEET-UG.' },
+  { h: 'AYUSH degrees', p: 'BAMS, BHMS, BUMS and related degrees. Admission is through NEET-UG, with separate counselling.' },
+  { h: 'Seat categories', p: 'All India Quota, state quota, deemed-university, management and NRI seats each follow their own published rules.' }
+];
+const steps = [
+  { k: '01 · Exam', h: 'NEET-UG', p: 'One national exam leads to every route on this page. Registration, eligibility and dates are set by the exam body.', src: 'NTA' },
+  { k: '02 · Counselling', h: 'More than one counselling process', p: 'MCC runs counselling for the All India Quota in government colleges, deemed universities and central institutions. Each state authority (for example, KEA in Karnataka) runs counselling for its state seats.', src: 'mcc.nic.in · state authorities' },
+  { k: '03 · Management and NRI seats', h: 'Also filled through official counselling in most states', verify: true, p: 'Management and NRI quota medical seats are usually allotted through the state authority, or through MCC for deemed universities, under published rules. Rules differ by state and change: check the current rules with the authority.', src: 'MCC and state authority notices' },
+  { k: '04 · Choose', h: 'Fill your choices, in your order', decide: true, p: 'You list colleges in order of preference. The choices, and the submission, are yours.', src: 'Each authority’s published rules' },
+  { k: '05 · Rounds and reporting', h: 'Allotment round by round, then reporting', p: 'After each round you report, upgrade or exit as the rules allow. Fees are paid only to the institution or authority, as the notice says.', src: 'Each authority’s round schedule' }
+];
+---
+<Layout
+  title="Medical admissions — [CONSULTANCY NAME]"
+  description="How medical admission works in India, from official sources: NEET-UG, MCC and state counselling, management and NRI seats. Process information, not medical advice."
+  pageType="hub_medical" current="medical"
+  contactContext="Hi, I have a question about the medical admission process."
+>
+  <PageHero label="Medical admissions · a measured map" lines={['Medical needs a', 'measured map.']} rail="Medical">
+    <div class="scope-band" role="note">
+      <strong>▲ Official process information · not medical advice</strong>
+      We explain how the official medical admission process works, from official sources. We do not currently offer personalised medical-college recommendations. <span class="ph">[Updated when LG-03 passes]</span>
+    </div>
+    <p class="lead">NEET-UG results lead into more than one counselling process. Here is each official step, so you know what to check, and with whom.</p>
+  </PageHero>
+
+  <section id="options" class="paper" data-rail="Options" aria-labelledby="h-opt">
+    <div class="wrap">
+      <div class="sec-head" data-reveal><p class="label mono">Understanding the options</p><h2 id="h-opt">What the courses and seat types are.</h2></div>
+      <div class="cards">
+        {options.map((o, i) => (
+          <div class="card" data-reveal style={`--d:${i * 90}ms`}><span class="mono g-fact">◆ Fact</span><h3>{o.h}</h3><p>{o.p}</p></div>
+        ))}
+      </div>
+      <p style="margin-top:18px"><Stamp kind="fact">Source · NMC, NTA, MCC · re-check for the 2027 cycle</Stamp></p>
+    </div>
+  </section>
+
+  <section id="how" data-rail="How it works" aria-labelledby="h-how">
+    <span class="signal" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="sec-head" data-reveal><p class="label mono">How counselling works</p><h2 id="h-how">One exam, several official processes.</h2></div>
+      <ol class="rows">
+        {steps.map((s, i) => (
+          <li data-reveal style={`--d:${i * 110}ms`}>
+            <span class="k mono">{s.decide && <span class="g-decide" aria-hidden="true">● </span>}{s.k}</span>
+            <div><h3>{s.h}</h3><p>{s.p}</p></div>
+            <div>{s.verify
+              ? <Stamp kind="verify">Verify · {s.src} · rules differ by state</Stamp>
+              : <Stamp kind="fact">Source · {s.src} · re-check for the 2027 cycle</Stamp>}</div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="paper" data-rail="Where we help" aria-labelledby="h-help">
+    <div class="wrap two">
+      <div data-reveal><p class="label mono">Where we help</p><h2 id="h-help">What we can do on medical admissions today.</h2></div>
+      <div data-reveal style="--d:120ms">
+        <ul class="check" style="grid-template-columns:1fr">
+          <li>Explain each official step and which processes apply</li>
+          <li>Point you to the official notices, documents lists and dates</li>
+          <li>Help you follow the official registration steps <span class="ph">[only if BM-01b covers medical]</span></li>
+        </ul>
+        <p class="draft">Personalised medical-college recommendations need a verified medical-admissions adviser (LG-03). Until then we don’t offer them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-rail="FAQ" aria-labelledby="h-faq">
+    <span class="signal" aria-hidden="true"></span>
+    <div class="wrap">
+      <p class="label mono">Questions</p>
+      <h2 id="h-faq" data-reveal>Medical questions families ask.</h2>
+      <div class="faq" style="margin-top:28px">
+        <details><summary>Can you guarantee an MBBS seat?</summary><div><p>No. Medical seats are allotted only through the official counselling processes. No one can honestly guarantee a seat.</p></div></details>
+        <details><summary>Do you give medical advice?</summary><div><p>No. We explain the official admission process. We are not a source of medical advice, and we do not currently recommend specific medical colleges.</p></div></details>
+        <details><summary>How are management-quota medical seats filled?</summary><div><p>In most states they are filled through official counselling under published rules, not directly by colleges. Check the current rules with your state authority or MCC.</p></div></details>
+        <details><summary>Where do I pay fees?</summary><div><p>Only where the official allotment or institution notice says: the institution’s or authority’s official account, against an official receipt. Never pay an individual.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lines={['Ask about the', 'medical process.']} href="/enquire/?pathway=medical" cta="Ask about the medical process" context="Hi, I have a question about the medical admission process." ctaId="hub_medical_ask">
+    <p>We can explain the official process and what to check next. We don’t currently offer personalised medical-college recommendations.</p>
+  </CtaBand>
+
+  <div class="reminder" id="medReminder" role="note">
+    <span>▲ Rules and dates change every cycle. Check with MCC or your state authority.</span>
+    <button type="button" id="medReminderClose">Hide for now</button>
+  </div>
+  <script>
+    // dismissible for this session only, never removed for good (PRD §12.5)
+    const r = document.getElementById('medReminder')!;
+    try { if (sessionStorage.getItem('med-reminder') === 'hidden') r.hidden = true; } catch { /* storage blocked: keep it visible */ }
+    document.getElementById('medReminderClose')!.addEventListener('click', () => {
+      r.hidden = true;
+      try { sessionStorage.setItem('med-reminder', 'hidden'); } catch { /* fine: hides for this page view */ }
+    });
+  </script>
+</Layout>

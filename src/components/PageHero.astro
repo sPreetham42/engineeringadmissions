@@ -1,0 +1,14 @@
+---
+/* Inner-page opening: mono label, masked headline, lead (M-01 intro on load). */
+interface Props { label: string; lines: string[]; rail?: string }
+const { label, lines, rail = 'Top' } = Astro.props;
+---
+<section class="page-hero" data-rail={rail} aria-labelledby="h1">
+  <div class="wrap">
+    <p class="label mono" data-intro style="--d:0ms">{label}</p>
+    <h1 id="h1" class="intro-lines" aria-label={lines.join(' ')}>
+      {lines.map((l, i) => <span class="line" aria-hidden="true"><span style={`--d:${120 + i * 110}ms`}>{l}</span></span>)}
+    </h1>
+    <div data-intro style="--d:420ms"><slot /></div>
+  </div>
+</section>

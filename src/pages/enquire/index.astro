@@ -1,0 +1,16 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import EnquiryForm from '../../components/EnquiryForm.astro';
+---
+<Layout title="Start a conversation — [CONSULTANCY NAME]" description="Tell us where you are in the admission process. Two short steps; the second is optional." pageType="enquiry" focused>
+  <section class="page-hero" style="padding-bottom:40px" aria-labelledby="h1">
+    <div class="wrap">
+      <p class="label mono">Start a conversation</p>
+      <h1 id="h1">Bring the question.</h1>
+      <p class="lead">Two short steps. The second is optional. We’ll get back to you by phone or WhatsApp.</p>
+    </div>
+  </section>
+  <section style="padding-top:0" aria-label="Enquiry form">
+    <div class="wrap"><EnquiryForm /></div>
+  </section>
+</Layout>

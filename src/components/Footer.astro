@@ -1,13 +1,25 @@
 ---
 interface Props { note?: string }
 const { note = 'Pre-launch build · illustrative content · not for publication' } = Astro.props;
+const cols = [
+  ['Pathways', [['Engineering admissions', '/engineering-admissions/'], ['Medical admissions', '/medical-admissions/'], ['A sample college record', '/colleges/sample-engineering-college/']]],
+  ['The consultancy', [['About', '/about/'], ['How we help', '/services/'], ['Contact', '/contact/']]],
+  ['Help', [['FAQ', '/faq/'], ['Start a conversation', '/enquire/']]]
+] as const;
+const legal = [['Privacy', '/privacy/'], ['Terms', '/terms/'], ['Disclaimer', '/disclaimer/'], ['Cookies', '/cookies/']];
 ---
 <footer>
   <div class="wrap">
+    <nav class="foot-cols" aria-label="Footer">
+      {cols.map(([h, ls]) => (
+        <div><p class="mono">{h}</p><ul>{ls.map(([t, href]) => <li><a href={href}>{t}</a></li>)}</ul></div>
+      ))}
+    </nav>
     <p class="mono g-verify">▲ Information changes every admission cycle. Always confirm with the official authority or institution.</p>
     <!-- base disclaimer only; the relationship sentence waits for BM-01 (PRD §14.6) -->
     <p>[CONSULTANCY NAME] provides admission guidance. Admissions and seat allotments are made only by institutions and official authorities, through their published processes. We do not and cannot guarantee admission, a seat or an outcome. Fees are paid only to the institution.</p>
     <div class="row">
+      <ul class="legal">{legal.map(([t, href]) => <li><a href={href}>{t}</a></li>)}</ul>
       <span class="mono">◌ {note}</span>
       <button class="toggle" type="button" data-motion-toggle aria-pressed="false">❚❚ Pause motion</button>
     </div>

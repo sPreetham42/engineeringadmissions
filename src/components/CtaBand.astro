@@ -1,0 +1,21 @@
+---
+/* Closing conversion band (M-14): border draws, headline rises, primary CTA pulses once. */
+import ContactLinks from './ContactLinks.astro';
+interface Props { lines: string[]; href: string; cta: string; context: string; ctaId: string; rail?: string }
+const { lines, href, cta, context, ctaId, rail = 'Ask' } = Astro.props;
+---
+<section class="convo" data-rail={rail} aria-labelledby="h-cta" data-in-view>
+  <span class="border" aria-hidden="true"></span>
+  <div class="wrap two">
+    <h2 id="h-cta" class="reveal-lines" data-reveal-lines aria-label={lines.join(' ')}>
+      {lines.map((l, i) => <span class="line" aria-hidden="true"><span style={`--d:${i * 110}ms`}>{l}</span></span>)}
+    </h2>
+    <div data-reveal style="--d:200ms">
+      <slot />
+      <div class="ctas" style="margin-top:22px">
+        <a class="btn btn-primary pulse-once" href={href} data-track="cta_click" data-track-props={JSON.stringify({ cta_id: ctaId })}>{cta} <span class="arr" aria-hidden="true">→</span></a>
+        <ContactLinks context={context} />
+      </div>
+    </div>
+  </div>
+</section>

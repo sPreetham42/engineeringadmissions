@@ -2,7 +2,9 @@ import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 // NFR-A11Y-01: zero serious or critical axe violations on every template (WCAG 2.2 AA rule set).
-for (const path of ['/', '/colleges/sample-engineering-college/', '/404.html']) {
+import { PAGES } from './pages';
+
+for (const path of [...PAGES, '/404.html']) {
   for (const reduced of [false, true]) {
     test(`axe: ${path}${reduced ? ' (reduced motion)' : ''}`, async ({ page }) => {
       if (reduced) await page.emulateMedia({ reducedMotion: 'reduce' });

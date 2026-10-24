@@ -1,0 +1,47 @@
+---
+/* FAQ (PRD §12.8): native <details>, several open at once. Answers bound to open decisions show placeholders. */
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const groups: { h: string; qs: [string, string][] }[] = [
+  { h: 'Scope and trust', qs: [
+    ['Can you guarantee admission or a seat?', 'No. Admissions and seat allotments are made only by institutions and official authorities, through their published processes. No one can honestly guarantee a seat.'],
+    ['How are you paid?', '[BM-01e]'],
+    ['Do you help outside Karnataka?', '[Q-05]'],
+    ['Is the founder a medical professional?', 'No. Dr. Lohith J.J. is an educator in computer science. Our medical pages explain the official process only.']
+  ] },
+  { h: 'Process and fees', qs: [
+    ['What is a management-quota seat?', 'A seat an institution fills under its published process and the state’s rules, outside the government and other official quotas. The fee is set and published by the institution.'],
+    ['Where should fees be paid?', 'Only to the institution’s or authority’s official account, as its notice says, against an official receipt. Never to an individual, including us.'],
+    ['Who makes the choices during counselling?', 'You do. The choices and every submission are yours; we help you see the options and the rules first.']
+  ] },
+  { h: 'Medical scope', qs: [
+    ['Do you recommend medical colleges?', 'Not currently. We explain the official medical admission process. Personalised medical recommendations need a verified medical-admissions adviser, which we don’t yet have.'],
+    ['How are management-quota medical seats filled?', 'In most states, through official counselling under published rules. Check the current rules with your state authority or MCC.']
+  ] },
+  { h: 'Data and privacy', qs: [
+    ['What do you do with my details?', 'We use them only to contact you about your admission question. See the privacy notice for what we collect, how long we keep it and how to ask us to delete it.'],
+    ['Can a student under 18 enquire?', 'Yes, with a parent or guardian’s details and consent. The form asks for them.']
+  ] }
+];
+const isPh = (a: string) => a.startsWith('[');
+---
+<Layout title="Questions — [CONSULTANCY NAME]" description="Straight answers about scope, fees, the official process, medical admissions and your data." pageType="faq">
+  <PageHero label="FAQ" lines={['Straight answers,', 'first.']} rail="FAQ">
+    <p class="lead">If your question isn’t here, ask us. We would rather say “we don’t know yet” than guess.</p>
+  </PageHero>
+  <section data-rail="Questions" aria-label="Questions" style="padding-top:0">
+    <div class="wrap">
+      {groups.map(g => (
+        <div class="faq-group" data-reveal>
+          <h2>{g.h}</h2>
+          <div class="faq">
+            {g.qs.map(([q, a]) => <details><summary>{q}</summary><div><p class={isPh(a) ? 'ph' : undefined}>{isPh(a) ? `${a} answer pending an owner decision` : a}</p></div></details>)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <CtaBand lines={['Still unsure?', 'Ask us.']} href="/enquire/" cta="Start a conversation" context="Hi, I have a question that isn't in your FAQ." ctaId="faq_start" />
+</Layout>

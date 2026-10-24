@@ -1,0 +1,63 @@
+---
+/* About (PRD §12.6): "a calm academic archive". Founder facts are the verified, self-published ones
+   from PRD §3.1; institution naming waits for Q-02. No quote is attributed until supplied. */
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Stamp from '../components/Stamp.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const credentials = [
+  ['Professor & Head of Department, CSE (IoT & Cyber Security incl. Blockchain Technology)', '[institution naming: Q-02]'],
+  ['Ph.D., National Institute of Technology, Tiruchirappalli (2024)', ''],
+  ['20+ years of teaching and research in computer science', ''],
+  ['Chairs a Board of Studies and Board of Examiners', ''],
+  ['Resource person at 60+ AICTE-sponsored faculty development programmes and workshops', ''],
+  ['Guest faculty, BITS Pilani WILP, since 2011', '']
+];
+---
+<Layout title="About — [CONSULTANCY NAME]" description="Who we are, how we work, and the educator behind the consultancy." pageType="about" current="about">
+  <PageHero label="About" lines={['Choose a college the way', 'an educator would.']} rail="About">
+    <p class="lead">[CONSULTANCY NAME] helps families understand college admissions in India: which routes exist, what each institution officially publishes, and what to check before deciding.</p>
+  </PageHero>
+
+  <section class="paper" data-rail="Principles" aria-labelledby="h-pr">
+    <div class="wrap two">
+      <div class="sticky" data-reveal><p class="label mono">Principles</p><h2 id="h-pr">How we work.</h2></div>
+      <ol class="rows">
+        <li data-reveal><span class="k mono">01</span><div><h3>We never promise a seat.</h3><p>Seats are allotted only by institutions and official authorities.</p></div><div></div></li>
+        <li data-reveal style="--d:80ms"><span class="k mono">02</span><div><h3>We cite every fact.</h3><p>Every fact shows its official source and the date it was checked.</p></div><div></div></li>
+        <li data-reveal style="--d:160ms"><span class="k mono">03</span><div><h3>We tell you how we’re paid.</h3><p>See “How we’re paid” below.</p></div><div></div></li>
+        <li data-reveal style="--d:240ms"><span class="k mono">04</span><div><h3>We tell you when we’re not the right fit.</h3><p>Including when a question needs a different kind of expert.</p></div><div></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="founder" data-rail="Founder" aria-labelledby="h-f">
+    <span class="signal" aria-hidden="true"></span>
+    <div class="wrap two">
+      <div class="sticky" data-reveal><p class="label mono">Founder · academic role</p><h2 id="h-f">Dr. Lohith J.J.</h2></div>
+      <div data-reveal style="--d:120ms">
+        <ul class="check" style="grid-template-columns:1fr">
+          {credentials.map(([c, ph]) => <li>{c} {ph && <span class="ph">{ph}</span>}</li>)}
+        </ul>
+        <p><Stamp kind="fact">Source · founder’s academic profile, drlohithjj.in · checked 23 Oct 2026</Stamp></p>
+        <p style="margin-top:14px"><a class="cta-line" href="https://drlohithjj.in/" rel="noopener">Full academic profile ↗</a></p>
+        <p class="notice-box">Dr. Lohith J.J. is an educator in computer science, not a medical professional. Our medical pages explain official processes only.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper" data-rail="Who does what" aria-labelledby="h-w">
+    <div class="wrap two">
+      <div class="sticky" data-reveal><p class="label mono">Who does what · how we’re paid</p><h2 id="h-w">Plainly stated.</h2></div>
+      <div data-reveal style="--d:120ms" class="prose">
+        <p class="draft">Draft · these sections are written once the owner answers BM-01 and Q-02 (PRD §2.4, §14.6)</p>
+        <h3>Who does what</h3><p class="ph">[BM-01g: who delivers each service, and what the founder personally does]</p>
+        <h3>How we’re paid</h3><p class="ph">[BM-01e: fees from families, and any payment or benefit from institutions]</p>
+        <h3>Employment disclosure</h3><p class="ph">[Q-02: the founder’s role at their institution, and how we handle advice about it]</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lines={['Bring the question.', 'We’ll map the next step.']} href="/enquire/" cta="Start a conversation" context="Hi, I have a question about admissions." ctaId="about_start" />
+</Layout>

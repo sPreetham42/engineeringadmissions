@@ -1,0 +1,11 @@
+---
+/* Persistent mobile action bar (FR-NAV-04): WhatsApp · Call · Enquire. Below 768 px only;
+   hidden on the enquiry flow and while the on-screen keyboard is likely open (nav.js). */
+import ContactLinks from './ContactLinks.astro';
+interface Props { context: string }
+const { context } = Astro.props;
+---
+<nav class="action-bar" aria-label="Quick contact">
+  <ContactLinks context={context} class="ab-link" compact />
+  <a class="ab-link ab-primary" href="/enquire/" data-track="cta_click" data-track-props='{"cta_id":"action_bar_enquire"}'>Enquire</a>
+</nav>

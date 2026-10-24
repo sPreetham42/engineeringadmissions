@@ -5,6 +5,9 @@
       "startServerReadyPattern": "4321",
       "url": [
         "http://localhost:4321/",
+        "http://localhost:4321/engineering-admissions/",
+        "http://localhost:4321/medical-admissions/",
+        "http://localhost:4321/enquire/",
         "http://localhost:4321/colleges/sample-engineering-college/"
       ],
       "numberOfRuns": 3,

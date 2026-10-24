@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ContactLinks from '../components/ContactLinks.astro';
 ---
 <Layout
   title="[CONSULTANCY NAME] — A decision atlas for Indian admissions"
@@ -31,7 +32,7 @@ import Layout from '../layouts/Layout.astro';
     </form>
     <div class="ctas" data-intro style="--d:700ms">
       <a class="btn btn-primary" href="#s02" data-track="cta_click" data-track-props='{"cta_id":"hero_explore"}'>Explore the atlas <span class="arr" aria-hidden="true">→</span></a>
-      <a class="btn btn-ghost" href="#s05" data-track="cta_click" data-track-props='{"cta_id":"hero_talk"}'>Talk through your options <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="/enquire/" data-track="cta_click" data-track-props='{"cta_id":"hero_talk"}'>Talk through your options <span class="arr" aria-hidden="true">→</span></a>
     </div>
     <p class="trust mono" data-intro style="--d:820ms"><span><span class="g-fact" aria-hidden="true">◆</span> Engineering · Medical · Management quota</span><span><span class="g-verify" aria-hidden="true">▲</span> Guidance, never seat guarantees</span></p>
   </div>
@@ -124,7 +125,7 @@ import Layout from '../layouts/Layout.astro';
           <li><span class="g" aria-hidden="true">●</span>Management quota</li><li class="arrow" aria-hidden="true">→</li><li><span class="a" aria-hidden="true">■</span>Institution (published process)</li>
         </ul>
         <ul class="check"><li>Which seat types you're eligible for</li><li>Which authority or institution allots each seat type</li><li>Management quota: the published fee and the official way to pay</li><li>Branch vs college trade-offs</li></ul>
-        <a class="btn btn-primary cta-arrow" href="/colleges/sample-engineering-college/">See a sample college record <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-primary cta-arrow" href="/engineering-admissions/">Explore engineering admissions <span class="arr" aria-hidden="true">→</span></a>
       </div>
       <div role="tabpanel" id="p-med" aria-labelledby="t-med" tabindex="0">
         <span class="scope">▲ Official process information · not medical advice · check dates with MCC or your state authority</span>
@@ -134,7 +135,7 @@ import Layout from '../layouts/Layout.astro';
           <li><span class="g" aria-hidden="true">●</span>NEET-UG</li><li class="arrow" aria-hidden="true">→</li><li><span class="a" aria-hidden="true">■</span>MCC · AIQ · deemed · central</li><li><span class="a" aria-hidden="true">■</span>State authority (e.g. KEA)</li>
         </ul>
         <ul class="check"><li>Which counselling processes apply</li><li>How management-quota medical seats are allotted, from official sources</li><li>Documents from the official lists</li><li>Dates to confirm with the authority</li></ul>
-        <a class="btn btn-primary cta-arrow" href="#s05">Ask about the medical process <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-primary cta-arrow" href="/medical-admissions/">See the medical process <span class="arr" aria-hidden="true">→</span></a>
       </div>
       <div role="tabpanel" id="p-exp" aria-labelledby="t-exp" tabindex="0">
         <h3><span class="line"><span>Still exploring?</span></span><span class="line"><span>Start with questions.</span></span></h3>
@@ -143,7 +144,7 @@ import Layout from '../layouts/Layout.astro';
           <li><span class="q" aria-hidden="true">○</span>Which subjects energise you?</li><li><span class="q" aria-hidden="true">○</span>Budget and location?</li><li><span class="q" aria-hidden="true">○</span>Which exams are you eligible for?</li>
         </ul>
         <ul class="check"><li>Courses beyond the usual two</li><li>Exams you might have missed</li><li>What each route asks of you</li><li>A short list of next questions</li></ul>
-        <a class="btn btn-primary cta-arrow" href="#s05">Talk it through <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-primary cta-arrow" href="/enquire/?pathway=exploring">Talk it through <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
@@ -218,9 +219,8 @@ import Layout from '../layouts/Layout.astro';
     <div data-reveal style="--d:200ms">
       <p>A conversation first. No pressure, and no promises we can't keep.</p>
       <div class="ctas" style="margin-top:22px">
-        <a class="btn btn-primary pulse-once" href="#" data-track="enquiry_start" data-track-props='{"form":"short","context_type":"none"}' data-toast="The enquiry flow is built in Phase 3 (PRD §12.4). Email will be optional (OD-05).">Start a conversation <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="#" data-track="contact_click" data-track-props='{"channel":"whatsapp"}' data-toast="WhatsApp is a placeholder. An approved business number must be configured before launch (Q-11).">WhatsApp</a>
-        <a class="btn btn-ghost" href="#" data-track="contact_click" data-track-props='{"channel":"call"}' data-toast="The phone number is a placeholder pending owner approval (Q-11).">Call</a>
+        <a class="btn btn-primary pulse-once" href="/enquire/" data-track="cta_click" data-track-props='{"cta_id":"home_start"}'>Start a conversation <span class="arr" aria-hidden="true">→</span></a>
+        <ContactLinks context="Hi, I have a question about admissions." />
       </div>
     </div>
   </div>
