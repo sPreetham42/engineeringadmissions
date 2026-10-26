@@ -21,6 +21,9 @@ const options = {
   type: Object.entries(TYPES).filter(([k]) => colleges.some(c => c.type === k)),
   route: Object.entries(ROUTES).filter(([k]) => colleges.some(c => c.routes.includes(k as never))).map(([k, r]) => [k, `${r.label} (${r.authority})`])
 };
+// quick starts under the search box and in the empty state; each sets one real filter value
+const suggestions = [['city', 'Bengaluru', 'Bengaluru'], ['branch', 'computer-science', 'Computer science'], ['route', 'josaa-jee-main', 'JEE Main'], ['route', 'management', 'Management quota']]
+  .filter(([f, v]) => options[f as keyof typeof options].some(([k]) => k === v));
 const facetLabels = { state: ['State', 'All states'], city: ['City', 'All cities'], branch: ['Branch', 'All branches'], type: ['Institution type', 'All types'], route: ['Admission route', 'All routes'] };
 const checked = colleges.map(c => c.verifiedOn).sort().at(-1)!;
 const ld = {
@@ -35,7 +38,11 @@ const ld = {
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <PageHero label="Colleges · engineering" lines={['Engineering colleges,', 'checked at the source.']} rail="Colleges">
-    <p class="lead">{colleges.length} colleges, {nProgrammes} programmes and {nFees} published fee records. Every fact comes from the college itself or the admission authority and links back to it. Where a fee isn’t published, we say so instead of guessing.</p>
+    <p class="lead">Every fact comes from the college itself or the admission authority, and links back to it. Where a fee isn’t published, we say so instead of guessing.</p>
+    <div class="metrics dir-metrics">
+      {[[colleges.length, 'Colleges'], [nProgrammes, 'Programmes'], [nFees, 'Published fee records']].map(([n, t], i) =>
+        <div class="metric reveal-lines" data-reveal-lines><b class="line"><span style={`--d:${i * 90}ms`}>{n}</span></b><small class="mono">{t}</small></div>)}
+    </div>
     <p class="trust mono"><span><span class="g-fact" aria-hidden="true">◆</span> Last checked {day(checked)}</span><span><span class="g-verify" aria-hidden="true">▲</span> Fees change every year: confirm before you pay</span></p>
   </PageHero>
 
@@ -60,9 +67,16 @@ const ld = {
           <label for="f-sort">Sort by</label>
           <select id="f-sort" name="sort">{Object.entries(SORTS).map(([v, t]) => <option value={v}>{t}</option>)}</select>
         </div>
-        <button type="button" class="btn btn-ghost" id="f-clear" data-clear>Clear filters</button>
       </form>
-      <p class="count mono" id="count" role="status" aria-live="polite">{colleges.length} colleges</p>
+      <div class="quick" aria-label="Quick filters">
+        <span class="mono">Try</span>
+        {suggestions.map(([f, v, t]) => <button type="button" class="chip" data-set={`${f}=${v}`}>{t}</button>)}
+      </div>
+      <div class="results-bar">
+        <p class="count mono" id="count" role="status" aria-live="polite">{colleges.length} colleges</p>
+        <ul class="active" id="active" aria-label="Active filters"></ul>
+        <button type="button" class="btn btn-ghost" id="f-clear" data-clear>Clear filters</button>
+      </div>
 
       <ol class="catalogue" id="list">
         {rows.map(({ c, progs, branches, fee }) => (
@@ -87,7 +101,8 @@ const ld = {
         ))}
       </ol>
       <div class="empty" id="empty" hidden>
-        <p><strong>No college matches all of these filters.</strong> Try fewer words, or clear a filter.</p>
+        <p><strong>No college matches all of these filters.</strong> Try fewer words, remove a filter, or start from one of these:</p>
+        <div class="quick">{suggestions.map(([f, v, t]) => <button type="button" class="chip" data-set={`${f}=${v}`}>{t}</button>)}</div>
         <button type="button" class="btn btn-ghost" data-clear>Clear filters</button>
       </div>
       <p class="mono fine">Ranks are NIRF 2025 Engineering (Ministry of Education). “From” is the lowest yearly figure we have on any seat route; open a college to see what each figure covers, for which year, and its source.</p>

@@ -15,29 +15,29 @@ test.describe('directory (§12.3)', () => {
 
   test('search, filters and sort change results and the shareable URL', async ({ page }) => {
     await page.goto(DIR);
-    await page.getByLabel('Search').fill('mysuru');
+    await page.getByLabel('Search', { exact: true }).fill('mysuru');
     await expect(rows(page)).toHaveCount(1);
     await expect(page).toHaveURL(/\?q=mysuru$/);
-    await page.getByLabel('Search').fill('');
-    await page.getByLabel('State').selectOption('Tamil Nadu');
+    await page.getByLabel('Search', { exact: true }).fill('');
+    await page.getByLabel('State', { exact: true }).selectOption('Tamil Nadu');
     await expect(rows(page)).toHaveCount(2);
     await expect(page.getByRole('status')).toHaveText('2 of 15 colleges');
-    await page.getByLabel('Institution type').selectOption('iit');
+    await page.getByLabel('Institution type', { exact: true }).selectOption('iit');
     await expect(rows(page)).toHaveCount(1);
     await expect(page).toHaveURL(/state=Tamil\+Nadu&type=iit/);
     await page.getByRole('button', { name: 'Clear filters' }).first().click();
     await expect(rows(page)).toHaveCount(15);
     await expect(page).toHaveURL(/\/colleges\/$/);
-    await page.getByLabel('Sort by').selectOption('fee');
+    await page.getByLabel('Sort by', { exact: true }).selectOption('fee');
     await expect(rows(page).first()).toContainText('The National Institute of Engineering'); // ₹47,100 a year on aided KCET seats, lowest published
     await expect(rows(page).last()).toContainText('contact the college to confirm');
   });
 
   test('a shared link opens with its filters applied; branch filter narrows to real programmes', async ({ page }) => {
     await page.goto(`${DIR}?branch=aerospace&sort=location`);
-    await expect(page.getByLabel('Branch')).toHaveValue('aerospace');
+    await expect(page.getByLabel('Branch', { exact: true })).toHaveValue('aerospace');
     await expect(rows(page)).toHaveCount(4); // RVCE, MSRIT, IIT Madras, IIT Bombay offer an aerospace-group programme
-    await expect(page.getByLabel('State').locator('option[value="Delhi"]')).toHaveText('Delhi (0)');
+    await expect(page.getByLabel('State', { exact: true }).locator('option[value="Delhi"]')).toHaveText('Delhi (0)');
   });
 
   test('empty state offers a way back', async ({ page }) => {
@@ -95,7 +95,7 @@ test.describe('college record (§12.2)', () => {
     await page.getByRole('link', { name: 'Ask about B.E. Computer Science and Engineering', exact: true }).click();
     await expect(page).toHaveURL(/college=rv-college-of-engineering&course=computer-science-and-engineering/);
     await expect(page.getByText('About: RVCE · B.E. Computer Science and Engineering')).toBeVisible();
-    await expect(page.getByLabel('Pathway')).toHaveValue('engineering');
+    await expect(page.getByLabel('Pathway', { exact: true })).toHaveValue('engineering');
   });
 
   test('related colleges share the state; unknown records are a 404', async ({ page }) => {

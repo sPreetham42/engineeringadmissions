@@ -46,6 +46,11 @@ const feePage = c.feePageSourceId ? source(c.feePageSourceId) : null;
 if (feePage) ref(feePage.id);
 
 const year = fees[0]?.academicYear ?? '2026-27';
+// slightly irregular stamp rims, never perfect circles (MOTION.md §4); same geometry as the homepage stamp
+const rim = (r: number, amp: number, seed: number) => Array.from({ length: 73 }, (_, i) => {
+  const a = i / 72 * Math.PI * 2, k = 1 + amp * Math.sin(4 * a + seed) * Math.cos(7 * a - seed);
+  return `${i ? 'L' : 'M'}${(150 + r * k * Math.cos(a)).toFixed(1)} ${(150 + r * k * Math.sin(a)).toFixed(1)}`;
+}).join('') + 'Z';
 const ld = {
   '@context': 'https://schema.org', '@type': 'CollegeOrUniversity', name: c.name, alternateName: c.shortName,
   url: new URL(collegePath(c), Astro.site).href, sameAs: c.website,
@@ -59,7 +64,7 @@ const ld = {
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
 
-  <section class="masthead" data-rail="Record" aria-labelledby="h1">
+  <section class="masthead" data-rail="College" aria-labelledby="h1">
     <div class="wrap">
       <ol class="crumbs mono" data-intro style="--d:0ms">
         <li><a href="/">Atlas</a></li><li><a href="/colleges/">Colleges</a></li>
@@ -76,23 +81,25 @@ const ld = {
           </p>
           <div class="ctas" data-intro style="--d:520ms">
             <a class="btn btn-primary" href={enquiryHref(c)} data-track="cta_click" data-track-props={JSON.stringify({ cta_id: 'college_ask', college: c.slug })}>Ask about this college <span class="arr" aria-hidden="true">→</span></a>
-            <a class="cta-line" href="#fees">Fees by seat route ↓</a>
             <span class="mono reviewed">Checked {day(c.verifiedOn)}</span>
           </div>
         </div>
         <svg class="locmark" viewBox="0 0 220 220" aria-hidden="true" focusable="false" data-intro style="--d:400ms">
-          <circle class="r" cx="110" cy="110" r="100"/><circle class="r r2" cx="110" cy="110" r="68"/><circle class="r" cx="110" cy="110" r="36"/>
-          <line x1="110" y1="110" x2="146" y2="78" stroke="var(--mint)" stroke-width="1.5"/>
+          <circle class="r draw" pathLength="1" style="--d:400ms" cx="110" cy="110" r="100"/><circle class="r r2" cx="110" cy="110" r="68"/><circle class="r draw" pathLength="1" style="--d:510ms" cx="110" cy="110" r="36"/>
+          <line class="hand draw" pathLength="1" style="--d:900ms" x1="110" y1="110" x2="146" y2="78"/>
           <circle class="pin" cx="146" cy="78" r="6"/>
           <text x="110" y="206" text-anchor="middle">{c.city.toUpperCase()} · {c.state.toUpperCase()}</text>
         </svg>
       </div>
+      <nav class="onpage" aria-label="On this page" data-intro style="--d:620ms">
+        <a href="#h-glance">At a glance</a><a href="#h-routes">Admission</a><a href="#programmes">Programmes</a><a href="#fees">Fees</a><a href="#sources">Sources</a>
+      </nav>
     </div>
   </section>
 
-  <section class="paper record" data-rail="Record" aria-label="Verified record">
+  <section class="paper record" aria-label="Verified record">
     <div class="wrap">
-      <div class="panels">
+      <div class="panels" data-rail="Overview">
         <article class="panel" data-reveal aria-labelledby="h-glance">
           <h2 id="h-glance">At a glance</h2>
           <table class="ledger">
@@ -120,7 +127,7 @@ const ld = {
         </article>
       </div>
 
-      <article class="panel wide" id="programmes" data-reveal aria-labelledby="h-prog">
+      <article class="panel wide" id="programmes" data-rail="Programmes" data-reveal aria-labelledby="h-prog">
         <h2 id="h-prog">Programmes <span class="mono">{progs.length} · undergraduate engineering</span></h2>
         <table class="ledger progs">
           <thead><tr><th scope="col">Programme</th><th scope="col">Degree</th><th scope="col">Duration</th><th scope="col">Published fees</th><th scope="col"><span class="sr">Enquire</span></th></tr></thead>
@@ -142,7 +149,7 @@ const ld = {
         <p class="srcline">Source {progRefs.map((n, i) => <>{i ? ', ' : ''}<a class="ref" href={`#src-${n}`}>[{n}]</a></>)} · durations only where the source states them</p>
       </article>
 
-      <article class="panel wide" id="fees" data-reveal aria-labelledby="h-fees">
+      <article class="panel wide" id="fees" data-rail="Fees" data-reveal aria-labelledby="h-fees">
         <h2 id="h-fees">Fees by seat route <span class="mono">{year}</span></h2>
         <p class="lede">What a seat costs depends on how you get it. Each figure below says what it covers, for which year, and where it comes from. Unless a row says otherwise, assume hostel and mess are extra and ask the college.</p>
         {c.routes.map(r => {
@@ -150,7 +157,8 @@ const ld = {
           return (
             <div class="route-fees">
               <h3>{ROUTES[r].label} <span class="mono">{ROUTES[r].authority}</span></h3>
-              {rows.length ? (
+              {rows.length ? (<>
+                <span class="scanline" aria-hidden="true"></span>
                 <table class="ledger">
                   <thead><tr><th scope="col">Applies to</th><th scope="col">Amount</th><th scope="col">Covers</th><th scope="col">Status</th></tr></thead>
                   <tbody>
@@ -182,7 +190,7 @@ const ld = {
                     })}
                   </tbody>
                 </table>
-              ) : (
+              </>) : (
                 <p class="gap-note"><span class="g-verify" aria-hidden="true">▲</span> <strong>Contact the college to confirm.</strong> We haven’t found a published {year} fee for this route that we could verify, so we don’t show one.</p>
               )}
             </div>
@@ -209,7 +217,8 @@ const ld = {
         </ul>
       </div>
 
-      <section class="sources" aria-labelledby="h-src">
+      <section class="sources" id="sources" data-rail="Sources" aria-labelledby="h-src">
+       <div class="src-grid"><div>
         <h2 id="h-src">Sources</h2>
         <ol>
           {cited.map((id, i) => { const s = source(id); return (
@@ -218,6 +227,15 @@ const ld = {
           ); })}
         </ol>
         <p class="fine">We restate facts in our own words and link to the original. If something here is out of date, <a href={enquiryHref(c, undefined, 'report_outdated')}>tell us</a> and we’ll re-check it.</p>
+       </div>
+        <div class="stamp src-stamp" id="srcStamp" aria-hidden="true">
+          <svg viewBox="0 0 300 300"><defs><path id="srcPath" d="M 34 150 a 116 116 0 1 1 232 0 a 116 116 0 1 1 -232 0"/></defs>
+            <path class="rim" d={rim(140, .018, .7)}/><path class="rim" style="opacity:.5" d={rim(92, .03, 2.1)}/>
+            <text style="letter-spacing:.12em"><textPath href="#srcPath" textLength="722" lengthAdjust="spacing">CHECKED AT THE SOURCE · {day(c.verifiedOn).toUpperCase()} · OPEN MAP ·</textPath></text>
+            <text class="ctr" x="150" y="166" text-anchor="middle">{cited.length}</text><text class="unit" x="150" y="196" text-anchor="middle">SOURCES</text>
+          </svg>
+        </div>
+       </div>
       </section>
       <p class="disclosure">[Disclosure slot] If [CONSULTANCY NAME] has any commercial relationship with this institution, it is stated here before you engage our services (BM-01e, FR-TRUST-06).</p>
     </div>
@@ -242,3 +260,7 @@ const ld = {
     {!near.length && <p><a class="cta-line" href="/colleges/">← All colleges</a></p>}
   </CtaBand>
 </Layout>
+
+<script>
+  import '../../../scripts/record.js';
+</script>
