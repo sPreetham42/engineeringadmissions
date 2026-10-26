@@ -1,0 +1,1524 @@
+[
+ {
+  "college": "uvce-bengaluru",
+  "slug": "artificial-intelligence-and-data-science",
+  "name": "Artificial Intelligence and Data Science",
+  "branch": "ai-data",
+  "degree": "B.Tech",
+  "sourceId": "uvce-admission-2026"
+ },
+ {
+  "college": "uvce-bengaluru",
+  "slug": "civil-engineering",
+  "name": "Civil Engineering",
+  "branch": "civil",
+  "degree": "B.Tech",
+  "sourceId": "uvce-admission-2026"
+ },
+ {
+  "college": "uvce-bengaluru",
+  "slug": "computer-science-and-engineering",
+  "name": "Computer Science and Engineering",
+  "branch": "computer-science",
+  "degree": "B.Tech",
+  "sourceId": "uvce-admission-2026"
+ },
+ {
+  "college": "uvce-bengaluru",
+  "slug": "electrical-and-electronics-engineering",
+  "name": "Electrical and Electronics Engineering",
+  "branch": "electrical",
+  "degree": "B.Tech",
+  "sourceId": "uvce-admission-2026"
+ },
+ {
+  "college": "uvce-bengaluru",
+  "slug": "electronics-and-communication-engineering",
+  "name": "Electronics and Communication Engineering",
+  "branch": "electronics",
+  "degree": "B.Tech",
+  "sourceId": "uvce-admission-2026"
+ },
+ {
+  "college": "uvce-bengaluru",
+  "slug": "information-science-and-engineering",
+  "name": "Information Science and Engineering",
+  "branch": "computer-science",
+  "degree": "B.Tech",
+  "sourceId": "uvce-admission-2026"
+ },
+ {
+  "college": "uvce-bengaluru",
+  "slug": "mechanical-engineering",
+  "name": "Mechanical Engineering",
+  "branch": "mechanical",
+  "degree": "B.Tech",
+  "sourceId": "uvce-admission-2026"
+ },
+ {
+  "college": "rv-college-of-engineering",
+  "slug": "civil-engineering",
+  "name": "Civil Engineering",
+  "branch": "civil",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "rvce-mq-2026"
+ },
+ {
+  "college": "rv-college-of-engineering",
+  "slug": "mechanical-engineering",
+  "name": "Mechanical Engineering",
+  "branch": "mechanical",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "rvce-mq-2026"
+ },
+ {
+  "college": "rv-college-of-engineering",
+  "slug": "electrical-and-electronics-engineering",
+  "name": "Electrical and Electronics Engineering",
+  "branch": "electrical",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "rvce-mq-2026"
+ },
+ {
+  "college": "rv-college-of-engineering",
+  "slug": "electronics-and-communication-engineering",
+  "name": "Electronics and Communication Engineering",
+  "branch": "electronics",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "rvce-mq-2026"
+ },
+ {
+  "college": "rv-college-of-engineering",
+  "slug": "industrial-engineering-and-management",
+  "name": "Industrial Engineering and Management",
+  "branch": "mechanical",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "rvce-mq-2026"
+ },
+ {
+  "college": "rv-college-of-engineering",
+  "slug": "chemical-engineering",
+  "name": "Chemical Engineering",
+  "branch": "chemical",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "rvce-mq-2026"
+ },
+ {
+  "college": "rv-college-of-engineering",
+  "slug": "computer-science-and-engineering",
+  "name": "Computer Science and Engineering",
+  "branch": "computer-science",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "rvce-mq-2026"
+ },
+ {
+  "college": "rv-college-of-engineering",
+  "slug": "electronics-and-telecommunication-engineering",
+  "name": "Electronics and Telecommunication Engineering",
+  "branch": "electronics",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "rvce-mq-2026"
+ },
+ {
+  "college": "rv-college-of-engineering",
+  "slug": "biotechnology",
+  "name": "Biotechnology",
+  "branch": "biotech",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "rvce-mq-2026"
+ },
+ {
+  "college": "rv-college-of-engineering",
+  "slug": "aerospace-engineering",
+  "name": "Aerospace Engineering",
+  "branch": "aerospace",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "rvce-mq-2026"
+ },
+ {
+  "college": "rv-college-of-engineering",
+  "slug": "cse-ai-and-ml",
+  "name": "Computer Science and Engineering (Artificial Intelligence and Machine Learning)",
+  "branch": "ai-data",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "rvce-mq-2026"
+ },
+ {
+  "college": "rv-college-of-engineering",
+  "slug": "computer-science-and-engineering-cyber-security",
+  "name": "Computer Science and Engineering (Cyber Security)",
+  "branch": "computer-science",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "rvce-mq-2026"
+ },
+ {
+  "college": "rv-college-of-engineering",
+  "slug": "computer-science-and-engineering-data-science",
+  "name": "Computer Science and Engineering (Data Science)",
+  "branch": "ai-data",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "rvce-mq-2026"
+ },
+ {
+  "college": "rv-college-of-engineering",
+  "slug": "artificial-intelligence-and-machine-learning",
+  "name": "Artificial Intelligence and Machine Learning",
+  "branch": "ai-data",
+  "degree": "B.E.",
+  "sourceId": "rvce-programmes"
+ },
+ {
+  "college": "rv-college-of-engineering",
+  "slug": "electronics-and-instrumentation-engineering",
+  "name": "Electronics and Instrumentation Engineering",
+  "branch": "electronics",
+  "degree": "B.E.",
+  "sourceId": "rvce-programmes"
+ },
+ {
+  "college": "rv-college-of-engineering",
+  "slug": "information-science-and-engineering",
+  "name": "Information Science and Engineering",
+  "branch": "computer-science",
+  "degree": "B.E.",
+  "sourceId": "rvce-programmes"
+ },
+ {
+  "college": "bms-college-of-engineering",
+  "slug": "civil-engineering",
+  "name": "Civil Engineering",
+  "branch": "civil",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "bmsce-ug"
+ },
+ {
+  "college": "bms-college-of-engineering",
+  "slug": "mechanical-engineering",
+  "name": "Mechanical Engineering",
+  "branch": "mechanical",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "bmsce-ug"
+ },
+ {
+  "college": "bms-college-of-engineering",
+  "slug": "electrical-and-electronics-engineering",
+  "name": "Electrical and Electronics Engineering",
+  "branch": "electrical",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "bmsce-ug"
+ },
+ {
+  "college": "bms-college-of-engineering",
+  "slug": "electronics-and-communication-engineering",
+  "name": "Electronics and Communication Engineering",
+  "branch": "electronics",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "bmsce-ug"
+ },
+ {
+  "college": "bms-college-of-engineering",
+  "slug": "industrial-engineering-and-management",
+  "name": "Industrial Engineering and Management",
+  "branch": "mechanical",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "bmsce-ug"
+ },
+ {
+  "college": "bms-college-of-engineering",
+  "slug": "computer-science-and-engineering",
+  "name": "Computer Science and Engineering",
+  "branch": "computer-science",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "bmsce-ug"
+ },
+ {
+  "college": "bms-college-of-engineering",
+  "slug": "biotechnology",
+  "name": "Biotechnology",
+  "branch": "biotech",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "bmsce-ug"
+ },
+ {
+  "college": "bms-college-of-engineering",
+  "slug": "chemical-engineering",
+  "name": "Chemical Engineering",
+  "branch": "chemical",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "bmsce-ug"
+ },
+ {
+  "college": "bms-college-of-engineering",
+  "slug": "artificial-intelligence-and-machine-learning",
+  "name": "Artificial Intelligence and Machine Learning",
+  "branch": "ai-data",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "bmsce-ug"
+ },
+ {
+  "college": "bms-college-of-engineering",
+  "slug": "computer-science-and-engineering-data-science",
+  "name": "Computer Science and Engineering (Data Science)",
+  "branch": "ai-data",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "bmsce-ug"
+ },
+ {
+  "college": "bms-college-of-engineering",
+  "slug": "cse-iot-and-cyber-security-including-blockchain",
+  "name": "Computer Science and Engineering (Internet of Things and Cyber Security including Blockchain Technology)",
+  "branch": "computer-science",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "bmsce-ug"
+ },
+ {
+  "college": "bms-college-of-engineering",
+  "slug": "artificial-intelligence-and-data-science",
+  "name": "Artificial Intelligence and Data Science",
+  "branch": "ai-data",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "bmsce-ug"
+ },
+ {
+  "college": "bms-college-of-engineering",
+  "slug": "computer-science-and-business-systems",
+  "name": "Computer Science and Business Systems",
+  "branch": "computer-science",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "bmsce-ug"
+ },
+ {
+  "college": "ramaiah-institute-of-technology",
+  "slug": "aerospace-engineering",
+  "name": "Aerospace Engineering",
+  "branch": "aerospace",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "msrit-admissions"
+ },
+ {
+  "college": "ramaiah-institute-of-technology",
+  "slug": "artificial-intelligence-and-data-science",
+  "name": "Artificial Intelligence and Data Science",
+  "branch": "ai-data",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "msrit-admissions"
+ },
+ {
+  "college": "ramaiah-institute-of-technology",
+  "slug": "artificial-intelligence-and-machine-learning",
+  "name": "Artificial Intelligence and Machine Learning",
+  "branch": "ai-data",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "msrit-admissions"
+ },
+ {
+  "college": "ramaiah-institute-of-technology",
+  "slug": "biotechnology",
+  "name": "Biotechnology",
+  "branch": "biotech",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "msrit-admissions"
+ },
+ {
+  "college": "ramaiah-institute-of-technology",
+  "slug": "chemical-engineering",
+  "name": "Chemical Engineering",
+  "branch": "chemical",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "msrit-admissions"
+ },
+ {
+  "college": "ramaiah-institute-of-technology",
+  "slug": "civil-engineering",
+  "name": "Civil Engineering",
+  "branch": "civil",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "msrit-admissions"
+ },
+ {
+  "college": "ramaiah-institute-of-technology",
+  "slug": "computer-science-and-engineering",
+  "name": "Computer Science and Engineering",
+  "branch": "computer-science",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "msrit-admissions"
+ },
+ {
+  "college": "ramaiah-institute-of-technology",
+  "slug": "cse-ai-and-ml",
+  "name": "Computer Science and Engineering (Artificial Intelligence and Machine Learning)",
+  "branch": "ai-data",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "msrit-admissions"
+ },
+ {
+  "college": "ramaiah-institute-of-technology",
+  "slug": "computer-science-and-engineering-cyber-security",
+  "name": "Computer Science and Engineering (Cyber Security)",
+  "branch": "computer-science",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "msrit-admissions"
+ },
+ {
+  "college": "ramaiah-institute-of-technology",
+  "slug": "electrical-and-electronics-engineering",
+  "name": "Electrical and Electronics Engineering",
+  "branch": "electrical",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "msrit-admissions"
+ },
+ {
+  "college": "ramaiah-institute-of-technology",
+  "slug": "electronics-and-communication-engineering",
+  "name": "Electronics and Communication Engineering",
+  "branch": "electronics",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "msrit-admissions"
+ },
+ {
+  "college": "ramaiah-institute-of-technology",
+  "slug": "electronics-and-instrumentation-engineering",
+  "name": "Electronics and Instrumentation Engineering",
+  "branch": "electronics",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "msrit-admissions"
+ },
+ {
+  "college": "ramaiah-institute-of-technology",
+  "slug": "electronics-and-telecommunication-engineering",
+  "name": "Electronics and Telecommunication Engineering",
+  "branch": "electronics",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "msrit-admissions"
+ },
+ {
+  "college": "ramaiah-institute-of-technology",
+  "slug": "industrial-engineering-and-management",
+  "name": "Industrial Engineering and Management",
+  "branch": "mechanical",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "msrit-admissions"
+ },
+ {
+  "college": "ramaiah-institute-of-technology",
+  "slug": "information-science-and-engineering",
+  "name": "Information Science and Engineering",
+  "branch": "computer-science",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "msrit-admissions"
+ },
+ {
+  "college": "ramaiah-institute-of-technology",
+  "slug": "mechanical-engineering",
+  "name": "Mechanical Engineering",
+  "branch": "mechanical",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "msrit-admissions"
+ },
+ {
+  "college": "ramaiah-institute-of-technology",
+  "slug": "medical-electronics-engineering",
+  "name": "Medical Electronics Engineering",
+  "branch": "electronics",
+  "degree": "B.E.",
+  "durationYears": 4,
+  "sourceId": "msrit-admissions"
+ },
+ {
+  "college": "pes-university",
+  "slug": "computer-science-and-engineering",
+  "name": "Computer Science and Engineering",
+  "branch": "computer-science",
+  "degree": "B.Tech",
+  "sourceId": "pes-fee"
+ },
+ {
+  "college": "pes-university",
+  "slug": "cse-ai-and-ml",
+  "name": "Computer Science and Engineering (Artificial Intelligence and Machine Learning)",
+  "branch": "ai-data",
+  "degree": "B.Tech",
+  "sourceId": "pes-fee"
+ },
+ {
+  "college": "pes-university",
+  "slug": "electronics-and-communication-engineering",
+  "name": "Electronics and Communication Engineering",
+  "branch": "electronics",
+  "degree": "B.Tech",
+  "sourceId": "pes-fee"
+ },
+ {
+  "college": "pes-university",
+  "slug": "mechanical-engineering",
+  "name": "Mechanical Engineering",
+  "branch": "mechanical",
+  "degree": "B.Tech",
+  "sourceId": "pes-fee"
+ },
+ {
+  "college": "pes-university",
+  "slug": "electrical-and-electronics-engineering",
+  "name": "Electrical and Electronics Engineering",
+  "branch": "electrical",
+  "degree": "B.Tech",
+  "sourceId": "pes-fee"
+ },
+ {
+  "college": "pes-university",
+  "slug": "biotechnology",
+  "name": "Biotechnology",
+  "branch": "biotech",
+  "degree": "B.Tech",
+  "sourceId": "pes-fee"
+ },
+ {
+  "college": "siddaganga-institute-of-technology",
+  "slug": "biotechnology",
+  "name": "Biotechnology",
+  "branch": "biotech",
+  "degree": "B.E.",
+  "sourceId": "sit-admission"
+ },
+ {
+  "college": "siddaganga-institute-of-technology",
+  "slug": "chemical-engineering",
+  "name": "Chemical Engineering",
+  "branch": "chemical",
+  "degree": "B.E.",
+  "sourceId": "sit-admission"
+ },
+ {
+  "college": "siddaganga-institute-of-technology",
+  "slug": "civil-engineering",
+  "name": "Civil Engineering",
+  "branch": "civil",
+  "degree": "B.E.",
+  "sourceId": "sit-admission"
+ },
+ {
+  "college": "siddaganga-institute-of-technology",
+  "slug": "computer-science-and-engineering",
+  "name": "Computer Science and Engineering",
+  "branch": "computer-science",
+  "degree": "B.E.",
+  "sourceId": "sit-admission"
+ },
+ {
+  "college": "siddaganga-institute-of-technology",
+  "slug": "cse-ai-and-ml",
+  "name": "Computer Science and Engineering (Artificial Intelligence and Machine Learning)",
+  "branch": "ai-data",
+  "degree": "B.E.",
+  "sourceId": "sit-admission"
+ },
+ {
+  "college": "siddaganga-institute-of-technology",
+  "slug": "electronics-and-communication-engineering",
+  "name": "Electronics and Communication Engineering",
+  "branch": "electronics",
+  "degree": "B.E.",
+  "sourceId": "sit-admission"
+ },
+ {
+  "college": "siddaganga-institute-of-technology",
+  "slug": "electrical-and-electronics-engineering",
+  "name": "Electrical and Electronics Engineering",
+  "branch": "electrical",
+  "degree": "B.E.",
+  "sourceId": "sit-admission"
+ },
+ {
+  "college": "siddaganga-institute-of-technology",
+  "slug": "electronics-and-instrumentation-engineering",
+  "name": "Electronics and Instrumentation Engineering",
+  "branch": "electronics",
+  "degree": "B.E.",
+  "sourceId": "sit-admission"
+ },
+ {
+  "college": "siddaganga-institute-of-technology",
+  "slug": "industrial-engineering-and-management",
+  "name": "Industrial Engineering and Management",
+  "branch": "mechanical",
+  "degree": "B.E.",
+  "sourceId": "sit-admission"
+ },
+ {
+  "college": "siddaganga-institute-of-technology",
+  "slug": "information-science-and-engineering",
+  "name": "Information Science and Engineering",
+  "branch": "computer-science",
+  "degree": "B.E.",
+  "sourceId": "sit-admission"
+ },
+ {
+  "college": "siddaganga-institute-of-technology",
+  "slug": "mechanical-engineering",
+  "name": "Mechanical Engineering",
+  "branch": "mechanical",
+  "degree": "B.E.",
+  "sourceId": "sit-admission"
+ },
+ {
+  "college": "national-institute-of-engineering-mysuru",
+  "slug": "civil-engineering",
+  "name": "Civil Engineering",
+  "branch": "civil",
+  "degree": "B.E.",
+  "sourceId": "nie-admissions"
+ },
+ {
+  "college": "national-institute-of-engineering-mysuru",
+  "slug": "mechanical-engineering",
+  "name": "Mechanical Engineering",
+  "branch": "mechanical",
+  "degree": "B.E.",
+  "sourceId": "nie-admissions"
+ },
+ {
+  "college": "national-institute-of-engineering-mysuru",
+  "slug": "electrical-and-electronics-engineering",
+  "name": "Electrical and Electronics Engineering",
+  "branch": "electrical",
+  "degree": "B.E.",
+  "sourceId": "nie-admissions"
+ },
+ {
+  "college": "national-institute-of-engineering-mysuru",
+  "slug": "electronics-and-communication-engineering",
+  "name": "Electronics and Communication Engineering",
+  "branch": "electronics",
+  "degree": "B.E.",
+  "sourceId": "nie-admissions"
+ },
+ {
+  "college": "national-institute-of-engineering-mysuru",
+  "slug": "cse-ai-and-ml",
+  "name": "Computer Science and Engineering (Artificial Intelligence and Machine Learning)",
+  "branch": "ai-data",
+  "degree": "B.E.",
+  "sourceId": "nie-admissions"
+ },
+ {
+  "college": "national-institute-of-engineering-mysuru",
+  "slug": "computer-science-and-engineering",
+  "name": "Computer Science and Engineering",
+  "branch": "computer-science",
+  "degree": "B.E.",
+  "sourceId": "nie-admissions"
+ },
+ {
+  "college": "iit-madras",
+  "slug": "aerospace-engineering",
+  "name": "Aerospace Engineering",
+  "branch": "aerospace",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-madras",
+  "slug": "chemical-engineering",
+  "name": "Chemical Engineering",
+  "branch": "chemical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-madras",
+  "slug": "civil-engineering",
+  "name": "Civil Engineering",
+  "branch": "civil",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-madras",
+  "slug": "computer-science-and-engineering",
+  "name": "Computer Science and Engineering",
+  "branch": "computer-science",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-madras",
+  "slug": "electrical-engineering",
+  "name": "Electrical Engineering",
+  "branch": "electrical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-madras",
+  "slug": "engineering-physics",
+  "name": "Engineering Physics",
+  "branch": "maths-physics",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-madras",
+  "slug": "biological-engineering",
+  "name": "Biological Engineering",
+  "branch": "biotech",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-madras",
+  "slug": "mechanical-engineering",
+  "name": "Mechanical Engineering",
+  "branch": "mechanical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-madras",
+  "slug": "metallurgical-and-materials-engineering",
+  "name": "Metallurgical and Materials Engineering",
+  "branch": "materials",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-madras",
+  "slug": "artificial-intelligence-and-data-analytics",
+  "name": "Artificial Intelligence and Data Analytics",
+  "branch": "ai-data",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-madras",
+  "slug": "computational-engineering-and-mechanics",
+  "name": "Computational Engineering and Mechanics",
+  "branch": "maths-physics",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-madras",
+  "slug": "instrumentation-and-biomedical-engineering",
+  "name": "Instrumentation and Biomedical Engineering",
+  "branch": "electronics",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-madras",
+  "slug": "naval-architecture-and-ocean-engineering",
+  "name": "Naval Architecture and Ocean Engineering",
+  "branch": "aerospace",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-madras",
+  "slug": "aerospace-engineering-dual",
+  "name": "Aerospace Engineering",
+  "branch": "aerospace",
+  "degree": "B.Tech + M.Tech (dual degree)",
+  "durationYears": 5,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-madras",
+  "slug": "engineering-design-dual",
+  "name": "Engineering Design",
+  "branch": "other",
+  "degree": "B.Tech + M.Tech (dual degree)",
+  "durationYears": 5,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-bombay",
+  "slug": "aerospace-engineering",
+  "name": "Aerospace Engineering",
+  "branch": "aerospace",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-bombay",
+  "slug": "chemical-engineering",
+  "name": "Chemical Engineering",
+  "branch": "chemical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-bombay",
+  "slug": "civil-engineering",
+  "name": "Civil Engineering",
+  "branch": "civil",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-bombay",
+  "slug": "environmental-science-and-engineering",
+  "name": "Environmental Science and Engineering",
+  "branch": "civil",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-bombay",
+  "slug": "computer-science-and-engineering",
+  "name": "Computer Science and Engineering",
+  "branch": "computer-science",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-bombay",
+  "slug": "electrical-engineering",
+  "name": "Electrical Engineering",
+  "branch": "electrical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-bombay",
+  "slug": "engineering-physics",
+  "name": "Engineering Physics",
+  "branch": "maths-physics",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-bombay",
+  "slug": "mechanical-engineering",
+  "name": "Mechanical Engineering",
+  "branch": "mechanical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-bombay",
+  "slug": "metallurgical-engineering-and-materials-science",
+  "name": "Metallurgical Engineering and Materials Science",
+  "branch": "materials",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-bombay",
+  "slug": "industrial-engineering-and-operations-research",
+  "name": "Industrial Engineering and Operations Research",
+  "branch": "mechanical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-bombay",
+  "slug": "energy-engineering",
+  "name": "Energy Engineering",
+  "branch": "other",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-bombay",
+  "slug": "electrical-engineering-dual",
+  "name": "Electrical Engineering",
+  "branch": "electrical",
+  "degree": "B.Tech + M.Tech (dual degree)",
+  "durationYears": 5,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-delhi",
+  "slug": "biotechnology-and-biochemical-engineering",
+  "name": "Biotechnology and Biochemical Engineering",
+  "branch": "biotech",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-delhi",
+  "slug": "chemical-engineering",
+  "name": "Chemical Engineering",
+  "branch": "chemical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-delhi",
+  "slug": "civil-engineering",
+  "name": "Civil Engineering",
+  "branch": "civil",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-delhi",
+  "slug": "computer-science-and-engineering",
+  "name": "Computer Science and Engineering",
+  "branch": "computer-science",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-delhi",
+  "slug": "electrical-engineering",
+  "name": "Electrical Engineering",
+  "branch": "electrical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-delhi",
+  "slug": "electrical-engineering-power-and-automation",
+  "name": "Electrical Engineering (Power and Automation)",
+  "branch": "electrical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-delhi",
+  "slug": "engineering-physics",
+  "name": "Engineering Physics",
+  "branch": "maths-physics",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-delhi",
+  "slug": "mathematics-and-computing",
+  "name": "Mathematics and Computing",
+  "branch": "maths-physics",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-delhi",
+  "slug": "mechanical-engineering",
+  "name": "Mechanical Engineering",
+  "branch": "mechanical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-delhi",
+  "slug": "design",
+  "name": "Design",
+  "branch": "other",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-delhi",
+  "slug": "production-and-industrial-engineering",
+  "name": "Production and Industrial Engineering",
+  "branch": "mechanical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-delhi",
+  "slug": "textile-technology",
+  "name": "Textile Technology",
+  "branch": "other",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-delhi",
+  "slug": "engineering-and-computational-mechanics",
+  "name": "Engineering and Computational Mechanics",
+  "branch": "maths-physics",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-delhi",
+  "slug": "materials-engineering",
+  "name": "Materials Engineering",
+  "branch": "materials",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-delhi",
+  "slug": "energy-engineering",
+  "name": "Energy Engineering",
+  "branch": "other",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-delhi",
+  "slug": "chemical-engineering-dual",
+  "name": "Chemical Engineering",
+  "branch": "chemical",
+  "degree": "B.Tech + M.Tech (dual degree)",
+  "durationYears": 5,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-delhi",
+  "slug": "computer-science-and-engineering-dual",
+  "name": "Computer Science and Engineering",
+  "branch": "computer-science",
+  "degree": "B.Tech + M.Tech (dual degree)",
+  "durationYears": 5,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-delhi",
+  "slug": "mathematics-and-computing-dual",
+  "name": "Mathematics and Computing",
+  "branch": "maths-physics",
+  "degree": "B.Tech + M.Tech (dual degree)",
+  "durationYears": 5,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-dharwad",
+  "slug": "chemical-and-biochemical-engineering",
+  "name": "Chemical and Biochemical Engineering",
+  "branch": "chemical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-dharwad",
+  "slug": "computer-science-and-engineering",
+  "name": "Computer Science and Engineering",
+  "branch": "computer-science",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-dharwad",
+  "slug": "electronics-and-communication-engineering",
+  "name": "Electronics and Communication Engineering",
+  "branch": "electronics",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-dharwad",
+  "slug": "engineering-physics",
+  "name": "Engineering Physics",
+  "branch": "maths-physics",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-dharwad",
+  "slug": "mathematics-and-computing",
+  "name": "Mathematics and Computing",
+  "branch": "maths-physics",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-dharwad",
+  "slug": "mechanical-engineering",
+  "name": "Mechanical Engineering",
+  "branch": "mechanical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-dharwad",
+  "slug": "civil-and-infrastructure-engineering",
+  "name": "Civil and Infrastructure Engineering",
+  "branch": "civil",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "iit-dharwad",
+  "slug": "electrical-and-electronics-engineering",
+  "name": "Electrical and Electronics Engineering",
+  "branch": "electrical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-karnataka-surathkal",
+  "slug": "chemical-engineering",
+  "name": "Chemical Engineering",
+  "branch": "chemical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-karnataka-surathkal",
+  "slug": "civil-engineering",
+  "name": "Civil Engineering",
+  "branch": "civil",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-karnataka-surathkal",
+  "slug": "computational-and-data-science",
+  "name": "Computational and Data Science",
+  "branch": "ai-data",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-karnataka-surathkal",
+  "slug": "computer-science-and-engineering",
+  "name": "Computer Science and Engineering",
+  "branch": "computer-science",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-karnataka-surathkal",
+  "slug": "electronics-and-communication-engineering",
+  "name": "Electronics and Communication Engineering",
+  "branch": "electronics",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-karnataka-surathkal",
+  "slug": "mechanical-engineering",
+  "name": "Mechanical Engineering",
+  "branch": "mechanical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-karnataka-surathkal",
+  "slug": "metallurgical-and-materials-engineering",
+  "name": "Metallurgical and Materials Engineering",
+  "branch": "materials",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-karnataka-surathkal",
+  "slug": "mining-engineering",
+  "name": "Mining Engineering",
+  "branch": "materials",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-karnataka-surathkal",
+  "slug": "electrical-and-electronics-engineering",
+  "name": "Electrical and Electronics Engineering",
+  "branch": "electrical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-karnataka-surathkal",
+  "slug": "information-technology",
+  "name": "Information Technology",
+  "branch": "computer-science",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-karnataka-surathkal",
+  "slug": "artificial-intelligence",
+  "name": "Artificial Intelligence",
+  "branch": "ai-data",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-tiruchirappalli",
+  "slug": "chemical-engineering",
+  "name": "Chemical Engineering",
+  "branch": "chemical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-tiruchirappalli",
+  "slug": "civil-engineering",
+  "name": "Civil Engineering",
+  "branch": "civil",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-tiruchirappalli",
+  "slug": "computer-science-and-engineering",
+  "name": "Computer Science and Engineering",
+  "branch": "computer-science",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-tiruchirappalli",
+  "slug": "electronics-and-communication-engineering",
+  "name": "Electronics and Communication Engineering",
+  "branch": "electronics",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-tiruchirappalli",
+  "slug": "mechanical-engineering",
+  "name": "Mechanical Engineering",
+  "branch": "mechanical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-tiruchirappalli",
+  "slug": "metallurgical-and-materials-engineering",
+  "name": "Metallurgical and Materials Engineering",
+  "branch": "materials",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-tiruchirappalli",
+  "slug": "electrical-and-electronics-engineering",
+  "name": "Electrical and Electronics Engineering",
+  "branch": "electrical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-tiruchirappalli",
+  "slug": "production-engineering",
+  "name": "Production Engineering",
+  "branch": "mechanical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-tiruchirappalli",
+  "slug": "instrumentation-and-control-engineering",
+  "name": "Instrumentation and Control Engineering",
+  "branch": "electronics",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-warangal",
+  "slug": "bio-technology",
+  "name": "Bio Technology",
+  "branch": "biotech",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-warangal",
+  "slug": "chemical-engineering",
+  "name": "Chemical Engineering",
+  "branch": "chemical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-warangal",
+  "slug": "civil-engineering",
+  "name": "Civil Engineering",
+  "branch": "civil",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-warangal",
+  "slug": "electronics-and-communication-engineering-vlsi",
+  "name": "Electronics and Communication Engineering (VLSI Design and Technology)",
+  "branch": "electronics",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-warangal",
+  "slug": "computer-science-and-engineering",
+  "name": "Computer Science and Engineering",
+  "branch": "computer-science",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-warangal",
+  "slug": "electronics-and-communication-engineering",
+  "name": "Electronics and Communication Engineering",
+  "branch": "electronics",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-warangal",
+  "slug": "mathematics-and-computing",
+  "name": "Mathematics and Computing",
+  "branch": "maths-physics",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-warangal",
+  "slug": "mechanical-engineering",
+  "name": "Mechanical Engineering",
+  "branch": "mechanical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-warangal",
+  "slug": "metallurgical-and-materials-engineering",
+  "name": "Metallurgical and Materials Engineering",
+  "branch": "materials",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-warangal",
+  "slug": "cse-ai-and-data-science",
+  "name": "Computer Science and Engineering ( Artificial Intelligence & Data Science)",
+  "branch": "ai-data",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-warangal",
+  "slug": "electrical-and-electronics-engineering-electric",
+  "name": "Electrical and Electronics Engineering (Electric Mobility)",
+  "branch": "electrical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-warangal",
+  "slug": "electrical-and-electronics-engineering",
+  "name": "Electrical and Electronics Engineering",
+  "branch": "electrical",
+  "degree": "B.Tech",
+  "durationYears": 4,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-warangal",
+  "slug": "chemical-engineering-dual",
+  "name": "Chemical Engineering",
+  "branch": "chemical",
+  "degree": "B.Tech + M.Tech (dual degree)",
+  "durationYears": 5,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "nit-warangal",
+  "slug": "metallurgical-and-materials-engineering-dual",
+  "name": "Metallurgical and Materials Engineering",
+  "branch": "materials",
+  "degree": "B.Tech + M.Tech (dual degree)",
+  "durationYears": 5,
+  "sourceId": "josaa-2026"
+ },
+ {
+  "college": "bits-pilani",
+  "slug": "chemical",
+  "name": "Chemical",
+  "branch": "chemical",
+  "degree": "B.E.",
+  "sourceId": "bits-fd"
+ },
+ {
+  "college": "bits-pilani",
+  "slug": "civil",
+  "name": "Civil",
+  "branch": "civil",
+  "degree": "B.E.",
+  "sourceId": "bits-fd"
+ },
+ {
+  "college": "bits-pilani",
+  "slug": "electrical-and-electronics",
+  "name": "Electrical and Electronics",
+  "branch": "electrical",
+  "degree": "B.E.",
+  "sourceId": "bits-fd"
+ },
+ {
+  "college": "bits-pilani",
+  "slug": "mechanical",
+  "name": "Mechanical",
+  "branch": "mechanical",
+  "degree": "B.E.",
+  "sourceId": "bits-fd"
+ },
+ {
+  "college": "bits-pilani",
+  "slug": "computer-science",
+  "name": "Computer Science",
+  "branch": "computer-science",
+  "degree": "B.E.",
+  "sourceId": "bits-fd"
+ },
+ {
+  "college": "bits-pilani",
+  "slug": "electronics-and-instrumentation",
+  "name": "Electronics and Instrumentation",
+  "branch": "electronics",
+  "degree": "B.E.",
+  "sourceId": "bits-fd"
+ },
+ {
+  "college": "bits-pilani",
+  "slug": "electronics-and-communication",
+  "name": "Electronics and Communication",
+  "branch": "electronics",
+  "degree": "B.E.",
+  "sourceId": "bits-fd"
+ },
+ {
+  "college": "bits-pilani",
+  "slug": "manufacturing-engineering",
+  "name": "Manufacturing Engineering",
+  "branch": "mechanical",
+  "degree": "B.E.",
+  "sourceId": "bits-fd"
+ },
+ {
+  "college": "bits-pilani",
+  "slug": "mathematics-and-computing",
+  "name": "Mathematics and Computing",
+  "branch": "maths-physics",
+  "degree": "B.E.",
+  "sourceId": "bits-fd"
+ },
+ {
+  "college": "bits-pilani",
+  "slug": "environmental-and-sustainability-engineering",
+  "name": "Environmental and Sustainability Engineering",
+  "branch": "civil",
+  "degree": "B.E.",
+  "sourceId": "bits-fd"
+ },
+ {
+  "college": "bits-pilani",
+  "slug": "pharmaceutical-engineering",
+  "name": "Pharmaceutical Engineering",
+  "branch": "other",
+  "degree": "B.E.",
+  "sourceId": "bits-fd"
+ }
+]

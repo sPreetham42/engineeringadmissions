@@ -8,7 +8,8 @@
         "http://localhost:4321/engineering-admissions/",
         "http://localhost:4321/medical-admissions/",
         "http://localhost:4321/enquire/",
-        "http://localhost:4321/colleges/sample-engineering-college/"
+        "http://localhost:4321/colleges/",
+        "http://localhost:4321/colleges/karnataka/rv-college-of-engineering/"
       ],
       "numberOfRuns": 3,
       "settings": { "preset": "perf", "formFactor": "mobile", "screenEmulation": { "mobile": true, "width": 412, "height": 823, "deviceScaleFactor": 1.75, "disabled": false }, "throttlingMethod": "simulate", "onlyCategories": ["performance", "accessibility", "best-practices"] }

@@ -73,10 +73,14 @@ describe('validate (FR-ENQ-01, FR-PRIV-05)', () => {
     expect(r.ok && r.value.message?.length).toBe(1000);
   });
 
-  it('keeps only known utm keys and a slug-shaped context', () => {
-    const r = validate({ ...base, utm: { utm_source: 'wa', evil: 'x' }, context: 'sample-engineering-college' });
+  it('keeps only known utm keys and a slug-shaped college or college/course context', () => {
+    const r = validate({ ...base, utm: { utm_source: 'wa', evil: 'x' }, context: 'rv-college-of-engineering' });
     expect(r.ok && r.value.utm).toEqual({ utm_source: 'wa' });
-    expect(r.ok && r.value.context).toBe('sample-engineering-college');
+    expect(r.ok && r.value.context).toBe('rv-college-of-engineering');
+    const withCourse = validate({ ...base, context: 'rv-college-of-engineering/computer-science-and-engineering' });
+    expect(withCourse.ok && withCourse.value.context).toBe('rv-college-of-engineering/computer-science-and-engineering');
+    for (const bad of ['a/b/c', '../etc', 'rvce/', 'RVCE', 'a b'])
+      expect((validate({ ...base, context: bad }) as any).value.context, bad).toBeUndefined();
     expect(validate({ ...base, context: '<script>' }).ok && (validate({ ...base, context: '<script>' }) as any).value.context).toBeUndefined();
   });
 

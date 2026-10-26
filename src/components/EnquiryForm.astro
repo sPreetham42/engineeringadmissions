@@ -5,9 +5,10 @@
 import { site, pending } from '../lib/site';
 import { ROLES, PATHWAYS, STAGES, BEST_TIMES } from '../lib/enquiry';
 import ContactLinks from './ContactLinks.astro';
+import { enquiryContexts } from '../lib/catalogue';
 
 interface Props { variant?: 'full' | 'short'; contexts?: Record<string, string> }
-const { variant = 'full', contexts = { 'sample-engineering-college': 'Sample Institute of Engineering (illustrative)' } } = Astro.props;
+const { variant = 'full', contexts = enquiryContexts() } = Astro.props;
 const full = variant === 'full';
 const email = site.contact.email;
 ---
@@ -17,7 +18,7 @@ const email = site.contact.email;
         aria-describedby="enqNotice">
     <div class="alert" id="enqAlert" role="alert" tabindex="-1"></div>
 
-    <p class="ctx-chip" id="ctxChip" hidden><span>About: <span id="ctxLabel"></span></span><button type="button" id="ctxClear" aria-label="Remove this college from the enquiry">✕</button></p>
+    <p class="ctx-chip" id="ctxChip" hidden><span>About: <span id="ctxLabel"></span></span><button type="button" id="ctxClear" aria-label="Remove this college or course from the enquiry">✕</button></p>
     <input type="hidden" name="context" id="f-context">
 
     {full && <div class="progress mono" id="enqProgress" data-step="1"><span id="enqStepLabel">Step 1 of 2</span><span class="bar" aria-hidden="true"><b></b></span></div>}

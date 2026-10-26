@@ -41,6 +41,15 @@ describe('POST /api/enquire (PRD §15.5.2)', () => {
     expect(logs[0]).toMatchObject({ ref: 'ENQ-3F1C2A9E', primary: 'ok', email: 'ok' });
   });
 
+  it('a college/course enquiry reaches the lead store and the email with its context', async () => {
+    const ctx = 'rv-college-of-engineering/computer-science-and-engineering';
+    const { d, calls } = deps();
+    const r = await handle(post({ ...lead, context: ctx }), env, d);
+    expect(r.status).toBe(200);
+    expect(JSON.parse(calls.find(c => c.url.includes('sheet'))!.body).lead.context).toBe(ctx);
+    expect(JSON.parse(calls.find(c => c.url.includes('resend'))!.body).text).toContain(`About: ${ctx}`);
+  });
+
   it('sheet fails, email OK → 200, email subject flags [NOT IN SHEET]', async () => {
     const { d, calls } = deps({ sheet: [500] });
     const r = await handle(post(lead), env, d);

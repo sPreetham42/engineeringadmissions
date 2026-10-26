@@ -27,10 +27,11 @@ function init(form) {
   const pathway = params.get('pathway');
   if (pathway && pathway in PATHWAYS) form.pathway.value = pathway;
   const contexts = JSON.parse(form.dataset.contexts || '{}');
-  const college = params.get('college');
-  if (college && contexts[college]) {
-    $('f-context').value = college;
-    $('ctxLabel').textContent = contexts[college];
+  const college = params.get('college'), course = params.get('course');
+  const key = college && course && contexts[`${college}/${course}`] ? `${college}/${course}` : college; // course only within its college
+  if (key && contexts[key]) {
+    $('f-context').value = key;
+    $('ctxLabel').textContent = contexts[key];
     $('ctxChip').hidden = false;
     if (!form.pathway.value) form.pathway.value = 'engineering';
   }

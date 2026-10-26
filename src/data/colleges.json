@@ -1,0 +1,143 @@
+[
+  {
+    "slug": "uvce-bengaluru", "name": "University of Visvesvaraya College of Engineering", "shortName": "UVCE", "stream": "engineering",
+    "state": "Karnataka", "city": "Bengaluru", "address": "K R Circle, Dr Ambedkar Veedhi, Bengaluru 560001",
+    "website": "https://uvce.ac.in/", "type": "state-university",
+    "affiliation": "State autonomous public university under the UVCE Act, 2021", "established": 1917,
+    "codes": { "kea": ["E001"] }, "routes": ["kcet"],
+    "eligibility": { "text": "For 2026-27, UVCE admits first-year B.Tech students only through KEA seat allotment (KCET).", "sourceId": "uvce-admission-2026" },
+    "sourceIds": ["uvce-home", "uvce-admission-2026", "kea-cutoff-2025"], "verifiedOn": "2026-10-26", "commercialRelationship": "unknown"
+  },
+  {
+    "slug": "rv-college-of-engineering", "name": "RV College of Engineering", "shortName": "RVCE", "stream": "engineering",
+    "state": "Karnataka", "city": "Bengaluru", "address": "RV Vidyanikethan Post, Mysuru Road, Bengaluru 560059",
+    "website": "https://rvce.edu.in/", "type": "private-college",
+    "affiliation": "Visvesvaraya Technological University (VTU), Belagavi", "autonomous": true, "established": 1963,
+    "nirf": { "year": 2025, "band": "101-150", "sourceId": "nirf-2025-eng-150" },
+    "accreditation": [{ "body": "NAAC", "grade": "A+", "sourceId": "rvce-home" }],
+    "codes": { "kea": ["E005"], "comedk": ["E095"] }, "routes": ["kcet", "comedk", "management"],
+    "eligibility": { "scope": "Management quota", "text": "At least 70% in Science and Mathematics (each) in Class 10, 65% in Mathematics and Physics (each) in Class 11, and 60% in Physics and Mathematics (each) in Class 12 once results are out, plus a 2026 rank in KCET, COMEDK or JEE Main.", "sourceId": "rvce-mq-2026" },
+    "notes": [{ "text": "RVCE says it handles management-quota admissions directly and does not deal with consultants or brokers.", "sourceId": "rvce-mq-2026" }],
+    "sourceIds": ["rvce-home", "rvce-programmes", "kea-cutoff-2025", "comedk-members"], "verifiedOn": "2026-10-26", "commercialRelationship": "unknown"
+  },
+  {
+    "slug": "bms-college-of-engineering", "name": "B.M.S. College of Engineering", "shortName": "BMSCE", "stream": "engineering",
+    "state": "Karnataka", "city": "Bengaluru", "address": "P.O. Box 1908, Bull Temple Road, Bengaluru 560019",
+    "website": "https://bmsce.ac.in/", "type": "private-college", "autonomous": true,
+    "nirf": { "year": 2025, "band": "151-200", "sourceId": "nirf-2025-eng-200" },
+    "accreditation": [{ "body": "NAAC", "grade": "A++ (third cycle)", "sourceId": "bmsce-home" }],
+    "codes": { "kea": ["E003", "E048"], "comedk": ["E027"] }, "routes": ["kcet", "comedk", "management"],
+    "eligibility": { "text": "Class 12 (or 2nd PUC) with English, and Physics and Mathematics compulsory plus one of Chemistry, Biotechnology, Biology, Computer Science or Electronics: at least 45% in those subjects (40% for SC/ST and OBC categories). Seats through KCET or COMEDK; management-quota seats also need a KCET, COMEDK or JEE Main score.", "sourceId": "bmsce-ug" },
+    "notes": [{ "text": "BMS Educational Trust says it does not encourage admissions through agents.", "sourceId": "bmsce-ug" }],
+    "sourceIds": ["bmsce-home", "bmsce-ug", "kea-cutoff-2025", "comedk-members"], "verifiedOn": "2026-10-26", "commercialRelationship": "unknown"
+  },
+  {
+    "slug": "ramaiah-institute-of-technology", "affiliationSourceId": "msrit-fee-2026", "addressSourceId": "msrit-admissions", "name": "Ramaiah Institute of Technology", "shortName": "MSRIT", "stream": "engineering",
+    "state": "Karnataka", "city": "Bengaluru", "address": "MSR Nagar, MSRIT Post, Bengaluru 560054",
+    "website": "https://msrit.edu/", "type": "private-college",
+    "affiliation": "Visvesvaraya Technological University (VTU)", "autonomous": true,
+    "nirf": { "year": 2025, "rank": 75, "sourceId": "nirf-2025-eng" },
+    "accreditation": [{ "body": "NAAC", "grade": "A+ (score 3.28)", "sourceId": "msrit-home" }],
+    "codes": { "kea": ["E006"], "comedk": ["E077"] }, "routes": ["kcet", "comedk", "management", "nri"],
+    "eligibility": { "text": "Class 12 (10+2) with Physics and Mathematics compulsory plus one of Chemistry, Biotechnology, Biology, Computer Science or Electronics: at least 45% in the qualifying exam (40% for SC/ST, Category-1 and OBC). Seats through KEA (KCET) or COMEDK.", "sourceId": "msrit-admissions" },
+    "sourceIds": ["msrit-home", "msrit-admissions", "kea-cutoff-2025", "comedk-members"], "verifiedOn": "2026-10-26", "commercialRelationship": "unknown"
+  },
+  {
+    "slug": "pes-university", "name": "PES University", "shortName": "PESU", "stream": "engineering",
+    "state": "Karnataka", "city": "Bengaluru", "address": "100 Feet Ring Road, BSK III Stage, Bengaluru 560085 (Ring Road campus); a second campus is in Electronic City",
+    "website": "https://pes.edu/", "type": "private-university",
+    "nirf": { "year": 2025, "band": "101-150", "sourceId": "nirf-2025-eng-150" },
+    "codes": { "kea": ["E009", "E141"] }, "routes": ["kcet", "institution-jee-main", "management"],
+    "sourceIds": ["pes-home", "pes-fee", "kea-cutoff-2025"], "verifiedOn": "2026-10-26", "commercialRelationship": "unknown"
+  },
+  {
+    "slug": "siddaganga-institute-of-technology", "establishedSourceId": "sit-admission", "name": "Siddaganga Institute of Technology", "shortName": "SIT", "stream": "engineering",
+    "state": "Karnataka", "city": "Tumakuru", "address": "Dr. Sree Sree Sivakumara Swamiji Road, Tumakuru 572103",
+    "website": "https://sit.ac.in/", "type": "private-college",
+    "affiliation": "Visvesvaraya Technological University (VTU), Belagavi", "autonomous": true, "established": 1968,
+    "nirf": { "year": 2025, "band": "101-150", "sourceId": "nirf-2025-eng-150" },
+    "accreditation": [{ "body": "NAAC", "grade": "A++", "sourceId": "sit-home" }],
+    "codes": { "kea": ["E016"], "comedk": ["E125"] }, "routes": ["kcet", "comedk", "management"],
+    "eligibility": { "text": "Class 12 with Physics and Mathematics compulsory and at least 45% aggregate in Physics, Chemistry and Mathematics (40% for SC/ST/OBC), plus a valid KCET, COMEDK or JEE score for the current year.", "sourceId": "sit-admission" },
+    "sourceIds": ["sit-home", "sit-admission", "kea-cutoff-2025", "comedk-members"], "verifiedOn": "2026-10-26", "commercialRelationship": "unknown"
+  },
+  {
+    "slug": "national-institute-of-engineering-mysuru", "addressSourceId": "kea-cutoff-2025", "affiliationSourceId": "nie-admissions", "name": "The National Institute of Engineering", "shortName": "NIE", "stream": "engineering",
+    "state": "Karnataka", "city": "Mysuru", "address": "Mananthavadi Road, Mysuru 570008 (South Campus); North Campus at Koorgalli",
+    "website": "https://nie.ac.in/", "type": "private-college",
+    "affiliation": "Visvesvaraya Technological University (VTU)", "autonomous": true, "established": 1946,
+    "nirf": { "year": 2025, "band": "151-200", "sourceId": "nirf-2025-eng-200" },
+    "codes": { "kea": ["E022", "E056", "E178"], "comedk": ["E142", "E085"] }, "routes": ["kcet", "comedk", "management"],
+    "eligibility": { "text": "Class 12 with Physics, Chemistry and Mathematics and at least 60% aggregate, plus a valid CET, COMEDK or JEE Main score. Management-quota seats also need at least 60% in Mathematics and Science/Physics (each) in Classes 10 and 12.", "sourceId": "nie-admissions" },
+    "notes": [{ "text": "Civil, Mechanical and Electronics & Communication have government-aided seats (KEA code E022) alongside unaided seats; the other branches are unaided.", "sourceId": "nie-admissions" }],
+    "sourceIds": ["nie-home", "nie-admissions", "kea-cutoff-2025", "comedk-members"], "verifiedOn": "2026-10-26", "commercialRelationship": "unknown"
+  },
+  {
+    "slug": "nit-karnataka-surathkal", "name": "National Institute of Technology Karnataka, Surathkal", "shortName": "NITK", "stream": "engineering",
+    "state": "Karnataka", "city": "Surathkal, Mangaluru", "address": "NH 66, Srinivasnagar, Surathkal, Mangaluru 575025",
+    "website": "https://www.nitk.ac.in/", "type": "nit",
+    "nirf": { "year": 2025, "rank": 17, "sourceId": "nirf-2025-eng" },
+    "routes": ["josaa-jee-main"], "feePageSourceId": "nitk-fee-2026",
+    "sourceIds": ["nitk-home", "josaa-2026"], "verifiedOn": "2026-10-26", "commercialRelationship": "unknown"
+  },
+  {
+    "slug": "iit-dharwad", "name": "Indian Institute of Technology Dharwad", "shortName": "IIT Dharwad", "stream": "engineering",
+    "state": "Karnataka", "city": "Dharwad", "address": "Chikkamalligawad, Dharwad 580011",
+    "website": "https://www.iitdh.ac.in/", "type": "iit",
+    "nirf": { "year": 2025, "rank": 77, "sourceId": "nirf-2025-eng" },
+    "routes": ["josaa-jee-advanced"],
+    "sourceIds": ["iitdh-home", "josaa-2026"], "verifiedOn": "2026-10-26", "commercialRelationship": "unknown"
+  },
+  {
+    "slug": "iit-madras", "name": "Indian Institute of Technology Madras", "shortName": "IIT Madras", "stream": "engineering",
+    "state": "Tamil Nadu", "city": "Chennai",
+    "website": "https://www.iitm.ac.in/", "type": "iit",
+    "nirf": { "year": 2025, "rank": 1, "sourceId": "nirf-2025-eng" },
+    "routes": ["josaa-jee-advanced"],
+    "sourceIds": ["iitm-home", "josaa-2026"], "verifiedOn": "2026-10-26", "commercialRelationship": "unknown"
+  },
+  {
+    "slug": "nit-tiruchirappalli", "addressSourceId": "nitt-fee-2026", "name": "National Institute of Technology, Tiruchirappalli", "shortName": "NIT Trichy", "stream": "engineering",
+    "state": "Tamil Nadu", "city": "Tiruchirappalli", "address": "Tiruchirappalli 620015",
+    "website": "https://www.nitt.edu/", "type": "nit",
+    "nirf": { "year": 2025, "rank": 9, "sourceId": "nirf-2025-eng" },
+    "routes": ["josaa-jee-main"],
+    "sourceIds": ["nitt-home", "josaa-2026"], "verifiedOn": "2026-10-26", "commercialRelationship": "unknown"
+  },
+  {
+    "slug": "iit-bombay", "name": "Indian Institute of Technology Bombay", "shortName": "IIT Bombay", "stream": "engineering",
+    "state": "Maharashtra", "city": "Mumbai",
+    "website": "https://www.iitb.ac.in/", "type": "iit",
+    "nirf": { "year": 2025, "rank": 3, "sourceId": "nirf-2025-eng" },
+    "routes": ["josaa-jee-advanced"],
+    "sourceIds": ["iitb-home", "josaa-2026"], "verifiedOn": "2026-10-26", "commercialRelationship": "unknown"
+  },
+  {
+    "slug": "iit-delhi", "name": "Indian Institute of Technology Delhi", "shortName": "IIT Delhi", "stream": "engineering",
+    "state": "Delhi", "city": "New Delhi", "address": "Hauz Khas, New Delhi 110016",
+    "website": "https://home.iitd.ac.in/", "type": "iit",
+    "nirf": { "year": 2025, "rank": 2, "sourceId": "nirf-2025-eng" },
+    "routes": ["josaa-jee-advanced"],
+    "notes": [{ "text": "JoSAA also lists IIT Delhi's Abu Dhabi campus programmes. They are a different campus and are not included here.", "sourceId": "josaa-2026" }],
+    "sourceIds": ["iitd-home", "josaa-2026"], "verifiedOn": "2026-10-26", "commercialRelationship": "unknown"
+  },
+  {
+    "slug": "nit-warangal", "name": "National Institute of Technology, Warangal", "shortName": "NIT Warangal", "stream": "engineering",
+    "state": "Telangana", "city": "Warangal",
+    "website": "https://nitw.ac.in/", "type": "nit",
+    "nirf": { "year": 2025, "rank": 28, "sourceId": "nirf-2025-eng" },
+    "routes": ["josaa-jee-main"],
+    "sourceIds": ["nitw-home", "josaa-2026"], "verifiedOn": "2026-10-26", "commercialRelationship": "unknown"
+  },
+  {
+    "slug": "bits-pilani", "addressSourceId": "bits-eligibility", "name": "Birla Institute of Technology and Science, Pilani", "shortName": "BITS Pilani", "stream": "engineering",
+    "state": "Rajasthan", "city": "Pilani", "address": "Pilani 333031 (Pilani campus)",
+    "website": "https://www.bits-pilani.ac.in/", "type": "deemed-university",
+    "affiliation": "Deemed to be University under Section 3 of the UGC Act, 1956 (notified 18 June 1964)",
+    "nirf": { "year": 2025, "rank": 11, "sourceId": "nirf-2025-eng" },
+    "routes": ["bitsat"],
+    "eligibility": { "text": "Class 12 with Physics, Chemistry and Mathematics: at least 75% aggregate in the three and at least 60% in each, plus a BITSAT-2026 score. B.E. Environmental and Sustainability Engineering also accepts Biology in place of Mathematics.", "sourceId": "bits-eligibility" },
+    "notes": [{ "text": "BITS says admissions.bits-pilani.ac.in is its only official admissions website, and warns against calls or messages that offer admission outside that process.", "sourceId": "bits-fd" }],
+    "sourceIds": ["bits-home", "bits-fd", "bits-eligibility"], "verifiedOn": "2026-10-26", "commercialRelationship": "unknown"
+  }
+]

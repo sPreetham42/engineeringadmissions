@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects
+# The illustrative sample record was replaced by real catalogue records (Phase 4).
+/colleges/sample-engineering-college/ /colleges/ 301

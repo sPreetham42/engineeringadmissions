@@ -47,7 +47,7 @@ export function normalisePhone(raw: unknown): string | null {
 
 const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 const KEY = /^[A-Za-z0-9-]{16,64}$/;
-const SLUG = /^[a-z0-9-]{1,80}$/;
+const CONTEXT = /^[a-z0-9-]{1,80}(?:\/[a-z0-9-]{1,60})?$/; // college, or college/programme (catalogue slugs)
 
 export function validate(input: Record<string, unknown>): Result {
   const e: Errors = {};
@@ -85,7 +85,7 @@ export function validate(input: Record<string, unknown>): Result {
 
   const idempotencyKey = clean(input.idempotencyKey, 64);
   if (!KEY.test(idempotencyKey)) e.form = 'Something went wrong with the form. Please reload the page and try again.';
-  const context = clean(input.context, 80);
+  const context = clean(input.context, 141);
   const utm: Record<string, string> = {};
   if (input.utm && typeof input.utm === 'object') {
     for (const [k, v] of Object.entries(input.utm as Record<string, unknown>)) {
@@ -103,7 +103,7 @@ export function validate(input: Record<string, unknown>): Result {
       pathway, stage, consent: true, consentVersion: clean(input.consentVersion, 40) || 'unknown',
       email: email || undefined, exam: opt('exam', 60), score: opt('score', 30), preferences: opt('preferences', 300),
       budget: opt('budget', 60), bestTime: bestTime || undefined, message: opt('message', 1000),
-      context: SLUG.test(context) ? context : undefined, ctaId: opt('ctaId', 60), sourcePage: opt('sourcePage', 200),
+      context: CONTEXT.test(context) ? context : undefined, ctaId: opt('ctaId', 60), sourcePage: opt('sourcePage', 200),
       utm: Object.keys(utm).length ? utm : undefined,
       idempotencyKey, scope: pathway === 'medical' ? 'M1' : 'general'
     }

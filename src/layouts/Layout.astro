@@ -48,6 +48,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       setTimeout(function () { if (!window.Motion) r.classList.remove('motion'); }, 3000);
     })();
   </script>
+  <slot name="head" />
 </head>
 <body data-page-type={pageType}>
   <a class="skip" href="#main">Skip to content</a>

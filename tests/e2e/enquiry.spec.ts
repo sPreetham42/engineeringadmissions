@@ -55,8 +55,8 @@ test.describe('enquiry form (PRD §12.4, FR-ENQ-*)', () => {
   test('happy path: two steps, confirmation with reference, context and no personal data in the URL', async ({ page }) => {
     await stubTurnstile(page);
     const sent = await stubApi(page, () => ({ status: 200, json: { ok: true, ref: 'ENQ-ABCD1234', scope: 'general' } }));
-    await page.goto('/enquire/?college=sample-engineering-college&utm_source=whatsapp');
-    await expect(page.getByText('About: Sample Institute of Engineering (illustrative)')).toBeVisible();
+    await page.goto('/enquire/?college=rv-college-of-engineering&course=computer-science-and-engineering&utm_source=whatsapp');
+    await expect(page.getByText('About: RVCE · B.E. Computer Science and Engineering')).toBeVisible();
     await fillStep1(page);
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page.getByText('Step 2 of 2')).toBeVisible();
@@ -66,7 +66,7 @@ test.describe('enquiry form (PRD §12.4, FR-ENQ-*)', () => {
     await expect(page.getByRole('heading', { name: 'Your question is on the map.' })).toBeVisible();
     await expect(page.getByText('ENQ-ABCD1234')).toBeVisible();
     expect(sent).toHaveLength(1);
-    expect(sent[0]).toMatchObject({ name: 'Asha Rao', context: 'sample-engineering-college', utm: { utm_source: 'whatsapp' }, 'cf-turnstile-response': 'test-token', website: '' });
+    expect(sent[0]).toMatchObject({ name: 'Asha Rao', context: 'rv-college-of-engineering/computer-science-and-engineering', utm: { utm_source: 'whatsapp' }, 'cf-turnstile-response': 'test-token', website: '' });
     expect(sent[0].idempotencyKey).toMatch(/^[0-9a-f-]{36}$/);
     expect(page.url()).not.toContain('Asha');
   });
