@@ -75,22 +75,18 @@ import ContactLinks from '../components/ContactLinks.astro';
   <span class="signal" aria-hidden="true"></span>
   <div class="wrap two">
     <div class="sticky" data-reveal>
-      <p class="label mono">§01 · Reframe</p>
       <h2 id="h-s01" class="reveal-lines" data-reveal-lines aria-label="There's rarely a single answer. There are signals."><span class="line" aria-hidden="true"><span>There's rarely a</span></span><span class="line" aria-hidden="true"><span style="--d:110ms"><mark class="marker">single answer.</mark></span></span><span class="line" aria-hidden="true"><span style="--d:220ms">There are signals.</span></span></h2>
-      <p style="margin-top:26px">Most families start with "Which college?". Before you accept a seat, the first question is different: what does the institution itself officially publish about the fee, the eligibility, and who you pay?</p>
-      <p>We read a prospectus the way an educator reads a curriculum, and mark what still needs checking.</p>
+      <p style="margin-top:26px">Most families start with "Which college?". We start with the student: what they enjoy, how they learn and where they want to go. The right college is the one that fits those answers.</p>
+      <p>Then we read each college the way an educator reads a curriculum, and show you how your options compare.</p>
       <a class="cta-line" data-draw href="#s02">See the routes →</a>
     </div>
     <div class="scanner" id="scanner">
-      <p class="badge mono">◌ Illustrative brochure · not a real institution</p>
-      <div class="claim first" data-k="0"><span class="g verify" style="--d:200ms" aria-hidden="true">▲</span>"Seats available now"</div>
-      <p class="note verify" data-k="0" style="--d:260ms" tabindex="0"><span class="sr">Verify. </span>▲ Verify · availability is decided by the institution. Check its official notice</p>
-      <div class="claim" data-k="1"><span class="g verify" style="--d:420ms" aria-hidden="true">▲</span>"100% placement assistance"</div>
-      <p class="note verify" data-k="1" style="--d:480ms" tabindex="0"><span class="sr">Verify. </span>▲ Verify · assistance is not placement. Ask for the published report</p>
-      <div class="claim" data-k="2"><span class="g fact" style="--d:640ms" aria-hidden="true">◆</span>"NBA accredited"</div>
-      <p class="note fact" data-k="2" style="--d:700ms" tabindex="0"><span class="sr">Official check. </span>◆ Check · which programmes, valid until when</p>
-      <div class="claim last" data-k="3"><span class="g decide" style="--d:860ms" aria-hidden="true">●</span>"Fees from ₹X per year"</div>
-      <p class="note decide" data-k="3" style="--d:920ms" tabindex="0"><span class="sr">Decision point. </span>● Decide · only the official fee notice counts, paid to the institution's own account</p>
+      <ul>
+        <li class="claim first"><span class="g" aria-hidden="true">✎</span>Guidance from an established professor and head of department</li>
+        <li class="claim"><span class="g fact" aria-hidden="true">◆</span>The facts on each college: branches, faculty and labs</li>
+        <li class="claim"><span class="g decide" aria-hidden="true">●</span>A decision that fits the student, not just the rank</li>
+        <li class="claim last"><span class="g next" aria-hidden="true">→</span>A shortlist you understand, and a clear next step</li>
+      </ul>
       <span class="scanline" aria-hidden="true"></span>
     </div>
   </div>
@@ -101,7 +97,6 @@ import ContactLinks from '../components/ContactLinks.astro';
   <span class="signal" aria-hidden="true"></span>
   <div class="wrap two">
     <div data-reveal>
-      <p class="label mono">§02 · Choose a direction</p>
       <h2 id="h-s02">Three directions. Different questions.</h2>
       <div class="tabs" role="tablist" aria-label="Pathways">
         <button class="tab" role="tab" id="t-eng" aria-controls="p-eng" aria-selected="true">Engineering <span class="k mono">Systems map</span></button>
@@ -117,11 +112,6 @@ import ContactLinks from '../components/ContactLinks.astro';
       <div role="tabpanel" id="p-eng" aria-labelledby="t-eng" tabindex="0">
         <h3><span class="line"><span>Engineering is a</span></span><span class="line"><span>systems map.</span></span></h3>
         <p>Branch, exam route, counselling authority, seat type and budget all interact. We help you see the whole map before you commit to a seat, starting with Bengaluru’s colleges: RVCE, BMSCE, Ramaiah, PES University, UVCE and more.</p>
-        <ul class="entities" aria-label="Example routes. Dashed means a possible route">
-                    <li><span class="g" aria-hidden="true">●</span>KCET</li><li class="arrow" aria-hidden="true">→</li><li><span class="a" aria-hidden="true">■</span>KEA</li>
-          <li><span class="g" aria-hidden="true">●</span>COMEDK UGET</li><li class="arrow" aria-hidden="true">→</li><li><span class="a" aria-hidden="true">■</span>COMEDK</li>
-          <li><span class="g" aria-hidden="true">●</span>Seats at the college</li><li class="arrow" aria-hidden="true">→</li><li><span class="a" aria-hidden="true">■</span>Institution (published process)</li>
-        </ul>
         <ul class="check"><li>Which seat types you're eligible for</li><li>Which authority or institution allots each seat type</li><li>Each seat: the published fee and the official way to pay</li><li>Branch vs college trade-offs</li></ul>
         <a class="btn btn-primary cta-arrow" href="#s05">Ask about engineering seats <span class="arr" aria-hidden="true">→</span></a>
       </div>
@@ -129,18 +119,12 @@ import ContactLinks from '../components/ContactLinks.astro';
         <span class="scope">▲ Official process information · not medical advice · check dates with MCC or your state authority</span>
         <h3><span class="line"><span>Medical needs a</span></span><span class="line"><span>measured map.</span></span></h3>
         <p>NEET-UG results lead into more than one counselling process, each with its own published rules. We explain each official step from official sources, so you know what to check and when.</p>
-        <ul class="entities" aria-label="Example routes. Dashed means a possible route">
-          <li><span class="g" aria-hidden="true">●</span>NEET-UG</li><li class="arrow" aria-hidden="true">→</li><li><span class="a" aria-hidden="true">■</span>MCC · AIQ · deemed · central</li><li><span class="a" aria-hidden="true">■</span>State authority (e.g. KEA)</li>
-        </ul>
         <ul class="check"><li>Which counselling processes apply</li><li>How each kind of seat is allotted, from official sources</li><li>Documents from the official lists</li><li>Dates to confirm with the authority</li></ul>
         <a class="btn btn-primary cta-arrow" href="#s05">Ask about the medical process <span class="arr" aria-hidden="true">→</span></a>
       </div>
       <div role="tabpanel" id="p-exp" aria-labelledby="t-exp" tabindex="0">
         <h3><span class="line"><span>Still exploring?</span></span><span class="line"><span>Start with questions.</span></span></h3>
         <p>Not knowing yet is a normal starting point. A few honest questions narrow the map faster than any ranking list.</p>
-        <ul class="entities" aria-label="Starting questions">
-          <li><span class="q" aria-hidden="true">○</span>Which subjects energise you?</li><li><span class="q" aria-hidden="true">○</span>Budget and location?</li><li><span class="q" aria-hidden="true">○</span>Which exams are you eligible for?</li>
-        </ul>
         <ul class="check"><li>Courses beyond the usual two</li><li>Exams you might have missed</li><li>What each route asks of you</li><li>A short list of next questions</li></ul>
         <a class="btn btn-primary cta-arrow" href="#s05">Talk it through <span class="arr" aria-hidden="true">→</span></a>
       </div>
@@ -153,7 +137,6 @@ import ContactLinks from '../components/ContactLinks.astro';
   <div class="wrap method">
     <div class="method-main">
       <div class="method-head" data-reveal>
-        <p class="label mono">§03 · The method</p>
         <h2 id="h-s03">Orient. Sort. Move. Decide.</h2>
       </div>
       <div class="steps">
@@ -182,7 +165,6 @@ import ContactLinks from '../components/ContactLinks.astro';
 <section id="s04" data-rail="Grounding" aria-labelledby="h-s04">
   <span class="signal" aria-hidden="true"></span>
   <div class="wrap">
-    <p class="label mono">§04 · Why a professor-led atlas</p>
     <h2 id="h-s04" class="reveal-lines" data-reveal-lines aria-label="Choose a college the way an educator would."><span class="line" aria-hidden="true"><span>Choose a college the way</span></span><span class="line" aria-hidden="true"><span style="--d:110ms">an educator would.</span></span></h2>
     <p class="lead s04-lead" data-reveal>Your guide is an established professor and head of department: someone who reads a college from the inside, the way a department is actually run.</p>
     <div class="metrics">

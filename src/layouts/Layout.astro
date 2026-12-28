@@ -19,12 +19,11 @@ interface Props {
   description: string;
   pageType: string;
   current?: 'engineering' | 'medical' | 'colleges' | 'about' | 'help';
-  footerNote?: string;
   actionBar?: boolean;        // off on the enquiry flow (FR-NAV-04)
   contactContext?: string;    // page context for WhatsApp (never personal data)
   focused?: boolean;          // enquiry flow: brand, back link and phone only (PRD §12.4)
 }
-const { title, description, pageType, current, footerNote, focused = false, actionBar = !focused, contactContext = `Hi, I have a question about admissions (${title.split(' — ')[0]}).` } = Astro.props;
+const { title, description, pageType, current, focused = false, actionBar = !focused, contactContext = `Hi, I have a question about admissions (${title.split(' — ')[0]}).` } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -63,7 +62,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <main id="main">
     <slot />
   </main>
-  <Footer note={footerNote} />
+  <Footer />
   {actionBar && <ActionBar context={contactContext} />}
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>

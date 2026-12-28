@@ -176,21 +176,15 @@ import { M, gsap } from './motion.js';
   $('#stampRim').setAttribute('d', ringPath(150, 140, .018, .7));
   $('#stampRim2').setAttribute('d', ringPath(150, 92, .03, 2.1));
 
-  // ---------- Signal scanner: annotation ↔ claim linking (M-08) ----------
-  $$('#scanner [data-k]').forEach(el => {
-    const pair = () => $$(`#scanner [data-k="${el.dataset.k}"]`);
-    ['mouseenter', 'focusin'].forEach(ev => el.addEventListener(ev, () => pair().forEach(x => x.classList.add('linked'))));
-    ['mouseleave', 'focusout'].forEach(ev => el.addEventListener(ev, () => pair().forEach(x => x.classList.remove('linked'))));
-  });
-  // one timeline: the scan line travels the brochure and each claim lights up as the line crosses it
+  // ---------- Signal scanner (M-08) ----------
+  // one timeline: the scan line travels the card and each line lights up as the line crosses it
   M.whenMotion(() => {
-    const sc = $('#scanner'), line = $('.scanline', sc), y0 = line.offsetTop, H = sc.offsetHeight - 70;
-    const tl = gsap.timeline({ scrollTrigger: { trigger: sc, start: '40% bottom', once: true } }); // 40% visible (PRD M-08)
+    const sc = $('#scanner'), line = $('.scanline', sc), H = sc.offsetHeight - line.offsetHeight;
+    const tl = gsap.timeline({ scrollTrigger: { trigger: sc, start: '40% bottom' } }); // 40% visible (PRD M-08)
     tl.fromTo(line, { y: 0, opacity: 1 }, { y: H, duration: .9, ease: 'none' }, .1).to(line, { opacity: 0, duration: .07, ease: 'none' }, '>-.07');
     $$('.claim', sc).forEach(c => {
-      const at = .1 + .9 * clamp((c.offsetTop + c.offsetHeight / 2 - y0) / H);
-      tl.fromTo($('.g', c), { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: M.T.short, ease: 'atlas-organic' }, at)
-        .fromTo($(`.note[data-k="${c.dataset.k}"]`, sc), { opacity: 0, '--lead': 0 }, { opacity: 1, '--lead': 1, duration: M.T.medium }, at + .06);
+      const at = .1 + .9 * clamp((c.offsetTop + c.offsetHeight / 2) / H);
+      tl.fromTo($('.g', c), { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: M.T.short, ease: 'atlas-organic' }, at);
     });
   });
 
@@ -236,7 +230,6 @@ import { M, gsap } from './motion.js';
       if (scope) { add(scope.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 300 * k, easing: ease, fill: 'both' })); d0 += 220; }
       $$('h3 .line>span', newP).forEach((s, n) => add(s.animate([{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 420 * k, delay: d0 + n * 100, easing: ease, fill: 'both' })));
       add($('p', newP).animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 360 * k, delay: d0 + 160, easing: ease, fill: 'both' }));
-      add($('.entities', newP).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 * k, delay: d0 + 200, fill: 'both' }));
       $$('.check li', newP).forEach((li, n) => add(li.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 300 * k, delay: d0 + 220 + n * 80, easing: ease, fill: 'both' })));
       add($('.cta-arrow .arr', newP).animate([{ transform: 'translateX(0)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 360, delay: d0 + 420, easing: ease }));
     };

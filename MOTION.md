@@ -41,7 +41,7 @@ Rules:
 | Labels, nav, stamps, data | DM Mono 500 | 11–13 px, UPPERCASE, tracking 0.06–0.1em |
 | Stamp text | DM Mono 500 on a circular path | Fits the full circumference (frame 05) |
 
-Section labels follow the pattern `§01 · REFRAME`: mono, preceded by a 28 px rule.
+The landing page sections carry no labels above their headlines (owner, 28 Dec 2026). A page label, where one is used (the 404), is mono and preceded by a 28 px rule.
 
 ## 3. Timing (in, hold, out)
 
@@ -71,7 +71,7 @@ Owner-typed values from the Decision Atlas spec. Stills can't show timing.
 - **Signature moves:**
   - ~~**Flatten**~~ **Removed (owner, 7 Nov 2026).** The atlas keeps its full shape and size while the page scrolls: it never flattens, shrinks or fades.
   - **Orbits** (owner, 7 Nov 2026): seven small orbs ride the rings, mint on the paper rings and blue on the dashed route ring (which runs the other way). One lap takes 26 s, 38 s or 52 s from the inner ring outwards. They are idle motion: still off-screen and fixed in place with reduced motion.
-  - **Scan:** a mint line passes over a document, and annotations draw out with leader lines (frame 03).
+  - **Scan:** a mint line passes once over the §01 card, and each line's glyph pops as the line crosses it. No annotations or leader lines (owner, 28 Dec 2026; frame 03 still shows them).
   - **Route flood:** a new colour floods the route line and the orb re-forms (frame 04).
   - **Progress:** a coral line grows down the steps (frame 05).
   - **Stamp press:** the stamp scales from 1.08 to 1 and settles from −6°.

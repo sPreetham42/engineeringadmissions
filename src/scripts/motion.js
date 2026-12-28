@@ -111,9 +111,10 @@ export const M = (() => {
     });
     return at + (spans.length - 1) * .11;
   }
+  // no `once` on ScrollTriggers: it kills them mid-setup when a page loads already scrolled, and GSAP throws. They play once by default.
   function reveal(el) {
     const after = [];
-    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: M.START, once: true },
+    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: M.START },
       onStart: () => el.classList.add('is-in'),
       onComplete: () => { after.forEach(f => f()); gsap.set(el, { clearProps: 'opacity,transform' }); } });
     let t = delay(el);
@@ -135,14 +136,14 @@ export const M = (() => {
       $$('[data-reveal],[data-reveal-lines]').filter(el => !el.parentElement.closest('[data-reveal]')).forEach(reveal);
       // labels that aren't part of a block still draw their rule as they arrive
       $$('.label:not([data-intro])').filter(l => !labelled.has(l)).forEach(l =>
-        gsap.fromTo(l, { '--rule': 0 }, { '--rule': 1, scrollTrigger: { trigger: l, start: M.START, once: true } }));
+        gsap.fromTo(l, { '--rule': 0 }, { '--rule': 1, scrollTrigger: { trigger: l, start: M.START } }));
       // the signal line draws down each section as it scrolls past
       $$('.signal').forEach(s => gsap.fromTo(s, { scaleY: 0 }, { scaleY: 1, ease: 'none',
         scrollTrigger: { trigger: s.parentElement, start: 'top 80%', end: 'bottom 80%', scrub: M.SCRUB } }));
       resort();
     }));
   });
-  $$('[data-in-view]').forEach(el => ScrollTrigger.create({ trigger: el, start: M.START, once: true, onEnter: () => el.classList.add('is-in') }));
+  $$('[data-in-view]').forEach(el => ScrollTrigger.create({ trigger: el, start: M.START, onEnter: () => el.classList.add('is-in') }));
 
   // ---- toasts (prototype placeholders) ----
   let toastT;

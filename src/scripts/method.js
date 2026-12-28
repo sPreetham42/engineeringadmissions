@@ -28,7 +28,7 @@ gsap.registerPlugin(DrawSVGPlugin);
   gsap.matchMedia().add({ desk: '(min-width: 1240px)', ok: '(prefers-reduced-motion: no-preference)' }, ctx => {
     if (!ctx.conditions.ok || M.reduced()) return;
     steps.forEach(li => li.classList.remove('done')); last(false);
-    gsap.from($$('.rim', stamp), { drawSVG: 0, duration: M.T.expressive, stagger: .11, scrollTrigger: { trigger: stamp, start: M.START, once: true } });
+    gsap.from($$('.rim', stamp), { drawSVG: 0, duration: M.T.expressive, stagger: .11, scrollTrigger: { trigger: stamp, start: M.START } });
 
     if (ctx.conditions.desk) {
       sec.classList.add('journey');

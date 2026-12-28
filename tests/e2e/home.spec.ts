@@ -26,10 +26,17 @@ test('route switch: keyboard tabs with one visible panel (M-09, J5)', async ({ p
 });
 
 test('rapid switching never leaves two panels visible', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
   await page.goto('/');
   for (const name of [/Medical/, /Still exploring/, /Engineering/, /Medical/]) await page.getByRole('tab', { name }).click();
   await expect(visiblePanel(page)).toHaveCount(1);
   await expect(visiblePanel(page)).toHaveAttribute('id', 'p-med');
+  for (const [name, id] of [[/Still exploring/, 'p-exp'], [/Engineering/, 'p-eng'], [/Medical/, 'p-med']] as const) {
+    await page.getByRole('tab', { name }).click();
+    await expect(visiblePanel(page)).toHaveAttribute('id', id); // let each switch finish, so its animation runs
+  }
+  expect(errors).toEqual([]);
 });
 
 test('medical scope note shows before anything else in the panel (FR-MED-01)', async ({ page }) => {
@@ -126,6 +133,24 @@ test('orbs travel the rings, and hold still with reduced motion', async ({ page 
   await page.waitForTimeout(200);
   const b = await at(); await page.waitForTimeout(500);
   expect(await at()).toBe(b);
+});
+
+test('section labels, brochure notes and footer notices stay off the page (OD-11)', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('main .label, #scanner .note, .entities')).toHaveCount(0);
+  await expect(page.locator('#scanner li')).toHaveCount(4);
+  await expect(page.locator('footer')).not.toContainText(/pre-launch|every admission cycle/i);
+});
+
+test('reloading at the bottom of the page breaks no reveals', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.goto('/');
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(250);
+  await page.reload();
+  await expect(page.locator('#s05 [data-reveal]')).toHaveCSS('opacity', '1');
+  expect(errors).toEqual([]);
 });
 
 test('no pause control on the page (owner decision)', async ({ page }) => {

@@ -8,7 +8,7 @@ M.whenMotion(() => {
     const line = block.querySelector('.scanline');
     if (!line) continue;
     const H = block.offsetHeight, top = block.getBoundingClientRect().top;
-    const tl = gsap.timeline({ scrollTrigger: { trigger: block, start: '30% bottom', once: true } });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: block, start: '30% bottom' } });
     tl.fromTo(line, { y: 0, opacity: 1 }, { y: H - 2, duration: .9, ease: 'none', immediateRender: false }) // 900 ms linear; hidden until the scan starts
       .to(line, { opacity: 0, duration: .07, ease: 'none' }, '>-.07');
     for (const cell of block.querySelectorAll('td[data-label="Status"]')) {
@@ -17,5 +17,5 @@ M.whenMotion(() => {
     }
   }
   const stamp = document.getElementById('srcStamp');
-  if (stamp) ScrollTrigger.create({ trigger: stamp, start: M.START, once: true, onEnter: () => stamp.classList.add('press') });
+  if (stamp) ScrollTrigger.create({ trigger: stamp, start: M.START, onEnter: () => stamp.classList.add('press') });
 });
