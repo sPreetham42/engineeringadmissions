@@ -10,7 +10,7 @@ const invalid = (mutate: (r: any) => void) => { const r = raw(); mutate(r); retu
 
 describe('dataset (PRD §10)', () => {
   it('the committed catalogue validates', () => {
-    expect(catalogue.colleges.length).toBeGreaterThanOrEqual(15);
+    expect(catalogue.colleges.length).toBeGreaterThanOrEqual(12);
     expect(catalogue.programmes.length).toBeGreaterThan(100);
     expect(catalogue.fees.length).toBeGreaterThan(40);
   });
@@ -73,7 +73,7 @@ describe('fee display: never a total unless it adds up', () => {
 
 describe('honest gaps and freshness', () => {
   it('colleges without published fees report none (directory shows "confirm with the college")', () => {
-    for (const slug of ['iit-bombay', 'iit-delhi', 'iit-dharwad', 'nit-karnataka-surathkal', 'nit-warangal']) {
+    for (const slug of ['dayananda-sagar-college-of-engineering', 'bangalore-institute-of-technology', 'bms-institute-of-technology-and-management', 'dr-ambedkar-institute-of-technology']) {
       expect(feesOf(slug)).toEqual([]);
       expect(feeFrom(slug)).toBeNull();
     }

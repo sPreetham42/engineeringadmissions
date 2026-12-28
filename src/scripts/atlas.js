@@ -1,4 +1,4 @@
-/* Homepage choreography (PRD §12.1, §13.3): atlas assembly/idle/depth/gravity/flatten (M-02..M-06),
+/* Homepage choreography (PRD §12.1, §13.3): atlas assembly/idle/depth/gravity/orbits (M-02..M-05),
    signal scanner (M-08), route switch (M-09). The method (M-12, M-27, M-28) lives in method.js. */
 import { M, gsap } from './motion.js';
 (() => {
@@ -12,15 +12,31 @@ import { M, gsap } from './motion.js';
     { el: $('#r2'), r: 182, amp: .028, seed: 2.6 },
     { el: $('#r3'), r: 248, amp: .022, seed: 4.2 }
   ];
+  const wobble = (amp, seed, a, t) => 1 + amp * (0.6 * Math.sin(3 * a + seed + t * 0.00055) + 0.4 * Math.sin(5 * a - seed * 1.7 - t * 0.0004));
   function blob(R, amp, seed, t) {
     let d = ''; const N = 84;
     for (let i = 0; i <= N; i++) {
-      const a = i / N * Math.PI * 2;
-      const k = 1 + amp * (0.6 * Math.sin(3 * a + seed + t * 0.00055) + 0.4 * Math.sin(5 * a - seed * 1.7 - t * 0.0004));
+      const a = i / N * Math.PI * 2, k = wobble(amp, seed, a, t);
       d += (i ? 'L' : 'M') + (C + R * k * Math.cos(a)).toFixed(1) + ' ' + (C + R * k * Math.sin(a)).toFixed(1);
     }
     return d + 'Z';
   }
+
+  // ---------- Orbits: orbs travel the rings (owner request, 7 Nov 2026) ----------
+  // period = ms per lap; dir = +1 clockwise. The route ring (r2) runs the other way so the layers read apart.
+  const ORBITS = [
+    { ring: 0, a0: 20, period: 26000, dir: 1, size: 6 }, { ring: 0, a0: 200, period: 26000, dir: 1, size: 4.5 },
+    { ring: 1, a0: 80, period: 38000, dir: -1, size: 5.5, route: true }, { ring: 1, a0: 200, period: 38000, dir: -1, size: 4.5, route: true },
+    { ring: 1, a0: 320, period: 38000, dir: -1, size: 5, route: true },
+    { ring: 2, a0: 140, period: 52000, dir: 1, size: 7 }, { ring: 2, a0: 300, period: 52000, dir: 1, size: 5 }
+  ];
+  const orbsEl = $('#orbits');
+  ORBITS.forEach(o => {
+    o.el = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    o.el.setAttribute('class', 'orbit' + (o.route ? ' route' : ''));
+    o.el.setAttribute('r', o.size);
+    orbsEl.appendChild(o.el);
+  });
 
   // ---------- Nodes (real links in the HTML; JS only positions them) ----------
   const DEF = {
@@ -69,16 +85,10 @@ import { M, gsap } from './motion.js';
 
   // ---------- Measure ----------
   const sq = $('#stageSq');
-  let S = 1, scale = 1, heroH = 1, vw = innerWidth;
+  let S = 1, scale = 1;
   M.onMeasure(() => {
-    vw = innerWidth;
     S = sq.offsetWidth; scale = S / VB || 1; // 0 before layout (hidden tab) would divide by zero in the spokes
-    heroH = $('#top').offsetHeight;
   });
-  // flatten progress follows the scroll with the 300 ms trail (MOTION.md §3)
-  const flatP = { p: 0 };
-  gsap.to(flatP, { p: 1, ease: 'none', onUpdate: M.tick,
-    scrollTrigger: { trigger: '#top', start: 'top top', end: () => '+=' + $('#top').offsetHeight * .7, scrub: M.SCRUB, invalidateOnRefresh: true } });
 
   // ---------- Pointer depth (M-04) ----------
   const mqHover = matchMedia('(hover: hover) and (pointer: fine)');
@@ -96,16 +106,12 @@ import { M, gsap } from './motion.js';
   new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; M.tick(); }).observe($('#top'));
 
   function resetTransforms() {
-    ['#heroCopy', '#atlas', '#stageSq', '#core', '.atlas-svg'].forEach(s => $(s).style.transform = '');
-    $('#flat').removeAttribute('transform'); $('#core').style.opacity = '';
-    $('#flatline').style.cssText = '';
-    $$('.slabel,.tick').forEach(e => e.style.opacity = '');
+    ['#stageSq', '#core', '.atlas-svg'].forEach(s => $(s).style.transform = '');
   }
   M.onPolicy(() => { if (M.reduced()) { resetTransforms(); applyGravity(false); } });
 
   // ---------- Frame ----------
   let tFrozen = 0;
-  const dissolveAt = { ask: 0, col: .15, med: .3, eng: .45 };
   M.onFrame(now => {
     const rm = M.reduced(), idle = M.idleAllowed() && heroVisible;
     const t = idle ? (tFrozen = now) : tFrozen;
@@ -117,20 +123,15 @@ import { M, gsap } from './motion.js';
     handA = rm ? handT : lerp(handA, handT, .1);
     if (Math.abs(handA - handT) > .05) again = true;
 
-    // flatten (M-06): rings collapse into the signal line as the hero scrolls away
-    const p = rm ? 0 : flatP.p;
-    const flat = 1 - .96 * p;
+    // the atlas keeps its full shape and size while the page scrolls (owner, 7 Nov 2026: no flatten, no shrink)
     if (!rm) {
-      $('#heroCopy').style.transform = p > 0 ? `translate3d(0,${(p * heroH * .7 * .24).toFixed(1)}px,0)` : '';
-      $('#atlas').style.transform = `translate3d(${vw < 961 ? 0 : (p * 8).toFixed(2)}vw,0,0) scale(${(1 - .24 * p).toFixed(3)})`;
-      $('#flat').setAttribute('transform', `translate(300 300) scale(1 ${flat.toFixed(3)}) translate(-300 -300)`);
-      const fl = $('#flatline'); fl.style.opacity = clamp((p - .55) / .3); fl.style.transform = `scaleX(${clamp((p - .45) / .4)})`;
       $('.atlas-svg').style.transform = `translate(${(-px * 4).toFixed(2)}px,${(-py * 4).toFixed(2)}px)`;
-      const core = $('#core');
-      core.style.transform = `translate(${(-px * 14).toFixed(2)}px,${(-py * 14).toFixed(2)}px) scale(${(1 - .7 * p).toFixed(3)}) rotateX(${(py * 3).toFixed(2)}deg) rotateY(${(-px * 3).toFixed(2)}deg)`;
-      core.style.opacity = String(1 - clamp(p * 1.3));
-      $$('.slabel,.tick').forEach(e => e.style.opacity = String(1 - clamp(p * 1.6)));
+      $('#core').style.transform = `translate(${(-px * 14).toFixed(2)}px,${(-py * 14).toFixed(2)}px) rotateX(${(py * 3).toFixed(2)}deg) rotateY(${(-px * 3).toFixed(2)}deg)`;
     }
+    ORBITS.forEach(o => {
+      const R = rings[o.ring], a = (o.a0 + o.dir * 360 * (rm ? 0 : t) / o.period) * Math.PI / 180, k = wobble(R.amp, R.seed, a, rm ? 0 : t);
+      o.el.setAttribute('cx', (C + R.r * k * Math.cos(a)).toFixed(1)); o.el.setAttribute('cy', (C + R.r * k * Math.sin(a)).toFixed(1));
+    });
     const floatY = idle ? Math.sin(t / 8000 * Math.PI * 2) * 9 : 0;
     sq.style.transform = floatY ? `translateY(${floatY.toFixed(2)}px)` : '';
 
@@ -139,18 +140,15 @@ import { M, gsap } from './motion.js';
       if (Math.abs(n.rel - n.relT) > .002) again = true;
       const drift = idle ? Math.sin(t * n.sp + n.ph) * 6 : 0;       // ±6° only: these are links
       const a = (n.ang + drift) * Math.PI / 180, r = n.ring - 34 * Math.max(0, (n.rel - .5) * 2);
-      const sx = C + r * Math.cos(a), syRaw = C + r * Math.sin(a), sy = C + (syRaw - C) * flat;
+      const sx = C + r * Math.cos(a), sy = C + r * Math.sin(a);
       const off = rm ? 0 : n.depth;
       n.px = (sx - VBMIN) * scale - px * off; n.py = (sy - VBMIN) * scale - py * off;
       n.el.style.transform = `translate(${n.px.toFixed(1)}px,${n.py.toFixed(1)}px) translate(-50%,-50%)`;
-      // a focused node never dissolves: hiding it would drop keyboard focus (mobile focus-scroll flattens the atlas)
-      const fade = rm || n.el === document.activeElement ? 1 : 1 - clamp((p - dissolveAt[n.id]) / .2);
-      n.el.style.opacity = String(Math.min(fade, .35 + .65 * clamp((n.rel - .3) / .4)));
-      n.el.style.visibility = fade < .02 ? 'hidden' : '';
+      n.el.style.opacity = String(.35 + .65 * clamp((n.rel - .3) / .4));
       n.spoke.setAttribute('x1', C); n.spoke.setAttribute('y1', C);
       n.spoke.setAttribute('x2', sx - px * (off - 4) / scale);
-      n.spoke.setAttribute('y2', syRaw - py * (off - 4) / scale / Math.max(.04, flat));
-      n.spoke.style.opacity = String(fade * (.4 + .6 * n.rel));
+      n.spoke.setAttribute('y2', sy - py * (off - 4) / scale);
+      n.spoke.style.opacity = String(.4 + .6 * n.rel);
     });
 
     const ha = handA * Math.PI / 180;
@@ -268,7 +266,6 @@ import { M, gsap } from './motion.js';
   // ?shot=<name>: freeze a named state for frame capture (MOTION.md self-check)
   const shot = new URLSearchParams(location.search).get('shot');
   if (shot) setTimeout(() => {
-    if (shot === 'flatten') scrollTo({ top: heroH * .42, behavior: 'instant' });
     if (shot === 'scanner') { $('#s01').scrollIntoView({ behavior: 'instant' }); scrollBy({ top: 60, behavior: 'instant' }); }
     if (shot === 'routes') $('#s02').scrollIntoView({ behavior: 'instant' });
   }, 2200);

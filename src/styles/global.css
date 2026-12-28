@@ -64,7 +64,7 @@ nav.primary a{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:
 nav.primary a:hover,nav.primary a:focus-visible,nav.primary a[aria-current]{background-size:100% 1px;opacity:1}
 .menu-btn{display:none}
 @media (max-width:960px){nav.primary{display:none}.menu-btn{display:inline-flex;margin-left:auto}header .btn-primary{padding:0 16px}}
-@media (max-width:480px){header.site{gap:10px}.brand>span:last-child{display:none}}
+@media (max-width:480px){header.site{gap:10px}}
 .menu-panel{position:fixed;inset:0;z-index:39;background:var(--ink-soft);padding:96px var(--gut) 32px;display:flex;flex-direction:column;gap:6px;clip-path:circle(0 at calc(100% - 60px) 36px);visibility:hidden;transition:clip-path var(--t-short) var(--ease),visibility 0s var(--t-short)}
 .menu-panel.open{clip-path:circle(150% at calc(100% - 60px) 36px);visibility:visible;transition:clip-path var(--t-short) var(--ease)}
 .menu-panel a{font:500 32px/1.3 var(--f-display);text-decoration:none;padding:6px 0}
@@ -104,11 +104,6 @@ html:not(.js) .menu-btn{display:none}
 /* ---------- Hero + atlas (PRD §12.1.2; M-01..M-06) ---------- */
 .hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:110px;padding-bottom:64px}
 .hero-copy{position:relative;z-index:2}
-.eyebrow{display:flex;align-items:center;gap:14px;color:var(--mint);margin:0}
-.eyebrow .rule{display:block;height:1px;width:72px;background:var(--mint);transform-origin:left;transition:transform 420ms var(--ease) 150ms}
-.eyebrow .t{transition:opacity 420ms var(--ease) 260ms}
-.motion body:not(.intro) .eyebrow .rule{transform:scaleX(0)}
-.motion body:not(.intro) .eyebrow .t{opacity:0}
 h1{font-size:var(--fs-hero);line-height:.92;margin:22px 0 26px}
 h1 .em{color:var(--mint);display:inline-block;transform-origin:left 70%;transition:transform 700ms var(--ease) 560ms,opacity 700ms var(--ease) 560ms}
 .motion body:not(.intro) h1 .em{transform:scale(.88);opacity:.2}
@@ -119,8 +114,25 @@ h1 .em{color:var(--mint);display:inline-block;transform-origin:left 70%;transiti
 /* spacing set in CSS: the Astro compiler collapses whitespace between these inline elements */
 .stage label + select,.stage select + label{margin-left:.3em}
 .stage select option{color:var(--ink)}
+/* styled picker (src/scripts/picker.js): trigger keeps the dashed mint underline; the list is an ink-soft card */
+.picker-native{display:none}
+.picker{position:relative;display:inline-block;margin-left:.3em}
+.stage .picker + label{margin-left:.3em}
+.picker-btn{font:inherit;color:var(--mint);background:none;border:0;border-bottom:1.5px dashed var(--mint-dark);padding:0 22px 2px 2px;cursor:pointer;position:relative;transition:border-color var(--t-micro) var(--ease)}
+.picker-btn::after{content:"";position:absolute;right:5px;top:50%;width:6px;height:6px;margin-top:-5px;border:solid var(--mint);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform var(--t-micro) var(--ease-io)}
+.picker.open .picker-btn::after{transform:translateY(3px) rotate(-135deg)}
+.picker-btn:hover,.picker.open .picker-btn{border-bottom-color:var(--mint);border-bottom-style:solid}
+.picker-list{position:absolute;z-index:30;left:-12px;top:calc(100% + 8px);min-width:calc(100% + 24px);max-height:60vh;overflow:auto;margin:0;padding:6px;list-style:none;white-space:nowrap;background:var(--ink-soft);border:1px solid var(--line);border-radius:var(--radius-card);font:500 15px/1.4 var(--f-body);color:var(--paper);transform-origin:top left}
+.picker-list:focus{outline:none}
+.picker-list:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.motion .picker-list:not([hidden]){animation:picker-in var(--t-short) var(--ease)}
+@keyframes picker-in{from{opacity:0;transform:translateY(-6px) scaleY(.96)}}
+.picker-list [role=option]{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 10px;border-radius:10px;cursor:pointer;transition:background var(--t-micro) var(--ease),color var(--t-micro) var(--ease)}
+.picker-list [role=option]::before{content:"●";font-size:9px;color:var(--mint);opacity:0;transition:opacity var(--t-micro) var(--ease)}
+.picker-list [role=option].picker-active{background:rgba(243,240,232,.07)}
+.picker-list [role=option][aria-selected=true]{color:var(--mint)}
+.picker-list [role=option][aria-selected=true]::before{opacity:1}
 .stage .go{font:600 15px var(--f-body);color:var(--paper);background:none;border:0;cursor:pointer;padding:6px 0 6px 10px;text-decoration:underline;text-decoration-color:var(--mint-dark);text-underline-offset:5px}
-.trust{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 18px;opacity:.82}
 
 .atlas{position:relative;width:min(100%,640px);justify-self:center}
 .stage-sq{position:relative;width:100%;aspect-ratio:1/1}
@@ -143,7 +155,10 @@ h1 .em{color:var(--mint);display:inline-block;transform-origin:left 70%;transiti
 .spoke{stroke:rgba(143,255,224,.35);stroke-width:1;stroke-dasharray:4 6;vector-effect:non-scaling-stroke;transition:stroke var(--t-micro)}
 .spoke.hot{stroke:var(--mint);stroke-dasharray:none}
 .hilite{fill:var(--mint);opacity:0}
-.flatline{position:absolute;left:4%;right:4%;top:50%;height:1.5px;background:var(--mint);transform-origin:left;transform:scaleX(0);opacity:0}
+/* orbiting orbs (owner, 7 Nov 2026): mint on the paper rings, blue on the dashed route ring; fade in with the rings */
+.orbit{fill:url(#orbMint);transition:opacity 900ms var(--ease) 1100ms}
+.orbit.route{fill:url(#orbBlue)}
+.motion body:not(.intro) .orbit{opacity:0}
 #nodes{position:absolute;inset:0}
 .node{position:absolute;left:0;top:0;text-decoration:none;z-index:3}
 .node .in{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;background:rgba(19,29,50,.94);border:1px solid var(--line);font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transition:opacity 500ms var(--ease-org) var(--d,0ms),transform 500ms var(--ease-org) var(--d,0ms),border-color var(--t-micro),background var(--t-micro)}
@@ -157,16 +172,10 @@ h1 .em{color:var(--mint);display:inline-block;transform-origin:left 70%;transiti
 .motion:not(.paused) .core .in{animation:morph 7s ease-in-out infinite alternate}
 @keyframes morph{to{border-radius:55% 45% 46% 54%/45% 55% 47% 53%}}
 .motion body:not(.intro) .core .in{transform:scale(.76);opacity:0}
-.caption{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-top:10px;font-size:13px;color:rgba(243,240,232,.7)}
-.caption p{margin:0;max-width:40ch;font-size:11px}
-.toggle{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--paper);font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-.toggle[aria-pressed="true"]{border-color:var(--yellow);color:var(--yellow)}
-html:not(.js) .toggle{display:none}
 /* no-JS: nodes become a simple link row under the map */
 html:not(.js) #nodes{inset:auto 0 -58px 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 html:not(.js) .node{position:static}
-html:not(.js) .caption{margin-top:76px}
-@media (max-width:960px){.hero{grid-template-columns:1fr;padding-top:100px}.atlas{width:min(88vw,520px)}.caption{flex-direction:column}}
+@media (max-width:960px){.hero{grid-template-columns:1fr;padding-top:100px}.atlas{width:min(88vw,520px)}}
 
 /* ---------- §01 Reframe + signal scanner (M-07, M-08) ---------- */
 mark.marker{color:inherit;background:linear-gradient(var(--yellow),var(--yellow)) 0 92%/100% .14em no-repeat;padding:0 .04em}
@@ -262,18 +271,20 @@ html:not(.motion) .steps .prog{transform:scaleY(1)}
 .journey .stamp{width:300px}
 
 /* ---------- §04 Grounding, §05 Conversation ---------- */
-.roles{display:grid;grid-template-columns:1fr 1fr;margin-top:44px;border-top:1px solid var(--line)}
+.roles{display:grid;grid-template-columns:1fr 1fr} /* hangs from .metaline, the one rule above it */
 .roles>div{padding:28px 32px 8px 0}
-.roles>div+div{padding-left:32px;border-left:1.5px solid var(--mint-dark)}
+.roles>div+div{padding-left:32px;padding-right:0;border-left:1.5px solid var(--mint-dark)}
 .roles ul{list-style:none;padding:0;margin:16px 0 0}
-.roles li{padding:10px 0;border-bottom:1px solid var(--line)}
+.roles li{padding:10px 0;border-bottom:1px solid var(--line);text-wrap:pretty}
+.roles li:last-child{border-bottom:0}
+.s04-lead{margin-top:22px}
 .metrics{display:flex;flex-wrap:wrap;gap:28px 56px;margin-top:40px}
 .metric b{display:block;font:500 clamp(2.4rem,1.8rem + 2vw,3.6rem)/1 var(--f-display);letter-spacing:-.04em}
 .metric small{display:block;margin-top:6px}
 .metaline{height:1px;background:var(--mint-dark);transform-origin:left;margin-top:36px}
 .motion .metaline{transform:scaleX(0);transition:transform 900ms var(--ease) 200ms}
 .motion .is-in .metaline{transform:none}
-@media (max-width:760px){.roles{grid-template-columns:1fr}.roles>div+div{padding-left:0;border-left:0;border-top:1.5px solid var(--mint-dark)}}
+@media (max-width:760px){.roles{grid-template-columns:1fr}.roles>div{padding-right:0}.roles>div+div{margin-top:28px;padding-left:0;border-left:0;border-top:1.5px solid var(--mint-dark)}}
 .convo{background:var(--ink-soft)}
 .convo .border{position:absolute;left:0;right:0;top:0;height:1.5px;background:var(--mint);transform-origin:left}
 .motion .convo .border{transform:scaleX(0);transition:transform 900ms var(--ease)}
@@ -354,7 +365,7 @@ nav.primary .mega-panel a{font:500 15px/1.3 var(--f-body);letter-spacing:0;text-
 /* ---------- Mobile action bar (FR-NAV-04) ---------- */
 .action-bar{display:none}
 @media (max-width:767px){
-  .action-bar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(19,29,50,.97);border-top:1px solid var(--line)}
+  .action-bar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(19,29,50,.97);border-top:1px solid var(--line)}
   body.typing .action-bar{display:none}
   body:has(.action-bar){padding-bottom:76px}
   html{scroll-padding-bottom:84px} /* focused fields never sit under the bar (WCAG 2.4.11) */

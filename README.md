@@ -1,4 +1,4 @@
-# [CONSULTANCY NAME] website
+# engineeringadmissions website
 
 Educator-led admission guidance in India. Static Astro site with a Decision Atlas design.
 The spec is [docs/PRD.md](docs/PRD.md); design and motion values come from [MOTION.md](MOTION.md) (read it first, see [CLAUDE.md](CLAUDE.md)).

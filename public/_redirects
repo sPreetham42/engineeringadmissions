@@ -1,3 +1,14 @@
 # Cloudflare Pages redirects
-# The illustrative sample record was replaced by real catalogue records (Phase 4).
-/colleges/sample-engineering-college/ /colleges/ 301
+# Rebuild (7 Nov 2026): every page but the landing page was removed; send old links home.
+/colleges/* / 302
+/enquire/* / 302
+/engineering-admissions/ / 302
+/medical-admissions/ / 302
+/about/ / 302
+/services/ / 302
+/faq/ / 302
+/contact/ /#s05 302
+/privacy/ / 302
+/terms/ / 302
+/disclaimer/ / 302
+/cookies/ / 302

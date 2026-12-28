@@ -1,50 +1,294 @@
 [
-  { "id": "kea-fee-2026", "kind": "fee-notice", "publisher": "Karnataka Examinations Authority (KEA)", "title": "Provisional fees structure, UGCET Engineering / Architecture courses 2026-27", "url": "https://cetonline.karnataka.gov.in/keawebentry456/ugcet2026/ugcet_2026_feesbreakupkannada.pdf", "issuedOn": "2026-07-10", "accessedOn": "2026-10-26" },
-  { "id": "kea-cutoff-2025", "kind": "counselling-authority", "publisher": "Karnataka Examinations Authority (KEA)", "title": "UGCET-2025 third round cut-off ranks for Engineering (college list and codes)", "url": "https://cetonline.karnataka.gov.in/keawebentry456/ugcet2025/PROF_CODE_E_R_11092025kannada.pdf", "issuedOn": "2025-09-11", "accessedOn": "2026-10-26" },
-  { "id": "comedk-members", "kind": "counselling-authority", "publisher": "COMEDK", "title": "Member institutions (engineering)", "url": "https://www.comedk.org/member-institutions", "accessedOn": "2026-10-26" },
-  { "id": "josaa-2026", "kind": "counselling-authority", "publisher": "Joint Seat Allocation Authority (JoSAA)", "title": "Seat matrix 2026: programmes by institute", "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx", "accessedOn": "2026-10-26" },
-  { "id": "nirf-2025-eng", "kind": "ranking", "publisher": "NIRF, Ministry of Education", "title": "India Rankings 2025: Engineering (ranks 1-100)", "url": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html", "accessedOn": "2026-10-26" },
-  { "id": "nirf-2025-eng-150", "kind": "ranking", "publisher": "NIRF, Ministry of Education", "title": "India Rankings 2025: Engineering (rank band 101-150)", "url": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking150.html", "accessedOn": "2026-10-26" },
-  { "id": "nirf-2025-eng-200", "kind": "ranking", "publisher": "NIRF, Ministry of Education", "title": "India Rankings 2025: Engineering (rank band 151-200)", "url": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking200.html", "accessedOn": "2026-10-26" },
-
-  { "id": "uvce-home", "kind": "official-site", "publisher": "UVCE", "title": "UVCE official website", "url": "https://uvce.ac.in/", "accessedOn": "2026-10-26" },
-  { "id": "uvce-admission-2026", "kind": "official-site", "publisher": "UVCE", "title": "Admission process for 2026-27", "url": "https://uvce.ac.in/admission_process_26.php", "accessedOn": "2026-10-26" },
-
-  { "id": "rvce-home", "kind": "official-site", "publisher": "RV College of Engineering", "title": "RVCE official website", "url": "https://rvce.edu.in/", "accessedOn": "2026-10-26" },
-  { "id": "rvce-programmes", "kind": "official-site", "publisher": "RV College of Engineering", "title": "Programmes", "url": "https://rvce.edu.in/programmes/", "accessedOn": "2026-10-26" },
-  { "id": "rvce-mq-2026", "kind": "fee-notice", "publisher": "RV College of Engineering", "title": "Admission for 1st year B.E. under management quota, 2026-27 (Ref RVCE/ADMN/1252/2025-26)", "url": "https://rvce.edu.in/wp-content/uploads/2026/03/1ST-YEAR-BE-PROGRAM-MANAGEMENT-QUOTA-ADMISSION-2026-27.pdf", "issuedOn": "2026-03-14", "accessedOn": "2026-10-26" },
-
-  { "id": "bmsce-home", "kind": "official-site", "publisher": "B.M.S. College of Engineering", "title": "BMSCE official website", "url": "https://bmsce.ac.in/", "accessedOn": "2026-10-26" },
-  { "id": "bmsce-ug", "kind": "official-site", "publisher": "B.M.S. College of Engineering", "title": "Under graduation: programmes, eligibility and approved management fee 2026-27", "url": "https://bmsce.ac.in/home/Under-Graduation", "accessedOn": "2026-10-26" },
-
-  { "id": "msrit-home", "kind": "official-site", "publisher": "Ramaiah Institute of Technology", "title": "MSRIT official website", "url": "https://msrit.edu/", "accessedOn": "2026-10-26" },
-  { "id": "msrit-admissions", "kind": "official-site", "publisher": "Ramaiah Institute of Technology", "title": "Admissions: programmes offered and eligibility", "url": "https://msrit.edu/admissions.html", "accessedOn": "2026-10-26" },
-  { "id": "msrit-fee-2026", "kind": "fee-notice", "publisher": "Ramaiah Institute of Technology", "title": "1st year fee structure for the academic year 2026-27 (B.E. and B.Arch)", "url": "https://msrit.edu/pdf/UGCOURSE-1STYEARB.E&B.ARCHFEESSTRUCTURE2026-2027.pdf", "accessedOn": "2026-10-26" },
-
-  { "id": "pes-home", "kind": "official-site", "publisher": "PES University", "title": "PES University official website", "url": "https://pes.edu/", "accessedOn": "2026-10-26" },
-  { "id": "pes-fee", "kind": "fee-notice", "publisher": "PES University", "title": "Fee details (B.Tech fee for 2027-28)", "url": "https://pes.edu/fee/", "accessedOn": "2026-10-26" },
-
-  { "id": "sit-home", "kind": "official-site", "publisher": "Siddaganga Institute of Technology", "title": "SIT official website", "url": "https://sit.ac.in/", "accessedOn": "2026-10-26" },
-  { "id": "sit-admission", "kind": "official-site", "publisher": "Siddaganga Institute of Technology", "title": "Admission: programmes offered and admission criteria", "url": "https://sit.ac.in/admission/", "accessedOn": "2026-10-26" },
-  { "id": "sit-fee-2026", "kind": "fee-notice", "publisher": "Siddaganga Institute of Technology", "title": "Fee structure for first year UG courses 2026-2027", "url": "https://sit.ac.in/wp-content/uploads/2026/07/First-year-fee-26-27-scan.pdf", "issuedOn": "2026-07-13", "accessedOn": "2026-10-26" },
-
-  { "id": "nie-home", "kind": "official-site", "publisher": "The National Institute of Engineering", "title": "NIE official website", "url": "https://nie.ac.in/", "accessedOn": "2026-10-26" },
-  { "id": "nie-admissions", "kind": "official-site", "publisher": "The National Institute of Engineering", "title": "Admissions: eligibility, routes, seat matrix and college codes", "url": "https://nie.ac.in/admissions/", "accessedOn": "2026-10-26" },
-
-  { "id": "nitk-home", "kind": "official-site", "publisher": "NIT Karnataka, Surathkal", "title": "NITK official website", "url": "https://www.nitk.ac.in/", "accessedOn": "2026-10-26" },
-  { "id": "nitk-fee-2026", "kind": "fee-notice", "publisher": "NIT Karnataka, Surathkal", "title": "Institute fee structure 2026-27 (not transcribed here)", "url": "https://www.nitk.ac.in/institute-fee-structure-2026-27-", "accessedOn": "2026-10-26" },
-
-  { "id": "iitdh-home", "kind": "official-site", "publisher": "IIT Dharwad", "title": "IIT Dharwad official website", "url": "https://www.iitdh.ac.in/", "accessedOn": "2026-10-26" },
-  { "id": "iitm-home", "kind": "official-site", "publisher": "IIT Madras", "title": "IIT Madras official website", "url": "https://www.iitm.ac.in/", "accessedOn": "2026-10-26" },
-  { "id": "iitm-fee-2026", "kind": "fee-notice", "publisher": "IIT Madras", "title": "Fees circular for new UG students of the 2026 batch (F.Acad./Fees/C10/2026/1)", "url": "https://fees.iitm.ac.in/assets/circular/fees_structure_2026_admission_ug_pg.pdf", "issuedOn": "2026-05-04", "accessedOn": "2026-10-26" },
-  { "id": "iitb-home", "kind": "official-site", "publisher": "IIT Bombay", "title": "IIT Bombay official website", "url": "https://www.iitb.ac.in/", "accessedOn": "2026-10-26" },
-  { "id": "iitd-home", "kind": "official-site", "publisher": "IIT Delhi", "title": "IIT Delhi official website", "url": "https://home.iitd.ac.in/", "accessedOn": "2026-10-26" },
-  { "id": "nitw-home", "kind": "official-site", "publisher": "NIT Warangal", "title": "NIT Warangal official website", "url": "https://nitw.ac.in/", "accessedOn": "2026-10-26" },
-  { "id": "nitt-fee-2026", "kind": "fee-notice", "publisher": "NIT Tiruchirappalli", "title": "Institute fees structure for the 2026 admission batch, B.Tech", "url": "https://www.nitt.edu/home/academics/fees_section/ug_courses_fee_structure/B.Tech%202026.pdf", "accessedOn": "2026-10-26" },
-  { "id": "nitt-home", "kind": "official-site", "publisher": "NIT Tiruchirappalli", "title": "NIT Trichy fee structure for UG programmes", "url": "https://nitt.edu/home/academics/fees_section/ug_courses_fee_structure/", "accessedOn": "2026-10-26" },
-
-  { "id": "bits-home", "kind": "official-site", "publisher": "BITS Pilani", "title": "BITS Pilani official website", "url": "https://www.bits-pilani.ac.in/", "accessedOn": "2026-10-26" },
-  { "id": "bits-fd", "kind": "official-site", "publisher": "BITS Pilani", "title": "First degree admissions 2026-27: programmes by campus", "url": "https://admissions.bits-pilani.ac.in/FD/FD.html", "accessedOn": "2026-10-26" },
-  { "id": "bits-eligibility", "kind": "official-site", "publisher": "BITS Pilani", "title": "First degree eligibility criteria (BITSAT-2026)", "url": "https://admissions.bits-pilani.ac.in/FD/BITSAT_eligibility.html", "accessedOn": "2026-10-26" },
-  { "id": "bits-fee-2026", "kind": "fee-notice", "publisher": "BITS Pilani", "title": "Schedule of fees for the academic year 2026-27, first degree programmes", "url": "https://admissions.bits-pilani.ac.in/FD/FD_fee.html", "accessedOn": "2026-10-26" }
+ {
+  "id": "kea-fee-2026",
+  "kind": "fee-notice",
+  "publisher": "Karnataka Examinations Authority (KEA)",
+  "title": "Provisional fees structure, UGCET Engineering / Architecture courses 2026-27",
+  "url": "https://cetonline.karnataka.gov.in/keawebentry456/ugcet2026/ugcet_2026_feesbreakupkannada.pdf",
+  "issuedOn": "2026-07-10",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "kea-cutoff-2025",
+  "kind": "counselling-authority",
+  "publisher": "Karnataka Examinations Authority (KEA)",
+  "title": "UGCET-2025 third round cut-off ranks for Engineering (college list and codes)",
+  "url": "https://cetonline.karnataka.gov.in/keawebentry456/ugcet2025/PROF_CODE_E_R_11092025kannada.pdf",
+  "issuedOn": "2025-09-11",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "comedk-members",
+  "kind": "counselling-authority",
+  "publisher": "COMEDK",
+  "title": "Member institutions (engineering)",
+  "url": "https://www.comedk.org/member-institutions",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "nirf-2025-eng",
+  "kind": "ranking",
+  "publisher": "NIRF, Ministry of Education",
+  "title": "India Rankings 2025: Engineering (ranks 1-100)",
+  "url": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "nirf-2025-eng-150",
+  "kind": "ranking",
+  "publisher": "NIRF, Ministry of Education",
+  "title": "India Rankings 2025: Engineering (rank band 101-150)",
+  "url": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking150.html",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "nirf-2025-eng-200",
+  "kind": "ranking",
+  "publisher": "NIRF, Ministry of Education",
+  "title": "India Rankings 2025: Engineering (rank band 151-200)",
+  "url": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking200.html",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "uvce-home",
+  "kind": "official-site",
+  "publisher": "UVCE",
+  "title": "UVCE official website",
+  "url": "https://uvce.ac.in/",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "uvce-admission-2026",
+  "kind": "official-site",
+  "publisher": "UVCE",
+  "title": "Admission process for 2026-27",
+  "url": "https://uvce.ac.in/admission_process_26.php",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "rvce-home",
+  "kind": "official-site",
+  "publisher": "RV College of Engineering",
+  "title": "RVCE official website",
+  "url": "https://rvce.edu.in/",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "rvce-programmes",
+  "kind": "official-site",
+  "publisher": "RV College of Engineering",
+  "title": "Programmes",
+  "url": "https://rvce.edu.in/programmes/",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "rvce-fee-2026",
+  "kind": "fee-notice",
+  "publisher": "RV College of Engineering",
+  "title": "1st year B.E. admission and fees for seats filled by the college, 2026-27 (Ref RVCE/ADMN/1252/2025-26)",
+  "url": "https://rvce.edu.in/wp-content/uploads/2026/03/1ST-YEAR-BE-PROGRAM-MANAGEMENT-QUOTA-ADMISSION-2026-27.pdf",
+  "issuedOn": "2026-03-14",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "bmsce-home",
+  "kind": "official-site",
+  "publisher": "B.M.S. College of Engineering",
+  "title": "BMSCE official website",
+  "url": "https://bmsce.ac.in/",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "bmsce-ug",
+  "kind": "official-site",
+  "publisher": "B.M.S. College of Engineering",
+  "title": "Under graduation: programmes, eligibility and approved fee 2026-27",
+  "url": "https://bmsce.ac.in/home/Under-Graduation",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "msrit-home",
+  "kind": "official-site",
+  "publisher": "Ramaiah Institute of Technology",
+  "title": "MSRIT official website",
+  "url": "https://msrit.edu/",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "msrit-admissions",
+  "kind": "official-site",
+  "publisher": "Ramaiah Institute of Technology",
+  "title": "Admissions: programmes offered and eligibility",
+  "url": "https://msrit.edu/admissions.html",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "msrit-fee-2026",
+  "kind": "fee-notice",
+  "publisher": "Ramaiah Institute of Technology",
+  "title": "1st year fee structure for the academic year 2026-27 (B.E. and B.Arch)",
+  "url": "https://msrit.edu/pdf/UGCOURSE-1STYEARB.E&B.ARCHFEESSTRUCTURE2026-2027.pdf",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "pes-home",
+  "kind": "official-site",
+  "publisher": "PES University",
+  "title": "PES University official website",
+  "url": "https://pes.edu/",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "pes-fee",
+  "kind": "fee-notice",
+  "publisher": "PES University",
+  "title": "Fee details (B.Tech fee for 2027-28)",
+  "url": "https://pes.edu/fee/",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "sit-home",
+  "kind": "official-site",
+  "publisher": "Siddaganga Institute of Technology",
+  "title": "SIT official website",
+  "url": "https://sit.ac.in/",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "sit-admission",
+  "kind": "official-site",
+  "publisher": "Siddaganga Institute of Technology",
+  "title": "Admission: programmes offered and admission criteria",
+  "url": "https://sit.ac.in/admission/",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "sit-fee-2026",
+  "kind": "fee-notice",
+  "publisher": "Siddaganga Institute of Technology",
+  "title": "Fee structure for first year UG courses 2026-2027",
+  "url": "https://sit.ac.in/wp-content/uploads/2026/07/First-year-fee-26-27-scan.pdf",
+  "issuedOn": "2026-07-13",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "nie-home",
+  "kind": "official-site",
+  "publisher": "The National Institute of Engineering",
+  "title": "NIE official website",
+  "url": "https://nie.ac.in/",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "nie-admissions",
+  "kind": "official-site",
+  "publisher": "The National Institute of Engineering",
+  "title": "Admissions: eligibility, routes, seat matrix and college codes",
+  "url": "https://nie.ac.in/admissions/",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "bits-home",
+  "kind": "official-site",
+  "publisher": "BITS Pilani",
+  "title": "BITS Pilani official website",
+  "url": "https://www.bits-pilani.ac.in/",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "bits-fd",
+  "kind": "official-site",
+  "publisher": "BITS Pilani",
+  "title": "First degree admissions 2026-27: programmes by campus",
+  "url": "https://admissions.bits-pilani.ac.in/FD/FD.html",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "bits-eligibility",
+  "kind": "official-site",
+  "publisher": "BITS Pilani",
+  "title": "First degree eligibility criteria (BITSAT-2026)",
+  "url": "https://admissions.bits-pilani.ac.in/FD/BITSAT_eligibility.html",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "bits-fee-2026",
+  "kind": "fee-notice",
+  "publisher": "BITS Pilani",
+  "title": "Schedule of fees for the academic year 2026-27, first degree programmes",
+  "url": "https://admissions.bits-pilani.ac.in/FD/FD_fee.html",
+  "accessedOn": "2026-10-26"
+ },
+ {
+  "id": "dsce-home",
+  "kind": "official-site",
+  "publisher": "Dayananda Sagar College of Engineering",
+  "title": "DSCE official website: UG programmes, approvals and accreditation",
+  "url": "https://www.dsce.edu.in/",
+  "accessedOn": "2026-11-07"
+ },
+ {
+  "id": "dsce-history",
+  "kind": "official-site",
+  "publisher": "Dayananda Sagar College of Engineering",
+  "title": "DSCE engineering education: history",
+  "url": "https://www.dsce.edu.in/dsce-education",
+  "accessedOn": "2026-11-07"
+ },
+ {
+  "id": "bit-comedk",
+  "kind": "counselling-authority",
+  "publisher": "COMEDK",
+  "title": "Bangalore Institute of Technology: college profile and engineering programmes",
+  "url": "https://comedk.org/college-bangalore-institute-of-technology",
+  "accessedOn": "2026-11-07"
+ },
+ {
+  "id": "bit-home",
+  "kind": "official-site",
+  "publisher": "Bangalore Institute of Technology",
+  "title": "BIT official website",
+  "url": "https://bit-bangalore.edu.in/",
+  "accessedOn": "2026-11-07"
+ },
+ {
+  "id": "bmsit-home",
+  "kind": "official-site",
+  "publisher": "BMS Institute of Technology and Management",
+  "title": "BMSIT official website",
+  "url": "https://bmsit.ac.in/",
+  "accessedOn": "2026-11-07"
+ },
+ {
+  "id": "bmsit-academics",
+  "kind": "official-site",
+  "publisher": "BMS Institute of Technology and Management",
+  "title": "Academics overview: history and departments",
+  "url": "https://bmsit.ac.in/academics-overview.php",
+  "accessedOn": "2026-11-07"
+ },
+ {
+  "id": "drait-home",
+  "kind": "official-site",
+  "publisher": "Dr. Ambedkar Institute of Technology",
+  "title": "Dr. AIT official website",
+  "url": "https://drait.edu.in/",
+  "accessedOn": "2026-11-07"
+ },
+ {
+  "id": "drait-programmes",
+  "kind": "official-site",
+  "publisher": "Dr. Ambedkar Institute of Technology",
+  "title": "Programs offered (UG)",
+  "url": "https://drait.edu.in/home/Programs-Offered",
+  "accessedOn": "2026-11-07"
+ },
+ {
+  "id": "drait-disclosure",
+  "kind": "official-site",
+  "publisher": "Dr. Ambedkar Institute of Technology",
+  "title": "AICTE mandatory disclosures",
+  "url": "https://drait.edu.in/assets/files/AnnualReports/Dr.AIT_AICTE_Mandatory-Disclosures.pdf",
+  "accessedOn": "2026-11-07"
+ }
 ]

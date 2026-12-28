@@ -9,7 +9,9 @@ describe('content lint (FR-TRUST-08)', () => {
     'Direct admission available',
     'No donation required', // even negated, the word stays out of copy
     'Limited seats left!',
-    'We are an independent consultancy' // banned until BM-01 confirms it
+    'We are an independent consultancy', // banned until BM-01 confirms it
+    'Management quota as published by the institution', // owner rule: just "seats"
+    'Led by Dr. Lohith' // owner rule: the guide is described, never named
   ])('flags "%s"', line => {
     expect(findViolations(line, BANNED)).toHaveLength(1);
   });
@@ -18,7 +20,8 @@ describe('content lint (FR-TRUST-08)', () => {
     'We never promise a seat.',
     'We do not and cannot guarantee admission, a seat or an outcome.',
     'No one can guarantee a seat.',
-    'Management quota as published by the institution',
+    'Seats as published by the institution',
+    'Industrial Engineering and Management',
     'Fees are paid only to the institution.',
     '100% placement assistance' // quoted brochure claims are checked by the claims register, not this list
   ])('allows "%s"', line => {

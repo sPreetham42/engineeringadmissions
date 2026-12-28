@@ -11,8 +11,6 @@ import { BUILD_TIME, isWithheld } from './freshness';
 export const STREAMS = { engineering: 'Engineering', medical: 'Medical' } as const;
 
 export const TYPES = {
-  iit: 'Indian Institute of Technology',
-  nit: 'National Institute of Technology',
   'state-university': 'State public university',
   'private-university': 'Private university',
   'deemed-university': 'Deemed to be university',
@@ -23,10 +21,8 @@ export const TYPES = {
 export const ROUTES = {
   kcet: { stream: 'engineering', label: 'KCET', authority: 'KEA', about: 'Karnataka Common Entrance Test. KEA allots government-quota seats by rank, for Karnataka-eligible candidates.' },
   comedk: { stream: 'engineering', label: 'COMEDK UGET', authority: 'COMEDK', about: 'COMEDK’s entrance test, open to candidates from any state, for its share of seats in member colleges in Karnataka.' },
-  management: { stream: 'engineering', label: 'Management quota', authority: 'Institution', about: 'Seats the institution fills itself under the state’s rules, usually at a higher fee.' },
+  college: { stream: 'engineering', label: 'Seats at the college', authority: 'Institution', about: 'Seats the institution fills itself through its own published process, within the state’s rules.' },
   nri: { stream: 'engineering', label: 'NRI / foreign national quota', authority: 'Institution', about: 'Seats the institution offers to NRI, PIO and foreign-national candidates.' },
-  'josaa-jee-advanced': { stream: 'engineering', label: 'JEE Advanced', authority: 'JoSAA', about: 'IIT seats are allotted through JoSAA counselling on JEE Advanced rank.' },
-  'josaa-jee-main': { stream: 'engineering', label: 'JEE Main', authority: 'JoSAA', about: 'NIT seats are allotted through JoSAA counselling on JEE Main rank.' },
   'institution-jee-main': { stream: 'engineering', label: 'JEE Main (university quota)', authority: 'Institution', about: 'Seats the university fills on JEE Main rank through its own admission process.' },
   bitsat: { stream: 'engineering', label: 'BITSAT', authority: 'BITS Pilani', about: 'BITS Pilani’s own admission test.' }
 } as const;

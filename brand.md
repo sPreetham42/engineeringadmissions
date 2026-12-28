@@ -1,10 +1,10 @@
 # Brand
 
 ## Name and what we do
-`[CONSULTANCY NAME]` (placeholder until the legal entity, name, domain and trademark are settled; PRD LG-01). An educator-led admission consultancy that helps families with college admissions in India, led by Dr. Lohith J.J.
+`engineeringadmissions` (name chosen by the owner, OD-10; legal entity, domain and trademark still open, PRD LG-01). An educator-led admission consultancy that helps families with college admissions in India, led by an established professor and head of department.
 
 ## Audience
-Families, usually a parent deciding with a student, who are seeking admission through **management-quota seats** at colleges in India. They are making a high-stakes, high-cost decision and want to deal with someone credible.
+Families, usually a parent deciding with a student, who are seeking admission through **seats** at colleges in India. They are making a high-stakes, high-cost decision and want to deal with someone credible.
 
 ## What we promote (with the real link)
 Only the consultancy itself: a first conversation with the family. There is no public link yet. No other product, newsletter or offer.
@@ -25,7 +25,7 @@ Text-on-paper variants added in PRD §11.3: mint-ink `#0b6b58` · coral-ink `#b3
 
 Fonts: **Space Grotesk** (display), **Manrope** (body), **DM Mono** (labels and data).
 
-Logo files: **none yet.** The placeholder mark is three rising mint bars plus the `[CONSULTANCY NAME]` wordmark.
+Logo files: **none yet.** The placeholder mark is three rising mint bars plus the `engineeringadmissions` wordmark.
 
 Reference frames: `examples/01–05`, captured from the approved motion study `design/decision-atlas-motion-study.html` (OD-03).
 

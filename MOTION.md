@@ -1,4 +1,4 @@
-# MOTION.md — [CONSULTANCY NAME] · Decision Atlas
+# MOTION.md — engineeringadmissions · Decision Atlas
 
 Read this in full before you design, generate or animate anything for this brand.
 **Sources:** the reference frames in `examples/01–05` (taken from the approved motion study), and the owner's typed values in `brand.md` and in the owner's Decision Atlas spec (PRD §11, §13; OD-03).
@@ -53,7 +53,7 @@ Owner-typed values from the Decision Atlas spec. Stills can't show timing.
   - Primary buttons land within 300 ms of the main message. Navigation and form controls are never delayed.
 - **Hold:** content holds until the visitor acts. Nothing auto-advances, and there are no carousels.
 - **Out:** on-page content doesn't leave. When a state changes, the old state compresses or dims (to 0.35 opacity) while the new one expands from the same place. Route switches take 650–850 ms in total.
-- **Idle:** the atlas floats 6–12 px over 8 s, rings morph slowly, and a highlight travels the season ring every 5 s. Idle motion is always pausable and stops off-screen.
+- **Idle:** the atlas floats 6–12 px over 8 s, rings morph slowly, and a highlight travels the season ring every 5 s, and orbs travel the rings (§4 Orbits). Idle motion stops off-screen and with reduced motion. There is no on-page pause control (owner decision, 7 Nov 2026; this knowingly falls short of WCAG 2.2.2).
 - **Scroll-linked:** scrubbed moves trail the scroll by 300 ms, so they feel weighted but never fall behind the reader.
 - **Reveal trigger:** entrances start when an element's top crosses 80% of the viewport, and play once.
 
@@ -69,7 +69,8 @@ Owner-typed values from the Decision Atlas spec. Stills can't show timing.
 - **Engine:** GSAP: core, ScrollTrigger, SplitText, DrawSVG and Flip (OD-08). The curves above are registered as custom eases. GSAP's own named eases (power, back, elastic, bounce and the rest) are never used.
 - **Text splitting:** headlines split into lines only, rising through a mask, never words or characters. The full sentence stays as the accessible name.
 - **Signature moves:**
-  - **Flatten:** scrolling turns the rings into a horizontal line (frame 02).
+  - ~~**Flatten**~~ **Removed (owner, 7 Nov 2026).** The atlas keeps its full shape and size while the page scrolls: it never flattens, shrinks or fades.
+  - **Orbits** (owner, 7 Nov 2026): seven small orbs ride the rings, mint on the paper rings and blue on the dashed route ring (which runs the other way). One lap takes 26 s, 38 s or 52 s from the inner ring outwards. They are idle motion: still off-screen and fixed in place with reduced motion.
   - **Scan:** a mint line passes over a document, and annotations draw out with leader lines (frame 03).
   - **Route flood:** a new colour floods the route line and the orb re-forms (frame 04).
   - **Progress:** a coral line grows down the steps (frame 05).
@@ -104,10 +105,9 @@ Owner-typed values from the Decision Atlas spec. Stills can't show timing.
 | Time | Shot |
 |---|---|
 | 0–300 ms | Ink background. The header drops 12 px into place. The three mint bars of the mark rise one after another (70 ms apart) |
-| 150–570 ms | The mint eyebrow rule draws left to right, then "A DECISION ATLAS FOR INDIAN EDUCATION" fades in |
 | 300–1280 ms | "Less noise." / "More direction." / "A path that fits." each rise through a mask, 110 ms apart. "More direction." is mint and grows from 0.88 to 1 |
 | 300–1400 ms | Right side: the atlas fades in while rotating from −23° to −15°. The rings draw in. The dashed blue route ring fades in |
 | 620–900 ms | The lead paragraph, stage selector and buttons rise 14 px and fade in. The buttons are in place within 300 ms of the last headline line |
 | 900–1170 ms | The nodes pop in one at a time, 90 ms apart (Engineering, Medical, Colleges, Ask) with a slight overshoot |
 | 1350–1800 ms | The "YOUR PATH" core arrives last, growing from 0.76 to 1 |
-| Hold | Idle float and the slow ring morph. The season hand points to the current phase. The pause control is visible. With reduced motion on, frame 01 appears instantly and nothing moves |
+| Hold | Idle float and the slow ring morph. The season hand points to the current phase. There is no pause control (owner, 7 Nov 2026). With reduced motion on, frame 01 appears instantly and nothing moves |

@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| **Status** | DRAFT v0.3.7. Phase 1 complete; Phase 2 foundation built, awaiting repository hosting and deploy connection. Adds the owner's Decision Atlas motion-first direction to v0.2, and goes back to the owner for review. Only items marked **[OWNER DECISION]** are approved. No implementation has started. |
+| **Status** | DRAFT v0.3.8. Rebuild under OD-09: landing page only. Phase 1 complete; Phase 2 foundation built, awaiting repository hosting and deploy connection. Adds the owner's Decision Atlas motion-first direction to v0.2, and goes back to the owner for review. Only items marked **[OWNER DECISION]** are approved. No implementation has started. |
 | **Date** | 23 Oct 2026 |
-| **Working name** | `[CONSULTANCY NAME]` is a placeholder the owner has confirmed (OD-01). Naming does not block design exploration or the Phase 1 prototype. The final name, legal entity, domain and trademark clearance must be settled before launch (LG-01). |
-| **Founder** | Dr. Lohith J.J. (verified facts in §3.1) |
+| **Name** | `engineeringadmissions`, chosen by the owner (OD-10). It replaces the `[CONSULTANCY NAME]` placeholder (OD-01), which older sections still show. Legal entity, domain and trademark clearance must be settled before launch (LG-01). |
+| **Founder** | An established professor and head of department, not named (OD-09, §3.1) |
 | **Owner / approver** | Project owner |
 | **Author** | Claude (product architecture and creative direction) |
 
@@ -36,6 +36,7 @@ Priorities: **P0** means essential for launch. **P1** means important, in the fi
 | Version | Date | Summary |
 |---|---|---|
 | v0.1 | 23 Oct 2026 | Initial draft for owner review. |
+| v0.3.8 | 7 Nov 2026 | **Rebuild started** [OWNER DECISION OD-09]: landing page only; the guide is described, never named; no management wording; IITs and NITs dropped and the catalogue refocused on Bengaluru (12 colleges, 10 in Bengaluru). |
 | v0.3.7 | 26 Oct 2026 | **Phase 4 started: the college catalogue.** 15 engineering colleges (9 in Karnataka, 6 elsewhere), 174 programmes and 52 fee records, every fact read on an official source (college sites and fee notices, KEA, COMEDK, JoSAA, NIRF) and cited with its date. Records are JSON in `src/data/` (§10.5 said YAML; JSON needs no parser), validated at build and in tests. Routes: `/colleges/` (search, state, city, branch, type and route filters with live counts, sort, shareable URLs, M-22 Flip) and `/colleges/[state]/[slug]/` (§12.2). Fees are per seat route, year and basis, labelled for what they cover; routes without a verified figure say "Contact the college to confirm". The illustrative sample record is retired with a 301 to `/colleges/`. Enquiries carry `college/course` context. Functional review of edukraft.in in `docs/research/` (techniques only). **Q-07:** this initial set was chosen and researched by Claude for coverage; the owner still needs to confirm the launch set. |
 | v0.3.6 | 24 Oct 2026 | **GSAP adopted** [OWNER DECISION OD-08] after a reverse-engineered inventory of gsap.com's motion (techniques only; nothing copied). GSAP core, ScrollTrigger, SplitText, DrawSVG and Flip drive all motion, using only the MOTION.md curves and timings. One exception to "never hijack scrolling": §03 The method pins and travels sideways on desktop ≥ 1240 px (M-28). JS budgets re-baselined: Home ≤ 80 KB, other pages ≤ 60 KB gzipped. MOTION.md gains the scrub trail (300 ms), the reveal trigger (80% of the viewport), line-only text splitting and the pinned journey. Phase 3 verified (e2e and Lighthouse green) and committed. |
 | v0.3.5 | 24 Oct 2026 | **Phase 3 core pages and enquiry built** (branch `phase-3/core-pages`): engineering and medical hubs (medical limited to M1), About, Services, FAQ, Contact, draft legal shells (privacy, terms, disclaimer, cookies), header mega-panels, mobile action bar, focused enquiry flow. Enquiry pipeline per §15.5: shared validation (browser and server), Turnstile with the FR-ENQ-11 fallbacks, Pages Function with primary lead store and secondary email, retries, idempotency, synthetic-test bypass, Apps Script lead store with hourly digest and daily synthetic check. Copy bound to BM-01, Q-02, Q-03, Q-05, Q-10, Q-11 and Q-16 shows as visible placeholders. Not connected yet: Turnstile, Resend, the Google Sheet and Cloudflare, so the pipeline is tested with stubs and mocks only. |
@@ -52,7 +53,7 @@ Priorities: **P0** means essential for launch. **P1** means important, in the fi
 
 We are building a marketing website for a consultancy that helps students and parents choose and apply to engineering, medical and other programmes across India. Its main job is to turn the right visitors into **qualified enquiries and booked consultations**.
 
-**The differentiator** is the founder. Dr. Lohith J.J. is a serving Professor and Head of Department with more than 20 years in higher education, a Ph.D. from NIT Tiruchirappalli, and experience chairing a Board of Studies [VERIFIED, §3.1]. Most admission consultancies sell access and urgency. This one can sell **judgment**: an academic insider's way of evaluating a college, a programme and a student's fit. The positioning line we propose is *"Choose a college the way an educator would."*
+**The differentiator** is the founder: an established professor and head of department (OD-09, §3.1). Most admission consultancies sell access and urgency. This one can sell **judgment**: an academic insider's way of evaluating a college, a programme and a student's fit. The positioning line we propose is *"Choose a college the way an educator would."*
 
 **What the site is not.** It is not a college directory competing with Shiksha or Collegedunia, and it is not a portfolio for the founder. It **never promises or guarantees a seat, rank, allotment or outcome**. College and course pages exist to support decisions and to bring in search traffic. Each one ends in an enquiry, and every fact on them carries a source and a last-verified date.
 
@@ -154,30 +155,9 @@ The medical hub stays in the MVP whatever happens with Q-06. Only M2 waits for t
 
 ## 3. Verified facts, assumptions and unresolved questions
 
-### 3.1 Founder: verified facts
+### 3.1 The guide
 
-Source: https://drlohithjj.in/ (fetched 23 Oct 2026). "Self-published" means the source is the founder's own website. Before launch, the facts used in marketing should also be cross-checked against at least one independent source, such as the institution's website, Google Scholar, ORCID or Vidwan (see FR-TRUST-03).
-
-| Fact | Status | Notes |
-|---|---|---|
-| Name: Dr. Lohith J.J. | Verified (self-published) | |
-| Professor & Head, Dept. of CSE (IoT & Cyber Security incl. Blockchain Technology), Nagarjuna College of Engineering & Technology (NCET), Bengaluru, May 2026–present | Verified (self-published) | Needs cross-check on the NCET website. |
-| Professor & Head, Dept. of AI & ML, NCET, May 2024–May 2026 | Verified (self-published) | |
-| Assistant Professor, CSE, B.M.S. College of Engineering, May 2011–May 2024 | Verified (self-published) | |
-| Earlier: Senior Lecturer at Auden Technology & Management Academy (2009–11); Lecturer at A.P.S. College of Engineering (2007–09) and at Yellamma Dasappa Institute of Technology (2005–06) | Verified (self-published) | Jul 2006–Aug 2007 isn't listed. That doesn't matter for marketing. |
-| "Over 20 years" of teaching and research | Verified (self-published) | The career starts in Aug 2005. "20+ years" is defensible. |
-| Ph.D., NIT Tiruchirappalli, 2024 (blockchain smart-contract security) | Verified (self-published) | |
-| M.Tech (Computer Network & Engineering), DSCE/VTU, 2009; B.E. (CSE), BNMIT/VTU, 2005 | Verified (self-published) | |
-| Chairman, Board of Studies and Board of Examiners; Chairman, Institute Ethics Committee, NCET; Hostel Secretary, NCET | Verified (self-published) | These are strong signals of curriculum and governance expertise. |
-| Guest faculty, BITS Pilani WILP (since 2011) and Manipal Global Education | Verified (self-published) | |
-| Research co-guide and Doctoral Advisory Committee member, MAHE | Verified (self-published) | |
-| Life member of CSI, ISTE and CRSI (L/0889); IEEE member | Verified (self-published) | |
-| 13 listed publications (journals plus 6 IEEE conferences); 172 citations, h-index 8 | Verified (self-published) | **Discrepancy:** the page says "4 SCIE journals" but labels 5 entries as SCIE. Citation counts change over time. **Don't show live metrics on the consultancy site.** |
-| Two patent applications, *published* (2026) | Verified (self-published) | These are publications, not grants. Never write "patented". |
-| Awards: Excellence in Research Award (National Education Brilliance 2024); Best Resource Person Golden Award 2024 | Verified (self-published) | Low value to parents, so use sparingly. |
-| Resource person at 60+ AICTE FDPs/workshops; 53 invited talks; sessions at NIT Trichy, Kurukshetra, Durgapur and Jamshedpur | Verified (self-published) | Useful as "trusted by institutions to teach teachers". |
-| Textbook author: *Data Communications & Networking* (BCA IV Sem, Bangalore University, 2024) | Verified (self-published) | |
-| Any admissions, counselling or consultancy activity | **Not stated anywhere** | The consultancy's track record is **unknown** and must not be implied. |
+The consultancy is led by an established professor and head of department. **[OWNER DECISION OD-09]** The guide is described, never named: no name, initials, employer, degrees, profile links or other identifying detail appear on the site or in these documents. Any credential shown later needs the owner's approval and evidence on file.
 
 ### 3.2 What we do NOT know (it must not appear on the site until it's verified)
 
@@ -186,7 +166,7 @@ Source: https://drlohithjj.in/ (fetched 23 Oct 2026). "Self-published" means the
 - Packages, pricing and refund terms (Q-03), and the team beyond the founder (BM-01g).
 - The number of students guided, outcomes, placement or admission rates, and testimonials. **We have none.**
 - Any relationship with any college: partnership, referral fees or MoUs (BM-01d/e). This has major disclosure implications (R-02).
-- Whether the founder's employment terms allow outside consultancy, and whether NCET's name may appear in marketing (Q-02, R-01).
+- Whether the founder's employment terms allow outside consultancy, and whether the guide's institution may be named (OD-09 says no) (Q-02, R-01).
 - Who provides medical-admissions expertise for personalised advice. The founder's verified background is CSE, not medicine (Q-06, LG-03, R-04).
 - Geographic and exam coverage: "across India" needs to be defined in operational terms (Q-05).
 - Contact details to publish (Q-11).
@@ -305,11 +285,9 @@ All observations were made on 23 Oct 2026. **No branding, copy, layout or visual
 - The rounded-card, stock-photo layout is common in the category. We need a distinctive identity.
 - Colleges appear mostly as lists and maps. There's no clear separation between *facts* and *advice*. This is our opportunity.
 
-### 6.2 drlohithjj.in (the founder's profile)
+### 6.2 The guide's own profile
 
-**What it is.** A comprehensive academic portfolio: a single long page with anchored sections (About, Journey, Publications, Scholars, Research, Awards, Expertise, Talks, Contact) and links to LinkedIn, Google Scholar, ORCID, Scopus, Vidwan, Web of Science and YouTube.
-
-**Use.** It is the evidence base for the founder's credibility, and the consultancy site should **link to it** ("Full academic profile →") rather than duplicate it. Its depth is right for academics but wrong for parents. The consultancy site should translate credentials into **parent-relevant meaning**. For example, "Chairs a Board of Studies" becomes *"designs the curriculum students are taught, so he knows what to look for in yours"* `[founder to approve wording]`.
+Removed under OD-09: the guide is not named or linked anywhere.
 
 ### 6.3 Comparable services (genuinely researched, with limited depth)
 
@@ -414,7 +392,7 @@ Format: **ID — requirement — priority — acceptance criteria (AC)**.
 
 | ID | Requirement | P | Acceptance criteria |
 |---|---|---|---|
-| FR-TRUST-01 | A founder credential ledger linking to sources | P0 | Each credential links to evidence: profile site, Google Scholar, ORCID, institution page. |
+| FR-TRUST-01 | A founder credential ledger linking to sources | P0 | Only owner-approved, unidentifying credentials (OD-09), each with evidence on file. |
 | FR-TRUST-02 | The visual grammar of Fact versus Guidance (§10.3) | P0 | 100% of college/course facts render as `<Fact>` with a source. Advice renders as `<GuidanceNote>` with an author and date. A lint check fails the build if a fact field has no `source`. |
 | FR-TRUST-03 | Pre-launch claim review | P0 | Every claim on a published page appears in the claims register (a sheet: claim, evidence, approver, date). It's signed off by the owner. |
 | FR-TRUST-04 | Disclaimers (§14.6) | P0 | A footer disclaimer on every page, plus a contextual disclaimer near fees, routes and outcomes. |
@@ -460,7 +438,7 @@ Format: **ID — requirement — priority — acceptance criteria (AC)**.
 
 1. A parent receives a shared link to `/engineering-admissions/` in a family WhatsApp group.
 2. The preview card shows the title, a one-line promise and the brand image (an OG image).
-3. On the page: in the first screen they see what the consultancy does, who leads it (a portrait plus "Professor & HOD, 20+ years"), and a WhatsApp or Call action in the bottom bar.
+3. On the page: in the first screen they see what the consultancy does, who leads it ("Led by an established professor and HoD"), and a WhatsApp or Call action in the bottom bar.
 4. They scroll through "How engineering admission works" (a timeline of exams and rounds) and "How we help".
 5. They tap **Call** or **WhatsApp**.
 
@@ -579,7 +557,7 @@ Notice            { id, title, body, link, startsOn, expiresOn, stream? }   // s
 | | Verified fact (`<Fact>`) | Consultancy guidance (`<GuidanceNote>`) |
 |---|---|---|
 | Content | A data point from an official or public source | An opinion, an interpretation, or advice |
-| Visual | Set in ink. A mono source stamp underneath: `SOURCE · Official website · VERIFIED 12 AUG 2026` | A ✎ annotation (§11.8): paper on ink, or ink on a paper band, with the author's initials (for example "— L.J.J." on engineering notes) and a date |
+| Visual | Set in ink. A mono source stamp underneath: `SOURCE · Official website · VERIFIED 12 AUG 2026` | A ✎ annotation (§11.8): paper on ink, or ink on a paper band, with the author's initials (for example "— Guide" on engineering notes) and a date |
 | Interaction | The stamp links to the source (opens in a new tab and says so) | No source link. May link to a guide |
 | Schema | `Fact<T>`; `sourceId` is required | `GuidanceNote`; `author` is required |
 | Micro-disclaimer | "From official sources as of the date shown. Always confirm with the institution." | "Our professional opinion, not an official statement." |
@@ -649,7 +627,7 @@ In v0.3 the owner supplied a motion-first design specification, the **"Decision 
 | 1 | Midnight-ink "map room" palette, Space Grotesk / Manrope / DM Mono, orbit map, signal line, atlas stamp | Margin & Ledger: paper, ink, red pen; Newsreader / Plex | **Decision Atlas becomes the visual direction.** Margin & Ledger devices that carry meaning are kept and translated: the source stamp becomes the mono status stamp, red-pen marginalia become route annotations, ruled paper becomes paper bands | **[OWNER DECISION] OD-03** |
 | 2 | Native motion first (CSS → IntersectionObserver → rAF → FLIP → SVG). "Do not ship an animation library for a single small interaction" | GSAP as the single library | ~~Native-first for the prototype~~ (Phase 2 measured native motion within budget). **Superseded by OD-08: GSAP drives all motion**, with MOTION.md values only | **[OWNER DECISION] OD-08** (was D-07) |
 | 3 | Continuous idle motion (float, radius morph every 7 s, node drift, a signal highlight every 5 s) | "No motion longer than 5 s without a pause control" | Kept, **with a visible Pause motion control** (WCAG 2.2.2), automatic pause off-screen, and a static default under reduced motion | [REQ] D-18 |
-| 4 | About metrics count up on entry | No count-ups on numbers | Numbers **appear through a mask at their final value**, never counting through intermediate values. Only verified, stable figures (20+ years, 60+ FDPs) appear. Citations and h-index are not shown | [REC] |
+| 4 | About metrics count up on entry | No count-ups on numbers | Numbers **appear through a mask at their final value**, never counting through intermediate values. Only owner-approved, unidentifying figures appear (OD-09). Citations and h-index are not shown | [REC] |
 | 5 | Atlas stamp text "NO GUESSWORK" | — | **Replace it.** The reference site's taglines use "without the guesswork" and "Skip the guesswork" (§6.1), and we don't reuse other sites' copy. Proposed: **"FEWER UNKNOWNS"**, alternates "OPEN MAP" and "SIGNAL CHECKED" | **[OWNER DECISION] OD-04**: "FEWER UNKNOWNS" |
 | 6 | Client-side routing, `/manus-routes.json`, port 3000, `0.0.0.0` | Astro static, multi-page | Those are **prototype-tool requirements**, honoured only if the prototype is built in that tool. Production stays a static multi-page site. Route continuity comes from cross-document View Transitions, and focus handling is native | [UNRESOLVED] D-17 |
 | 7 | Illustrative sample college data | Verified Facts only | **Compatible.** Prototype data carries an "Illustrative sample" label on every record. Production uses verified Facts (§10). The sample label can never ship to production (lint) | [REQ] |
@@ -831,7 +809,7 @@ A slim band between §02 and §03. A search field with a signal dot (M-11) filte
 #### 12.1.6 §04 Academic grounding (founder)
 - **Purpose:** credibility without a portfolio.
 - **Layout:** two columns split by a vertical signal line, with visibly separate roles:
-  - **`ACADEMIC ROLE · VERIFIED`** (◆): Professor & Head of Department, CSE (IoT & Cyber Security incl. Blockchain Technology), NCET Bengaluru `[naming subject to Q-02]` · Ph.D., NIT Tiruchirappalli · 20+ years of teaching and research · 60+ AICTE FDPs, workshops and invited sessions · Guest faculty, BITS WILP since 2011. Each item links to evidence.
+  - **`WHAT THAT MEANS FOR YOU`** (◆): curriculum first, faculty and labs, every fee checked against the institution's own publication. The guide is described as an established professor and HoD, never named (OD-09).
   - **`CONSULTANCY ROLE`**: `[per BM-01g: what the founder personally does]`.
 - **Opening:** an oversized quote mark and statement **only once the founder supplies one** (11.0 #11). Until then a mono label reads `WHY AN EDUCATOR-LED ATLAS`, followed by a positioning line, *"Choose a college the way an educator would."* (D-01).
 - **No medical framing.** The founder is never presented as medically qualified, and no medical-advice wording appears here (§2.5).
@@ -1035,11 +1013,11 @@ E = essential (it communicates state), D = decorative. **Reduced motion** values
 | **E (owner input, recommended for the hero H1)** | **Less noise. More direction. A path that fits.** | From the Decision Atlas spec. No outcome claim, and it works with the atlas visual |
 | A (recommended as the positioning line in §04) | **Choose a college the way an educator would.** | Captures the positioning, makes no outcome claim, and works across streams. |
 | B | Every college looks good in a brochure. We help you read past it. | Strong, but better suited to the section 12.1.3 H2. |
-| C | Twenty years inside Indian higher education. Now on your side of the admission table. | ⚠ "20+ years" is verified (self-published). The "other side of the table" framing needs R-01 clarity. |
+| C | An educator's view of every college. Now on your side of the admission table. | The "other side of the table" framing needs R-01 clarity. |
 | D | Admission decisions, with a professor in your corner. | Warm and parent-friendly. Slightly less distinctive. |
 
 **Hero lead (draft):**
-> *[CONSULTANCY NAME] helps students and parents across India make sense of engineering, medical and other admissions: which options are realistic, how each process works, and what a college is really like beyond its brochure. Led by Dr. Lohith J.J., Professor and Head of Department with over 20 years in higher education.* ⚠ `[employer naming pending Q-02/R-01]` `["across India" pending Q-05]` `[the verbs must match the BM-01 services]`. "Make sense of… medical admissions" is M1-compatible. The lead must not suggest the founder gives specialist medical advice (§2.5).
+> *[CONSULTANCY NAME] helps students and parents across India make sense of engineering, medical and other admissions: which options are realistic, how each process works, and what a college is really like beyond its brochure. Led by an established professor and head of department.* ⚠ `[employer naming pending Q-02/R-01]` `["across India" pending Q-05]` `[the verbs must match the BM-01 services]`. "Make sense of… medical admissions" is M1-compatible. The lead must not suggest the founder gives specialist medical advice (§2.5).
 
 **Primary CTA:** **Book a consultation** (if the first call is free, show "Book a free consultation" ⚠ Q-03).
 **Secondary:** `WhatsApp us →` · stage selector `Show my pathway →`.
@@ -1097,7 +1075,6 @@ E = essential (it communicates state), D = decorative. **Reduced motion** values
 - **Canonical URLs** on every page. A trailing-slash policy is set. The XML sitemap lists indexable URLs only, with `lastmod` taken from `lastReviewedOn`.
 - **JSON-LD:**
   - Site-wide: `ProfessionalService` (the consultancy: name, address, phone, areaServed `[Q-05]`, `founder` → `Person`) and `WebSite`.
-  - About: `Person` (Dr. Lohith J.J.: jobTitle, alumniOf, `sameAs` = ORCID, Google Scholar, LinkedIn, drlohithjj.in).
   - Breadcrumbs: `BreadcrumbList`.
   - College pages: `CollegeOrUniversity` describing *the college* (name, address, `url` and `sameAs` = official site). **Don't** mark it up as our own organisation.
   - Guides: `Article` with `author` → Person and `dateModified`.
@@ -1118,7 +1095,7 @@ E = essential (it communicates state), D = decorative. **Reduced motion** values
 
 > **Guidance notes:** *Our professional opinion. Not an official statement by the institution.*
 
-> **Employment disclosure** `[Q-02/R-01: wording depends on the employer's policy and permission]`: *Dr. Lohith J.J. is a serving faculty member at [institution]. [CONSULTANCY NAME] is `[relationship to that institution, per Q-02]`. Where we discuss [institution], we say so.*
+> **Employment disclosure** `[Q-02/R-01: wording depends on the employer's policy and permission]`: *Our guide is a serving faculty member. Where we discuss the guide's own institution, we say so.* (OD-09: the institution is not named.)
 
 > **Medical scope (medical pages, until LG-03 passes):** *On medical admissions we provide information about the official process, drawn from official sources `[and procedural help, if BM-01b covers medical]`. We do not currently offer personalised medical-college recommendations.*
 
@@ -1389,7 +1366,7 @@ Durations are **rough estimates for one developer with owner input**, and they'r
 
 | ID | Risk | Likelihood / impact | Mitigation |
 |---|---|---|---|
-| **R-01** | **Employment and conflict of interest.** The founder is a serving Professor and HOD at NCET. Employer rules may restrict paid outside work, or use of the institution's name or premises. Recommending one's own institution is a conflict of interest. | Medium / **High** | Q-02 → LG-04. Written permission or a NOC before launch. No NCET name, logo or photos without approval. An employment disclosure (§14.6). A written policy for advising on NCET (disclose it, and offer alternatives). |
+| **R-01** | **Employment and conflict of interest.** The founder is a serving professor and HoD. Employer rules may restrict paid outside work, or use of the institution's name or premises. Recommending one's own institution is a conflict of interest. | Medium / **High** | Q-02 → LG-04. Written permission or a NOC before launch. The guide's institution is never named (OD-09). An employment disclosure (§14.6). A written policy for advising on the guide's own institution (disclose it, and offer alternatives). |
 | **R-02** | **Payments from colleges, if any,** conflict with trust-first positioning and may raise legal or ethical issues. | Unknown / High | BM-01e → LG-02. Until it's answered, the site makes no claim either way. If payments exist: Variant B disclosure, a per-college `commercialRelationship` flag, and no "independent" wording. |
 | R-03 | Exposure to misleading-advertising claims (consumer protection law; regulators have targeted education marketing). | Medium / High | Banned phrases enforced by build lint (FR-TRUST-08), the claims register, counsel review (§19.5 item 10). |
 | **R-04** | **Medical advice given without verified expertise** (the founder's field is CSE). | High / High | The M1/M2 split, LG-03, FR-MED-01–03, and scope wording on every medical touchpoint (§2.5). |
@@ -1421,14 +1398,16 @@ Durations are **rough estimates for one developer with owner input**, and they'r
 | OD-06 | The core audience is families seeking **management-quota seats** at colleges in India. BM-01c is offered as the core service. Fees, who pays, any college payments (BM-01e) and money handling (BM-01h) are still unresolved. Recorded during brand-intake | **[OWNER DECISION]** | §2.4, §2.5, §4, brand.md |
 | OD-07 | **Phase 1 complete.** Brand system (brand.md, MOTION.md) and the scoped prototype approved, 23 Oct 2026 | **[OWNER DECISION]** | §18 Phase 1 exit, Phase 2 may start |
 | OD-08 | **GSAP is adopted** for all motion (core, ScrollTrigger, SplitText, DrawSVG, Flip; Standard License, Appendix A), replacing the native-first rule of D-07. MOTION.md values still govern every curve and timing; GSAP's named eases are not used. **One pinned scene** is allowed: §03 The method travels sideways on desktop ≥ 1240 px at native scroll speed (M-28). Budgets: Home ≤ 80 KB, other pages ≤ 60 KB gzipped JS. Decided 24 Oct 2026 | **[OWNER DECISION]** | §13.3, §13.5, §15.7, MOTION.md |
+| OD-09 | **Rebuild, 7 Nov 2026.** Every page but the landing page is removed and pages return one at a time. The guide is described as an established professor and head of department and is never named or otherwise identified. Never say "management quota" or "management seats": just "seats" (the route is "Seats at the college"). No IITs or NITs in the catalogue; the focus is Bengaluru colleges | **[OWNER DECISION]** | §3.1, §10, §14.1 |
+| OD-10 | The consultancy is named **engineeringadmissions** (28 Dec 2026), written as one lower-case word. Replaces the OD-01 placeholder. Legal entity, domain and trademark clearance stay open | **[OWNER DECISION]** | LG-01, Q-01 |
 
 **Unresolved decisions (owner input required; nothing assumed)**
 
 | ID | Decision needed | Status | Blocks |
 |---|---|---|---|
 | **BM-01 a–h** | Services offered, who delivers each one, who pays, any payment from colleges, money handling (§2.4) | **[UNRESOLVED], highest priority** | LG-02; Services, process, FAQ and disclosure copy |
-| Q-01 | Final name, legal entity, domain, trademark clearance | [UNRESOLVED] | LG-01 (launch only) |
-| Q-02 | Employer permission; whether NCET may be named; the policy on advising about NCET | [UNRESOLVED] | LG-04 |
+| Q-01 | Legal entity, domain, trademark clearance (name settled: OD-10) | [UNRESOLVED] | LG-01 (launch only) |
+| Q-02 | Employer permission; the policy on advising about the guide's own institution (OD-09: never named) | [UNRESOLVED] | LG-04 |
 | Q-03 | Pricing model, whether prices are public, refund policy | [UNRESOLVED] | Services copy, refund page, FR-ENQ-09 |
 | Q-05 | Coverage: exams, authorities, states, programmes | [UNRESOLVED] | Hub content, `areaServed`, "across India" wording |
 | Q-06 | Who the medical-admissions adviser is, and the evidence of their expertise | [UNRESOLVED] | LG-03 (M2 only; the hub launches regardless) |
@@ -1485,7 +1464,7 @@ The public site launches only when LG-01, LG-02 and LG-04 to LG-08 have passed. 
 ### 19.4 Questions for the owner (highest impact first)
 
 1. **BM-01:** please fill in the service matrix in §2.4, including any payment or benefit from colleges, who delivers each service, and whether the consultancy ever handles fees.
-2. **Q-02:** employer permission, whether NCET may be named, and how advising about NCET will be handled.
+2. **Q-02:** employer permission, and how advising about the guide's own institution will be handled.
 3. **Q-06:** is there a medical-admissions adviser? Who, and what evidence of their expertise can be published? (The hub launches with M1 either way.)
 4. **Q-03:** pricing model, whether prices are public, and the refund policy.
 5. **Q-05:** which exams, authorities, states and programmes you actively support.
@@ -1578,7 +1557,6 @@ Tick to approve, or comment against the ID.
 
 Accessed 23 Oct 2026 unless noted.
 
-- Founder profile: https://drlohithjj.in/ (accessible; the single-page site was read in full).
 - Reference site: https://edukraft.in/ (homepage accessible; subpages not individually reviewed).
 - Careers360 NEET counsellor guide: https://medicine.careers360.com/articles/how-to-choose-neet-counsellor (first ~100k characters read).
 - Avanti Fellows admission counselling: https://freecoachingdelhi.avantifellows.org/student-corner/admission-counselling
@@ -1590,7 +1568,6 @@ Accessed 23 Oct 2026 unless noted.
 - Installed skills read: `~/.claude/skills/{motion-effects (+references/effects.md), brand-intake, motion-brief-writer}`, `hyperframes-animation` (plugin), plus the skill descriptions for the rest.
 
 **Needs manual verification:**
-- The founder facts against independent sources (NCET website, Google Scholar, ORCID).
 - The exam and counselling-authority processes for the 2027 cycle.
 - The DPDP Rules 2025 text and commencement dates, from the official Gazette.
 - The employer policy.

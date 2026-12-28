@@ -2,7 +2,7 @@
    "pending" notice instead of inventing a value (PRD §19.2). */
 
 export const site = {
-  name: '[CONSULTANCY NAME]', // LG-01
+  name: 'engineeringadmissions', // OD-10; entity, domain and trademark still open (LG-01)
   contact: {
     phone: null as string | null,    // E.164, e.g. "+9198xxxxxxxx" (Q-11)
     whatsapp: null as string | null, // E.164 digits for wa.me (Q-11)

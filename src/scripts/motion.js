@@ -20,7 +20,8 @@ export const M = (() => {
   const conn = navigator.connection || {};
   const lowEnd = !!(conn.saveData || (navigator.deviceMemory && navigator.deviceMemory <= 4));
   let paused = false;
-  try { paused = localStorage.getItem('atlas-paused') === '1'; } catch (e) {}
+  // owner, 7 Nov 2026: no pause control on the page; motion stops only with reduced motion, off-screen or in a hidden tab
+  try { localStorage.removeItem('atlas-paused'); } catch (e) {} // a state saved by the old toggle must not freeze the page
 
   // MOTION.md curves → named GSAP eases (GSAP's own named eases are never used). Durations in seconds.
   // Read from <body> so the medical hub's measured overrides (×1.3, measured curve) apply automatically.
@@ -59,19 +60,9 @@ export const M = (() => {
   function applyPolicy() {
     root.classList.toggle('motion', !M.reduced());
     root.classList.toggle('paused', M.isPaused());
-    $$('[data-motion-toggle]').forEach(b => {
-      b.setAttribute('aria-pressed', String(M.isPaused()));
-      b.textContent = M.isPaused() ? '▶ Resume motion' : '❚❚ Pause motion';
-      b.disabled = M.reduced();
-    });
     policyFns.forEach(f => f());
     M.tick();
   }
-  $$('[data-motion-toggle]').forEach(b => b.addEventListener('click', () => {
-    paused = !paused;
-    try { localStorage.setItem('atlas-paused', paused ? '1' : '0'); } catch (e) {}
-    applyPolicy();
-  }));
   mqReduce.addEventListener('change', applyPolicy);
 
   // ---- measuring (layout read once per resize, never during a tween) ----

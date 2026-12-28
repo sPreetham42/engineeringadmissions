@@ -4,7 +4,7 @@ import { validate } from '../../src/lib/enquiry';
 
 const KEY = '3f1c2a9e-7b4d-4c1e-9a2b-1234567890ab';
 const lead = {
-  name: 'Asha Rao', phone: '9845012345', role: 'parent', pathway: 'engineering', stage: 'management',
+  name: 'Asha Rao', phone: '9845012345', role: 'parent', pathway: 'engineering', stage: 'offer',
   consent: true, consentVersion: 'v1', idempotencyKey: KEY, 'cf-turnstile-response': 'tok'
 };
 const env: Env = {

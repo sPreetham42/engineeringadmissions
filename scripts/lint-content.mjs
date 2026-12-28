@@ -14,7 +14,10 @@ export const BANNED = [
   /\b100\s?%\s+(success|admission|guarantee)/i, /\bgovernment[-\s]approved\b/i, /\blimited\s+seats\b/i,
   /\bdirect\s+admission\b/i, /\b(best|top|no\.?\s?1|number\s+one)\s+(admission\s+)?consultan(cy|t)\b/i,
   // banned until BM-01 confirms them (§2.3 guardrail)
-  /\bindependent\b/i, /\bunbiased\b/i, /\bno\s+commissions?\b/i, /\bnot\s+an\s+agent\b/i, /\bnot\s+affiliated\b/i
+  /\bindependent\b/i, /\bunbiased\b/i, /\bno\s+commissions?\b/i, /\bnot\s+an\s+agent\b/i, /\bnot\s+affiliated\b/i,
+  // owner rules, 7 Nov 2026: just "seats"; the guide is described, never named
+  { re: /\bmanagement[\s-](quota|seats?)\b/i, unless: /^\s*"url":\s*"https:\/\// }, // an official document's URL is a link target, not copy
+  /\blohith\b/i
 ];
 export const LAUNCH_ONLY = [/\[CONSULTANCY NAME\]/, /◌/, /\billustrative\b/i, /\[(BM|Q|LG)-\d/, /\[PLACEHOLDER/i];
 

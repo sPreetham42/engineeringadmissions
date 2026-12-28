@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { normalisePhone, refId, validate } from '../../src/lib/enquiry';
 
 const base = {
-  name: 'Asha Rao', phone: '98450 12345', role: 'parent', pathway: 'engineering', stage: 'management',
+  name: 'Asha Rao', phone: '98450 12345', role: 'parent', pathway: 'engineering', stage: 'offer',
   consent: 'on', consentVersion: 'draft-2026-10-24', idempotencyKey: '3f1c2a9e-7b4d-4c1e-9a2b-1234567890ab'
 };
 

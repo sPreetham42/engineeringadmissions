@@ -2,12 +2,13 @@ import { expect, test, type Page } from '@playwright/test';
 
 const visiblePanel = (page: Page) => page.locator('[role=tabpanel]:not([hidden])');
 
-test('first viewport: purpose, both pathways, guarantee boundary (J1, OD-02)', async ({ page }) => {
+test('first viewport: purpose and both pathways; the guarantee boundary stays on the page (J1, OD-02)', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: 'Less noise. More direction. A path that fits.' })).toBeVisible();
+  await expect(page.locator('header .brand').getByText('engineeringadmissions')).toBeVisible();
   await expect(page.locator('.node.eng')).toBeVisible();
   await expect(page.locator('.node.med')).toBeVisible();
-  await expect(page.getByText('Guidance, never seat guarantees')).toBeVisible();
+  await expect(page.getByText('Promise or guarantee a seat')).toHaveCount(1); // owner removed the hero trust line, 7 Nov 2026
 });
 
 test('route switch: keyboard tabs with one visible panel (M-09, J5)', async ({ page }) => {
@@ -60,33 +61,13 @@ test('reduced motion: everything readable, nothing hidden (§13.4, J6)', async (
   await page.goto('/');
   await expect(page.locator('html')).not.toHaveClass(/\bmotion\b/);
   const hidden = await page.$$eval('[data-reveal],[data-reveal-lines],[data-intro],h1 .line>span', els =>
-    els.filter(e => !e.closest('[hidden]') && parseFloat(getComputedStyle(e).opacity) < .5).length); // .trust is .82 by design
+    els.filter(e => !e.closest('[hidden]') && parseFloat(getComputedStyle(e).opacity) < .5).length);
   expect(hidden).toBe(0);
-  await expect(page.getByRole('button', { name: /Resume motion/ }).first()).toBeDisabled();
-});
-
-test('pause control stops idle motion and is remembered', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: /Pause motion/ }).first().click();
-  await expect(page.locator('html')).toHaveClass(/\bpaused\b/);
-  await page.reload();
-  await expect(page.locator('html')).toHaveClass(/\bpaused\b/);
 });
 
 test('no horizontal overflow', async ({ page }) => {
   await page.goto('/');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-});
-
-test('mobile menu: opens with focus inside, Esc closes and returns focus (M-15)', async ({ page, isMobile }) => {
-  test.skip(!isMobile, 'mobile only');
-  await page.goto('/');
-  await page.getByRole('button', { name: 'Menu' }).click();
-  await expect(page.locator('#menuPanel')).toHaveClass(/open/);
-  await expect(page.locator('#menuPanel a').first()).toBeFocused();
-  await page.keyboard.press('Escape');
-  await expect(page.locator('#menuPanel')).not.toHaveClass(/open/);
-  await expect(page.locator('#menuBtn')).toBeFocused();
 });
 
 test.describe('without JavaScript (§13.4 fallback)', () => {
@@ -97,4 +78,57 @@ test.describe('without JavaScript (§13.4 fallback)', () => {
     for (const name of ['Engineering', 'Medical', 'Colleges', 'Ask']) await expect(page.locator('#nodes').getByRole('link', { name })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Orient', exact: true })).toBeVisible();
   });
+});
+
+test('stage picker: styled listbox drives the native select by mouse and keyboard', async ({ page }) => {
+  await page.goto('/');
+  const btn = page.getByRole('button', { name: /I'm exploring/ });
+  await expect(btn).toHaveText('Engineering');
+  await expect(page.locator('#stream')).toBeHidden();
+  await btn.click();
+  const list = page.getByRole('listbox', { name: "I'm exploring" });
+  await expect(list).toBeVisible();
+  await list.getByRole('option', { name: 'Medical' }).click();
+  await expect(list).toBeHidden();
+  await expect(btn).toHaveText('Medical');
+  expect(await page.locator('#stream').inputValue()).toBe('med');
+  await btn.focus();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  expect(await page.locator('#stream').inputValue()).toBe('exp');
+  await expect(btn).toBeFocused();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Escape');
+  await expect(list).toBeHidden();
+  await expect(btn).toBeFocused();
+});
+
+test('the atlas keeps its size and shape while the hero scrolls away', async ({ page }) => {
+  await page.goto('/');
+  const box = () => page.locator('.atlas-svg').evaluate(e => { const r = (e.querySelector('#r3') as SVGGraphicsElement).getBoundingClientRect(); return [r.width, r.height]; });
+  await page.waitForTimeout(1500);
+  const before = await box();
+  await page.mouse.wheel(0, 500);
+  await page.waitForTimeout(700);
+  const after = await box();
+  for (const i of [0, 1]) expect(Math.abs(after[i] - before[i])).toBeLessThan(before[i] * .1); // ring wobble only
+});
+
+test('orbs travel the rings, and hold still with reduced motion', async ({ page }) => {
+  await page.goto('/');
+  const orbs = page.locator('#orbits circle');
+  await expect(orbs).toHaveCount(7);
+  const at = () => orbs.first().evaluate(e => e.getAttribute('cx') + ',' + e.getAttribute('cy'));
+  const a = await at(); await page.waitForTimeout(500);
+  expect(await at()).not.toBe(a);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.waitForTimeout(200);
+  const b = await at(); await page.waitForTimeout(500);
+  expect(await at()).toBe(b);
+});
+
+test('no pause control on the page (owner decision)', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('[data-motion-toggle]')).toHaveCount(0);
 });

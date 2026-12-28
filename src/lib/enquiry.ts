@@ -5,7 +5,7 @@ export const ROLES = { student: 'Student', parent: 'Parent or guardian', other: 
 export const PATHWAYS = { engineering: 'Engineering', medical: 'Medical', exploring: 'Still exploring', other_ug: 'Other undergraduate study' } as const;
 export const STAGES = {
   class11: 'Class 11', class12: 'Class 12', results: 'Waiting for results', counselling: 'In counselling now',
-  management: 'Considering a management-quota seat', graduate: 'Graduate, looking at postgraduate study'
+  offer: 'Weighing a seat offer', graduate: 'Graduate, looking at postgraduate study'
 } as const;
 export const BEST_TIMES = { morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening', any: 'Any time' } as const;
 

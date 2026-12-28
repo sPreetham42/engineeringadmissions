@@ -32,7 +32,7 @@
   "sourceId": "kea-fee-2026"
  },
  {
-  "id": "rvce-mq-civil-engineering",
+  "id": "rvce-college-civil-engineering",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -40,7 +40,7 @@
   "programmes": [
    "civil-engineering"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "schedule": [
    700000,
@@ -51,10 +51,10 @@
   "covers": "tuition",
   "excludes": "Other fees of about ₹65,000 a year, plus hostel and transport.",
   "status": "official",
-  "sourceId": "rvce-mq-2026"
+  "sourceId": "rvce-fee-2026"
  },
  {
-  "id": "rvce-mq-mechanical-engineering",
+  "id": "rvce-college-mechanical-engineering",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -62,7 +62,7 @@
   "programmes": [
    "mechanical-engineering"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "schedule": [
    700000,
@@ -73,10 +73,10 @@
   "covers": "tuition",
   "excludes": "Other fees of about ₹65,000 a year, plus hostel and transport.",
   "status": "official",
-  "sourceId": "rvce-mq-2026"
+  "sourceId": "rvce-fee-2026"
  },
  {
-  "id": "rvce-mq-electrical-and-electronics-engineering",
+  "id": "rvce-college-electrical-and-electronics-engineering",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -84,7 +84,7 @@
   "programmes": [
    "electrical-and-electronics-engineering"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "schedule": [
    700000,
@@ -95,10 +95,10 @@
   "covers": "tuition",
   "excludes": "Other fees of about ₹65,000 a year, plus hostel and transport.",
   "status": "official",
-  "sourceId": "rvce-mq-2026"
+  "sourceId": "rvce-fee-2026"
  },
  {
-  "id": "rvce-mq-electronics-and-communication-engineering",
+  "id": "rvce-college-electronics-and-communication-engineering",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -106,7 +106,7 @@
   "programmes": [
    "electronics-and-communication-engineering"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "schedule": [
    1900000,
@@ -117,10 +117,10 @@
   "covers": "tuition",
   "excludes": "Other fees of about ₹65,000 a year, plus hostel and transport.",
   "status": "official",
-  "sourceId": "rvce-mq-2026"
+  "sourceId": "rvce-fee-2026"
  },
  {
-  "id": "rvce-mq-industrial-engineering-and-management",
+  "id": "rvce-college-industrial-engineering-and-management",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -128,7 +128,7 @@
   "programmes": [
    "industrial-engineering-and-management"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "schedule": [
    600000,
@@ -139,10 +139,10 @@
   "covers": "tuition",
   "excludes": "Other fees of about ₹65,000 a year, plus hostel and transport.",
   "status": "official",
-  "sourceId": "rvce-mq-2026"
+  "sourceId": "rvce-fee-2026"
  },
  {
-  "id": "rvce-mq-chemical-engineering",
+  "id": "rvce-college-chemical-engineering",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -150,7 +150,7 @@
   "programmes": [
    "chemical-engineering"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "schedule": [
    450000,
@@ -161,10 +161,10 @@
   "covers": "tuition",
   "excludes": "Other fees of about ₹65,000 a year, plus hostel and transport.",
   "status": "official",
-  "sourceId": "rvce-mq-2026"
+  "sourceId": "rvce-fee-2026"
  },
  {
-  "id": "rvce-mq-computer-science-and-engineering",
+  "id": "rvce-college-computer-science-and-engineering",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -172,7 +172,7 @@
   "programmes": [
    "computer-science-and-engineering"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "schedule": [
    3600000,
@@ -183,10 +183,10 @@
   "covers": "tuition",
   "excludes": "Other fees of about ₹65,000 a year, plus hostel and transport.",
   "status": "official",
-  "sourceId": "rvce-mq-2026"
+  "sourceId": "rvce-fee-2026"
  },
  {
-  "id": "rvce-mq-electronics-and-telecommunication-engineering",
+  "id": "rvce-college-electronics-and-telecommunication-engineering",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -194,7 +194,7 @@
   "programmes": [
    "electronics-and-telecommunication-engineering"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "schedule": [
    800000,
@@ -205,10 +205,10 @@
   "covers": "tuition",
   "excludes": "Other fees of about ₹65,000 a year, plus hostel and transport.",
   "status": "official",
-  "sourceId": "rvce-mq-2026"
+  "sourceId": "rvce-fee-2026"
  },
  {
-  "id": "rvce-mq-biotechnology",
+  "id": "rvce-college-biotechnology",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -216,7 +216,7 @@
   "programmes": [
    "biotechnology"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "schedule": [
    1000000,
@@ -227,10 +227,10 @@
   "covers": "tuition",
   "excludes": "Other fees of about ₹65,000 a year, plus hostel and transport.",
   "status": "official",
-  "sourceId": "rvce-mq-2026"
+  "sourceId": "rvce-fee-2026"
  },
  {
-  "id": "rvce-mq-aerospace-engineering",
+  "id": "rvce-college-aerospace-engineering",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -238,7 +238,7 @@
   "programmes": [
    "aerospace-engineering"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "schedule": [
    1100000,
@@ -249,10 +249,10 @@
   "covers": "tuition",
   "excludes": "Other fees of about ₹65,000 a year, plus hostel and transport.",
   "status": "official",
-  "sourceId": "rvce-mq-2026"
+  "sourceId": "rvce-fee-2026"
  },
  {
-  "id": "rvce-mq-cse-ai-and-ml",
+  "id": "rvce-college-cse-ai-and-ml",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -260,7 +260,7 @@
   "programmes": [
    "cse-ai-and-ml"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "schedule": [
    3100000,
@@ -271,10 +271,10 @@
   "covers": "tuition",
   "excludes": "Other fees of about ₹65,000 a year, plus hostel and transport.",
   "status": "official",
-  "sourceId": "rvce-mq-2026"
+  "sourceId": "rvce-fee-2026"
  },
  {
-  "id": "rvce-mq-computer-science-and-engineering-cyber-security",
+  "id": "rvce-college-computer-science-and-engineering-cyber-security",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -282,7 +282,7 @@
   "programmes": [
    "computer-science-and-engineering-cyber-security"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "schedule": [
    2200000,
@@ -293,10 +293,10 @@
   "covers": "tuition",
   "excludes": "Other fees of about ₹65,000 a year, plus hostel and transport.",
   "status": "official",
-  "sourceId": "rvce-mq-2026"
+  "sourceId": "rvce-fee-2026"
  },
  {
-  "id": "rvce-mq-computer-science-and-engineering-data-science",
+  "id": "rvce-college-computer-science-and-engineering-data-science",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -304,7 +304,7 @@
   "programmes": [
    "computer-science-and-engineering-data-science"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "schedule": [
    2400000,
@@ -315,10 +315,10 @@
   "covers": "tuition",
   "excludes": "Other fees of about ₹65,000 a year, plus hostel and transport.",
   "status": "official",
-  "sourceId": "rvce-mq-2026"
+  "sourceId": "rvce-fee-2026"
  },
  {
-  "id": "bmsce-mq-civil-engineering",
+  "id": "bmsce-college-civil-engineering",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -326,17 +326,17 @@
   "programmes": [
    "civil-engineering"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "amount": 600000,
   "covers": "unspecified",
   "excludes": "Hostel is extra.",
-  "note": "Approved management fee for 2026-27; fees for later years are not published here.",
+  "note": "Approved fee for 2026-27; fees for later years are not published here.",
   "status": "official",
   "sourceId": "bmsce-ug"
  },
  {
-  "id": "bmsce-mq-electrical-and-electronics-engineering",
+  "id": "bmsce-college-electrical-and-electronics-engineering",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -344,17 +344,17 @@
   "programmes": [
    "electrical-and-electronics-engineering"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "amount": 600000,
   "covers": "unspecified",
   "excludes": "Hostel is extra.",
-  "note": "Approved management fee for 2026-27; fees for later years are not published here.",
+  "note": "Approved fee for 2026-27; fees for later years are not published here.",
   "status": "official",
   "sourceId": "bmsce-ug"
  },
  {
-  "id": "bmsce-mq-industrial-engineering-and-management",
+  "id": "bmsce-college-industrial-engineering-and-management",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -362,17 +362,17 @@
   "programmes": [
    "industrial-engineering-and-management"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "amount": 600000,
   "covers": "unspecified",
   "excludes": "Hostel is extra.",
-  "note": "Approved management fee for 2026-27; fees for later years are not published here.",
+  "note": "Approved fee for 2026-27; fees for later years are not published here.",
   "status": "official",
   "sourceId": "bmsce-ug"
  },
  {
-  "id": "bmsce-mq-electronics-and-communication-engineering",
+  "id": "bmsce-college-electronics-and-communication-engineering",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -380,17 +380,17 @@
   "programmes": [
    "electronics-and-communication-engineering"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "amount": 900000,
   "covers": "unspecified",
   "excludes": "Hostel is extra.",
-  "note": "Approved management fee for 2026-27; fees for later years are not published here.",
+  "note": "Approved fee for 2026-27; fees for later years are not published here.",
   "status": "official",
   "sourceId": "bmsce-ug"
  },
  {
-  "id": "bmsce-mq-mechanical-engineering",
+  "id": "bmsce-college-mechanical-engineering",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -398,17 +398,17 @@
   "programmes": [
    "mechanical-engineering"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "amount": 600000,
   "covers": "unspecified",
   "excludes": "Hostel is extra.",
-  "note": "Approved management fee for 2026-27; fees for later years are not published here.",
+  "note": "Approved fee for 2026-27; fees for later years are not published here.",
   "status": "official",
   "sourceId": "bmsce-ug"
  },
  {
-  "id": "bmsce-mq-computer-science-and-engineering",
+  "id": "bmsce-college-computer-science-and-engineering",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -416,17 +416,17 @@
   "programmes": [
    "computer-science-and-engineering"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "amount": 1500000,
   "covers": "unspecified",
   "excludes": "Hostel is extra.",
-  "note": "Approved management fee for 2026-27; fees for later years are not published here.",
+  "note": "Approved fee for 2026-27; fees for later years are not published here.",
   "status": "official",
   "sourceId": "bmsce-ug"
  },
  {
-  "id": "bmsce-mq-chemical-engineering",
+  "id": "bmsce-college-chemical-engineering",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -434,17 +434,17 @@
   "programmes": [
    "chemical-engineering"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "amount": 400000,
   "covers": "unspecified",
   "excludes": "Hostel is extra.",
-  "note": "Approved management fee for 2026-27; fees for later years are not published here.",
+  "note": "Approved fee for 2026-27; fees for later years are not published here.",
   "status": "official",
   "sourceId": "bmsce-ug"
  },
  {
-  "id": "bmsce-mq-biotechnology",
+  "id": "bmsce-college-biotechnology",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -452,17 +452,17 @@
   "programmes": [
    "biotechnology"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "amount": 700000,
   "covers": "unspecified",
   "excludes": "Hostel is extra.",
-  "note": "Approved management fee for 2026-27; fees for later years are not published here.",
+  "note": "Approved fee for 2026-27; fees for later years are not published here.",
   "status": "official",
   "sourceId": "bmsce-ug"
  },
  {
-  "id": "bmsce-mq-artificial-intelligence-and-machine-learning",
+  "id": "bmsce-college-artificial-intelligence-and-machine-learning",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -470,17 +470,17 @@
   "programmes": [
    "artificial-intelligence-and-machine-learning"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "amount": 1250000,
   "covers": "unspecified",
   "excludes": "Hostel is extra.",
-  "note": "Approved management fee for 2026-27; fees for later years are not published here.",
+  "note": "Approved fee for 2026-27; fees for later years are not published here.",
   "status": "official",
   "sourceId": "bmsce-ug"
  },
  {
-  "id": "bmsce-mq-artificial-intelligence-and-data-science",
+  "id": "bmsce-college-artificial-intelligence-and-data-science",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -488,17 +488,17 @@
   "programmes": [
    "artificial-intelligence-and-data-science"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "amount": 1200000,
   "covers": "unspecified",
   "excludes": "Hostel is extra.",
-  "note": "Approved management fee for 2026-27; fees for later years are not published here.",
+  "note": "Approved fee for 2026-27; fees for later years are not published here.",
   "status": "official",
   "sourceId": "bmsce-ug"
  },
  {
-  "id": "bmsce-mq-computer-science-and-engineering-data-science",
+  "id": "bmsce-college-computer-science-and-engineering-data-science",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -506,17 +506,17 @@
   "programmes": [
    "computer-science-and-engineering-data-science"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "amount": 1200000,
   "covers": "unspecified",
   "excludes": "Hostel is extra.",
-  "note": "Approved management fee for 2026-27; fees for later years are not published here.",
+  "note": "Approved fee for 2026-27; fees for later years are not published here.",
   "status": "official",
   "sourceId": "bmsce-ug"
  },
  {
-  "id": "bmsce-mq-cse-iot-and-cyber-security-including-blockchain",
+  "id": "bmsce-college-cse-iot-cyber-security-blockchain",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -524,17 +524,17 @@
   "programmes": [
    "cse-iot-and-cyber-security-including-blockchain"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "amount": 1200000,
   "covers": "unspecified",
   "excludes": "Hostel is extra.",
-  "note": "Approved management fee for 2026-27; fees for later years are not published here.",
+  "note": "Approved fee for 2026-27; fees for later years are not published here.",
   "status": "official",
   "sourceId": "bmsce-ug"
  },
  {
-  "id": "bmsce-mq-computer-science-and-business-systems",
+  "id": "bmsce-college-computer-science-and-business-systems",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
@@ -542,12 +542,12 @@
   "programmes": [
    "computer-science-and-business-systems"
   ],
-  "route": "management",
+  "route": "college",
   "basis": "per-year",
   "amount": 1000000,
   "covers": "unspecified",
   "excludes": "Hostel is extra.",
-  "note": "Approved management fee for 2026-27; fees for later years are not published here.",
+  "note": "Approved fee for 2026-27; fees for later years are not published here.",
   "status": "official",
   "sourceId": "bmsce-ug"
  },
@@ -592,7 +592,7 @@
   "basis": "first-year",
   "amount": 354820,
   "covers": "unspecified",
-  "note": "First-year B.E. total as published by the college; it is not itemised. The college publishes one figure for COMEDK and management-quota seats.",
+  "note": "First-year B.E. total as published by the college; it is not itemised. The college publishes one figure for COMEDK seats and the seats it fills itself.",
   "status": "official",
   "sourceId": "msrit-fee-2026"
  },
@@ -607,37 +607,37 @@
   "basis": "first-year",
   "amount": 356620,
   "covers": "unspecified",
-  "note": "First-year B.E. total as published by the college; it is not itemised. The college publishes one figure for COMEDK and management-quota seats.",
+  "note": "First-year B.E. total as published by the college; it is not itemised. The college publishes one figure for COMEDK seats and the seats it fills itself.",
   "status": "official",
   "sourceId": "msrit-fee-2026"
  },
  {
-  "id": "msrit-management-ka",
+  "id": "msrit-college-ka",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
   "college": "ramaiah-institute-of-technology",
-  "route": "management",
+  "route": "college",
   "candidate": "Karnataka students",
   "basis": "first-year",
   "amount": 354820,
   "covers": "unspecified",
-  "note": "First-year B.E. total as published by the college; it is not itemised. The college publishes one figure for COMEDK and management-quota seats.",
+  "note": "First-year B.E. total as published by the college; it is not itemised. The college publishes one figure for COMEDK seats and the seats it fills itself.",
   "status": "official",
   "sourceId": "msrit-fee-2026"
  },
  {
-  "id": "msrit-management-nonka",
+  "id": "msrit-college-nonka",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
   "college": "ramaiah-institute-of-technology",
-  "route": "management",
+  "route": "college",
   "candidate": "Students from outside Karnataka or SAARC countries",
   "basis": "first-year",
   "amount": 356620,
   "covers": "unspecified",
-  "note": "First-year B.E. total as published by the college; it is not itemised. The college publishes one figure for COMEDK and management-quota seats.",
+  "note": "First-year B.E. total as published by the college; it is not itemised. The college publishes one figure for COMEDK seats and the seats it fills itself.",
   "status": "official",
   "sourceId": "msrit-fee-2026"
  },
@@ -757,12 +757,12 @@
   "sourceId": "sit-fee-2026"
  },
  {
-  "id": "sit-management-ka",
+  "id": "sit-college-ka",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
   "college": "siddaganga-institute-of-technology",
-  "route": "management",
+  "route": "college",
   "candidate": "Karnataka students",
   "basis": "first-year",
   "amount": 354320,
@@ -772,12 +772,12 @@
   "sourceId": "sit-fee-2026"
  },
  {
-  "id": "sit-management-nonka",
+  "id": "sit-college-nonka",
   "academicYear": "2026-27",
   "validUntil": "2027-06-30",
   "verifiedOn": "2026-10-26",
   "college": "siddaganga-institute-of-technology",
-  "route": "management",
+  "route": "college",
   "candidate": "Students from outside Karnataka",
   "basis": "first-year",
   "amount": 356120,
@@ -823,67 +823,6 @@
   "note": "Applies to unaided seats (KEA codes E056 and E178). KEA charges ₹1,20,320 (Type-1) or ₹1,30,320 (Type-2). Which applies depends on the fee category KEA assigns the college; ask the college or KEA.",
   "status": "provisional",
   "sourceId": "kea-fee-2026"
- },
- {
-  "id": "iitm-tuition",
-  "academicYear": "2026-27",
-  "validUntil": "2027-06-30",
-  "verifiedOn": "2026-10-26",
-  "college": "iit-madras",
-  "route": "josaa-jee-advanced",
-  "candidate": "Indian nationals",
-  "basis": "per-semester",
-  "amount": 100000,
-  "covers": "tuition",
-  "note": "SC/ST/PwD students pay no tuition. General, OBC-NCL and EWS students get full remission below ₹1 lakh family income, and two-thirds remission between ₹1 lakh and ₹5 lakh.",
-  "status": "official",
-  "sourceId": "iitm-fee-2026"
- },
- {
-  "id": "iitm-first-sem",
-  "academicYear": "2026-27",
-  "validUntil": "2027-06-30",
-  "verifiedOn": "2026-10-26",
-  "college": "iit-madras",
-  "route": "josaa-jee-advanced",
-  "candidate": "Indian nationals, General/OBC-NCL/EWS, family income above ₹5 lakh",
-  "basis": "first-semester",
-  "amount": 141402,
-  "covers": "tuition-and-fees",
-  "includes": "One-time fees ₹21,000, semester fees ₹1,15,402 (of which ₹1,00,000 is tuition) and a ₹5,000 refundable caution deposit.",
-  "excludes": "Hostel fees are billed separately.",
-  "status": "official",
-  "sourceId": "iitm-fee-2026"
- },
- {
-  "id": "nitt-tuition",
-  "academicYear": "2026-27",
-  "validUntil": "2027-06-30",
-  "verifiedOn": "2026-10-26",
-  "college": "nit-tiruchirappalli",
-  "route": "josaa-jee-main",
-  "candidate": "Open, Open-EWS and OBC-NCL",
-  "basis": "per-semester",
-  "amount": 62500,
-  "covers": "tuition",
-  "note": "Full tuition remission below ₹1 lakh family income; two-thirds remission between ₹1 lakh and ₹5 lakh.",
-  "status": "official",
-  "sourceId": "nitt-fee-2026"
- },
- {
-  "id": "nitt-first-sem",
-  "academicYear": "2026-27",
-  "validUntil": "2027-06-30",
-  "verifiedOn": "2026-10-26",
-  "college": "nit-tiruchirappalli",
-  "route": "josaa-jee-main",
-  "candidate": "Open, Open-EWS and OBC-NCL",
-  "basis": "first-semester",
-  "amount": 125550,
-  "covers": "tuition-and-fees",
-  "includes": "Tuition ₹62,500, annual fees ₹27,750 and one-time fees ₹35,300 (of which ₹9,100 are refundable deposits).",
-  "status": "official",
-  "sourceId": "nitt-fee-2026"
  },
  {
   "id": "bits-tuition",
