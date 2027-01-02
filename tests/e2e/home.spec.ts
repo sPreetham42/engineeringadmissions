@@ -149,6 +149,7 @@ test('reloading at the bottom of the page breaks no reveals', async ({ page }) =
   await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
   await page.waitForTimeout(250);
   await page.reload();
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); // Firefox and WebKit may not restore the scroll position
   await expect(page.locator('#s05 [data-reveal]')).toHaveCSS('opacity', '1');
   expect(errors).toEqual([]);
 });
